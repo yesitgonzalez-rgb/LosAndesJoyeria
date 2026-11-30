@@ -26,6 +26,7 @@
       <nav class="top-nav" aria-label="Navegación principal">
         <button class="top-nav-link active" data-nav="home">Inicio</button>
         <button class="top-nav-link" data-nav="coleccion">Colección</button>
+        <button class="top-nav-link" data-nav="servicios">Servicios</button>
         <button class="top-nav-link" data-nav="contacto">Contacto</button>
       </nav>
       <button class="eva-trigger" id="eva-trigger" aria-haspopup="dialog" aria-label="Abrir EVA, asesora virtual">
@@ -61,7 +62,7 @@
       <a class="hero-banner-link" href="#/coleccion" data-nav="coleccion"
          aria-label="Explorar las colecciones de Los Andes Joyería">
         <img class="hero-banner-image"
-             src="RECURSOS%20GR%C3%81FICOS/AAA%20BANERS%20SLAIDERS/Lujo%20esmeralda%20en%20cada%20joya.png"
+             src="assets/images/hero-lujo-esmeralda.png"
              alt="Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar. Joyas de lujo hechas a mano."
              width="2048" height="750" fetchpriority="high" decoding="async">
       </a>
@@ -75,14 +76,14 @@
       <span>Diseño a la Medida</span>
     </div>
 
-    <!-- Joyas destacadas: se rellena desde PRODUCTS (js/app.js · FEATURED_IDS) -->
-    <section class="featured" aria-labelledby="featured-title">
+    <!-- Colecciones en Oro: se rellena desde PRODUCTS (js/app.js · GOLD_IDS) -->
+    <section class="featured gold-collections" aria-labelledby="gold-title">
       <div class="featured-intro">
-        <p class="eyebrow">Selección Los Andes</p>
-        <h2 class="featured-title" id="featured-title">Joyas destacadas</h2>
+        <p class="eyebrow">Encuentra la joya perfecta para tu momento</p>
+        <h2 class="featured-title" id="gold-title">Colecciones en Oro</h2>
         <span class="gold-rule" aria-hidden="true"></span>
       </div>
-      <div class="product-grid featured-grid" id="featured-grid"></div>
+      <div class="product-grid featured-grid" id="gold-grid"></div>
       <div class="featured-more">
         <button class="btn btn-outline" data-nav="coleccion">Ver toda la colección</button>
       </div>
@@ -142,22 +143,6 @@
         <h2 class="section-title">Nuestras colecciones</h2>
       </div>
       <div class="collection-grid" id="collection-grid"></div>
-
-      <div class="services-section">
-        <div class="section-intro">
-          <p class="eyebrow">Servicios</p>
-          <h2 class="section-title">Nuestros Servicios</h2>
-        </div>
-        <div class="services-grid" id="services-grid"></div>
-      </div>
-
-      <div class="benefits-section">
-        <div class="section-intro">
-          <p class="eyebrow">Una Nueva Experiencia</p>
-          <h2 class="section-title">¿Por qué una App para Los Andes Joyería?</h2>
-        </div>
-        <div class="benefits-grid" id="benefits-grid"></div>
-      </div>
     </div>
 
     <!-- Detalle de una colección (oculto por defecto) -->
@@ -190,10 +175,41 @@
         <p class="product-desc" id="pd-desc">—</p>
         <p class="product-availability" id="pd-availability" hidden></p>
         <dl class="product-specs" id="pd-specs" hidden></dl>
+        <aside class="product-trust" id="pd-trust" aria-label="Autenticidad y elaboración">
+          <ul class="product-trust-list">
+            <li id="pd-trust-stones">Utilizamos piedras naturales elegidas por sus características especiales para que cada joya sea una pieza única y especial. Tienen certificación de originalidad.</li>
+            <li>Nuestros joyeros son expertos que trabajan a mano con metales nobles como lo son el oro 18k y la plata de ley 925.</li>
+            <li>Nuestras piezas se pueden replicar por encargo en el tono de oro o material que elija el cliente (el valor puede variar de acuerdo con los inventarios de piedras existentes). <a class="product-trust-link" id="pd-trust-custom" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a></li>
+          </ul>
+        </aside>
         <div class="product-actions">
           <a class="btn btn-primary" id="pd-whatsapp" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           <button class="secondary-link" id="pd-info">Solicitar Información <span class="secondary-link-arrow">→</span></button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="view" id="view-servicios" data-view="servicios">
+    <!-- Espacio reservado: slider / banner superior (pendiente) -->
+    <div class="services-section">
+      <div class="section-intro">
+        <p class="eyebrow">Servicios</p>
+        <h2 class="section-title">Nuestros Servicios</h2>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+
+    <div class="essence-section">
+      <div class="section-intro">
+        <p class="eyebrow">Piedras naturales · Hecho a mano</p>
+        <h2 class="section-title">Nuestra Esencia</h2>
+      </div>
+      <div class="essence-grid" id="essence-grid"></div>
+      <div class="essence-contact">
+        <p>Si requiere información más específica y personal acerca de cada pieza puede contactarnos a través de nuestros canales de información.</p>
+        <a class="btn btn-primary" id="essence-whatsapp" href="#" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -251,6 +267,10 @@
   <button class="bottom-nav-link" data-nav="coleccion">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg>
     Colección
+  </button>
+  <button class="bottom-nav-link" data-nav="servicios">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>
+    Servicios
   </button>
   <button class="bottom-nav-link" data-nav="contacto">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.9 7.3L3 20l1.3-5A8.5 8.5 0 1121 11.5z"/></svg>

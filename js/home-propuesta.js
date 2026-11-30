@@ -1,0 +1,1199 @@
+/* ========================================================
+   PROPUESTA DE HOME Y COLECCIÓN — solo se carga desde home-propuesta.html.
+   Reutiliza PRODUCTS, renderProductCards, parseRoute y openEva de js/app.js.
+   No modifica js/app.js ni el index.html vigente.
+   Las fotos de categoría son provisionales.
+   ======================================================== */
+
+/* ---------- Categorías (tipo de joya). Cada una: slug de URL, nombre y foto del Home. ---------- */
+var HOME_CATEGORIES = [
+  { name: 'Anillos de mujer', slug: 'anillos-de-mujer', img: 'assets/images/home-propuesta/anillos-mujer.png' },
+  { name: 'Anillos de hombre', slug: 'anillos-de-hombre', img: 'assets/images/home-propuesta/anillos-hombre.png' },
+  { name: 'Argollas', slug: 'argollas', img: 'assets/images/home-propuesta/argollas.png' },
+  { name: 'Topos', slug: 'topos', img: 'assets/images/home-propuesta/aretes-topos.png' },
+  { name: 'Aretes y Argollas', slug: 'aretes-y-aros', img: 'assets/images/home-propuesta/aretes-aros.png' },
+  { name: 'Dijes y cadenas', slug: 'dijes-y-cadenas', img: 'assets/images/home-propuesta/cadenas-dijes.png' },
+  { name: 'Pulseras', slug: 'pulseras', img: 'assets/images/home-propuesta/pulseras.png' }
+];
+
+/* Vitrina de plata (ids de PRODUCTS), paralela a GOLD_IDS. */
+var SILVER_SHOWCASE_IDS = ['promesa-plata', 'armonia-plata', 'destello-plata', 'solenne-plata'];
+
+/* Vitrina de oro de la propuesta: 4 piezas (la vigente en index.html conserva GOLD_IDS de app.js). */
+var GOLD_SHOWCASE_IDS = ['victoria', 'magnifique', 'signature', 'anillo-dama-oro'];
+
+/* Pieza PROVISIONAL (solo en la propuesta): foto de "ANILLO DAMA EN ORO HOME" sin datos comerciales aún.
+   Se añade en runtime para no tocar PRODUCTS de js/app.js ni el index.html vigente.
+   Reemplazar nombre, precio y descripción cuando llegue la información del cliente. */
+PRODUCTS.push({
+  id: 'anillo-dama-oro', name: 'Princesa Real', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Anillo en oro con esmeralda de talla rectangular y dos diamantes laterales. Consulta sus características y disponibilidad.',
+  img: 'assets/images/home-propuesta/anillo-dama-oro.png'
+});
+
+/* ---------- Dijes (primera tanda de 6). Textos del cliente con ortografía corregida.
+   Precios PENDIENTES ('Consultar precio'); a "infinito" y "mariposa-encanto" les falta confirmar disponibilidad. ---------- */
+function dijeGallery(slug, label, shots, kind) {
+  var alts = { 'portada': 'vista frontal', 'angulo-1': 'primer ángulo', 'angulo-2': 'segundo ángulo', 'modelo': 'lucido por una modelo', 'set': 'set completo con aretes' };
+  return shots.map(function (s) {
+    return { src: 'assets/images/products/' + slug + '/' + slug + '-' + s + '.png', alt: (kind || 'Dije') + ' ' + label + ', ' + alts[s] };
+  });
+}
+[
+  { id: 'evora-dije', slug: 'evora', name: 'Evora', category: 'Alta Joyería', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Elegante dije de estilo halo elaborado en platino 900, protagonizado por un zafiro azul natural de talla ovalada y color profundo. La gema central está enmarcada por una delicada orla de diez piedras brillantes que aportan luminosidad y un acabado floral clásico. Rematado con un pasante de diseño atemporal, es una pieza de alta joyería duradera y sofisticada.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Platino 900'], ['Piedra central', 'Zafiro azul natural, talla ovalada'], ['Longitud', '11 mm'], ['Ancho', '7 mm']] },
+  { id: 'latido-dije', slug: 'latido', name: 'Latido', category: 'Joyería en Oro', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Dije de diseño clásico y atemporal con un topacio azul natural de corte ovalado, montado en oro blanco de 18 quilates. Una pieza sofisticada y llena de luz, ideal para cualquier ocasión.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro blanco de 18k'], ['Piedra', 'Topacio azul natural, corte ovalado'], ['Longitud', '18 mm'], ['Ancho', '11 mm']] },
+  { id: 'infinito-dije', slug: 'infinito', name: 'Infinito', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Dije de diseño clásico y atemporal elaborado en plata ley 925, con una esmeralda natural colombiana de corte cuadrado (4 × 4 mm). Una pieza delicada y elegante, perfecta para lucir en cualquier ocasión.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925'], ['Piedra', 'Esmeralda natural colombiana, corte cuadrado'], ['Dimensiones de la piedra', '4 × 4 mm']] },
+  { id: 'mariposa-encanto-dije', slug: 'mariposa-encanto', name: 'Mariposa Encanto', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'set', 'modelo'],
+    availability: 'Disponible en inventario',
+    desc: 'Delicado dije con silueta de mariposa elaborado en plata de ley 925, coronado en el centro por una vibrante esmeralda natural colombiana de corte redondo. Una pieza femenina, luminosa y llena de vida que resalta por su diseño sutil y el color único de la gema.',
+    specs: [['Material', 'Plata de ley 925'], ['Piedra', 'Esmeralda natural colombiana, corte redondo'], ['Dimensiones', '7 × 7 mm aprox.'], ['Esmeralda', '2,1 mm'], ['Set completo', 'Dije y aretes de mariposa. Consúltalo por WhatsApp']] },
+  { id: 'destello-de-amor-dije', slug: 'destello-de-amor', name: 'Destello de Amor', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Elegante dije de diseño minimalista en forma de gota abierta, elaborado en plata ley 925 de acabado pulido. En su base luce engastada una auténtica esmeralda natural colombiana tallada en cabujón forma lágrima, destacando por su intenso color verde y brillo natural.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado pulido'], ['Piedra', 'Esmeralda natural colombiana, cabujón forma lágrima'], ['Longitud', '3,0 cm'], ['Ancho', '10 mm']] },
+  { id: 'arbol-de-la-vida-dije', slug: 'arbol-de-la-vida', name: 'Árbol de la Vida', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'modelo'],
+    desc: 'Elegante dije en plata de ley 925 que resalta la belleza de dos esmeraldas naturales colombianas. Su diseño clásico y delicado combina una piedra principal de corte oval coronada por una sutil esmeralda redonda en engaste de garras, creando una pieza atemporal con el brillo intenso y auténtico de las gemas de Colombia.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925'], ['Piedras', 'Dos esmeraldas naturales colombianas: oval y redonda'], ['Longitud', '2,1 cm'], ['Ancho', '7,4 mm']] },
+
+  /* ---------- Hilera 2 (5 dijes). Nombres PROVISIONALES: reemplazar cuando el cliente los defina. ---------- */
+  { id: 'dije-esmeralda-rectangular', slug: 'dije-esmeralda-rectangular', label: 'Luna', name: 'Luna', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Elegante dije con una esmeralda natural colombiana de corte rectangular y vibrante color verde. Montado en plata de ley 925 con un engaste minimalista de cuatro garras, fusiona un diseño clásico y atemporal con un toque moderno, ideal para destacar en cualquier ocasión.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925'], ['Piedra', 'Esmeralda natural colombiana, corte rectangular'], ['Engaste', 'Cuatro garras'], ['Longitud', '11 mm'], ['Ancho', '4,7 mm']] },
+  { id: 'dije-filigrana', slug: 'dije-filigrana', label: 'Brilla', name: 'Brilla', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Dije elaborado en plata ley 925 de acabado brillante. Su diseño artístico presenta una delicada estructura calada con ondas suaves y pequeños detalles alrededor de la gema, evocando una estética orgánica y artesanal única. En el centro luce una auténtica esmeralda natural colombiana redonda en talla cabujón (corte liso y pulido sin facetas que resalta la profundidad, el color verde intenso y la textura natural de la piedra).',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado brillante'], ['Piedra', 'Esmeralda natural colombiana, redonda, talla cabujón'], ['Longitud', '3,0 cm'], ['Ancho', '1,8 cm']] },
+  { id: 'dije-geometrico', slug: 'dije-geometrico', label: 'Imperial', name: 'Imperial', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Elegante dije de diseño moderno con silueta triangular estilizada y bordes suavizados. Elaborado en auténtica plata ley 925 con un acabado pulido tipo espejo que realza su brillo natural. En su interior calado, una piedra verde de corte redondo (esmeralda) es la protagonista, coronada delicadamente por un pequeño balín de plata que aporta equilibrio y distinción. Su asa integrada en la parte superior permite deslizar la cadena de forma limpia y fluida.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado pulido tipo espejo'], ['Piedra', 'Piedra verde de corte redondo (esmeralda)'], ['Dimensiones', '9 × 10 mm']] },
+  { id: 'dije-cruz', slug: 'dije-cruz', label: 'Cruz de Luz', name: 'Cruz de Luz', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Elegancia atemporal y fe se unen en este exclusivo dije de cruz, una pieza diseñada para destacar por su sobriedad y distinción. Elaborado artesanalmente en plata de ley 925 con un impecable acabado liso y pulido por manos de expertos joyeros, su diseño contemporáneo de líneas limpias enmarca con maestría el punto focal de la joya. En el centro de la cruz reposa una esmeralda natural colombiana de talla rectangular (baguette), seleccionada por su profundo color verde intenso y su brillo excepcional. Engastada con precisión al ras del metal para garantizar seguridad y comodidad, esta gema aporta un toque de lujo auténtico y sofisticación.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925, acabado liso y pulido'], ['Piedra', 'Esmeralda natural colombiana, talla rectangular (baguette)'], ['Dimensiones', '5,0 × 2,0 cm'], ['Elaboración', 'Artesanal, por expertos joyeros']] },
+  { id: 'dije-triangulo', slug: 'dije-triangulo', label: 'Destino', name: 'Destino', category: 'Joyería en Plata', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Geometría y elegancia en una sola pieza. Este dije de diseño minimalista en forma de triángulo está elaborado en plata ley 925 de acabado brillante, enmarcando una auténtica esmeralda natural colombiana de corte redondo suspendida en su interior. Una joya versátil y contemporánea, perfecta para darle un toque de color sutil y sofisticado a tu día a día.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado brillante'], ['Piedra', 'Esmeralda natural colombiana, corte redondo'], ['Dimensiones', '10 × 10 mm']] },
+
+  /* ---------- Hilera 3 (5 dijes) ---------- */
+  { id: 'elegancia-dije', slug: 'elegancia', name: 'Elegancia', category: 'Joyería en Plata', price: '$350.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Destaca tu estilo con la elegancia atemporal de esta pieza única. Elaborado en auténtica plata ley 925 con acabado brillante, este dije de diseño vertical y estilizado tiene como protagonista una esmeralda natural colombiana de 4 mm, reconocida mundialmente por su tono verde intenso y profundo. La gema central está escoltada en ambos extremos por destellantes circonitas suizas de corte redondo que aportan un brillo excepcional y enmarcan la pureza del verde. Una joya versátil y refinada.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado brillante'], ['Piedras', 'Esmeralda natural colombiana de 4 mm y circonitas suizas de corte redondo'], ['Dimensiones', '23 mm x 0,4 mm']] },
+  { id: 'cruz-de-amor-dije', slug: 'cruz-de-amor', name: 'Cruz de Amor', category: 'Joyería en Plata', price: '$400.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Lleva contigo el brillo inconfundible de la gema más emblemática de Colombia. Este delicado dije en forma de cruz combina esmeraldas naturales en cortes variados —cuadrado, redondo y baguette— meticulosamente engastadas a mano en plata de ley 925 de acabado pulido. Una pieza atemporal elaborada por maestros joyeros que une fe, tradición y alta artesanía en cada detalle.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado pulido'], ['Piedras', 'Esmeraldas naturales colombianas en cortes cuadrado, redondo y baguette'], ['Dimensiones', '23 x 12 mm']] },
+  { id: 'trebol-de-amor-dije', slug: 'trebol-de-amor', name: 'Trébol de Amor', category: 'Joyería en Plata', price: '$650.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Delicado dije de diseño orgánico inspirado en tres pétalos estilizados, elaborado en oro blanco de 18 quilates con acabado brillante. En su centro destaca una vibrante esmeralda natural de corte redondo de 2 mm, engastada con cuatro garras que maximizan su luminosidad y color. Una pieza sutil, atemporal y versátil, perfecta para llevar a diario o como un regalo significativo.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro blanco de 18k, acabado brillante'], ['Piedra', 'Esmeralda natural, corte redondo de 2 mm'], ['Engaste', 'Cuatro garras']] },
+  { id: 'serena-dije', slug: 'serena', name: 'Serena', category: 'Joyería en Plata', price: '$650.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Descubre la sofisticación clásica con este exclusivo dije elaborado en plata de ley 925, protagonizado por una auténtica esmeralda natural colombiana. Su intensa tonalidad verde, característica de las mejores gemas de Colombia, resalta gracias a su corte rectangular (talla esmeralda) y un delicado marco exterior de microcircones que aportan un brillo sutil y elegante. El engaste de cuatro garras garantiza la máxima seguridad de la piedra, mientras que su pasacadenas pulido de tamaño cómodo permite adaptarlo fácilmente a diferentes estilos y grosores de cadena. Una joya versátil y atemporal, ideal como regalo especial o para añadir un toque de distinción a tu colección personal.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925'], ['Piedra', 'Esmeralda natural colombiana, corte rectangular (talla esmeralda), con marco de microcircones'], ['Engaste', 'Cuatro garras'], ['Dimensiones', '15 x 6,0 mm']] },
+  { id: 'divina-dije', slug: 'divina', name: 'Divina', category: 'Joyería en Plata', price: '$1.000.000',
+    shots: ['portada', 'angulo-1', 'angulo-2'],
+    desc: 'Luce la belleza auténtica de la naturaleza con este sofisticado dije protagonizado por una esmeralda 100% natural de origen colombiano. Seleccionada por su intenso color verde vibrante y su brillo excepcional, su talla ovalada resalta la pureza y profundidad de la gema. La piedra está asegurada en un delicado engaste de cuatro uñas fabricado en plata de ley 925 con un fino baño de rodio, lo que le otorga el brillo espejo, la durabilidad y la apariencia lujosa del oro blanco. Cada detalle de su estructura y su pasa-cadena ha sido trabajado por manos joyeras expertas, garantizando un acabado impecable y una pieza atemporal.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Esmeralda 100% natural colombiana, talla ovalada'], ['Engaste', 'Cuatro uñas']] },
+
+  /* ---------- Hilera 4 (5 dijes) ---------- */
+  { id: 'tortuga-encanto-dije', slug: 'tortuga-encanto', name: 'Tortuga Encanto', category: 'Joyería en Plata', price: '$110.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Añade un toque de distinción, elegancia y simbolismo a tu colección con este exclusivo dije de tortuga. Una joya que destaca por su minucioso trabajo artesanal y un brillo inigualable, ideal para lucir a diario o en ocasiones especiales. Elaborado en plata ley 925 de alta calidad con acabado pulido espejo que realza su luminosidad. Su caparazón esculpido luce un delicado patrón hexagonal en relieve que aporta textura y profundidad, y está engastado con circonitas blancas de alto brillo en cada celda, complementadas por dos sutiles piedras en tono rubí que dan vida a los ojos. Incluye una argolla superior amplia y resistente, perfecta para adaptarse a cadenas de distintos grosores.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, acabado pulido espejo'], ['Piedras', 'Circonitas blancas de alto brillo y dos piedras en tono rubí'], ['Dimensiones', '2,0 x 2,5 cm']] },
+  { id: 'destello-filigrana-dije', slug: 'destello-filigrana', name: 'Destello', category: 'Joyería en Plata', price: '$250.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Una pieza única que fusiona la tradición artesanal con un diseño contemporáneo. Este dije está elaborado a mano en plata ley 925 mediante la técnica ancestral de la filigrana, entrelazando finos hilos de plata en una estructura triangular geométrica y estilizada. En su centro destaca una esmeralda natural colombiana de talla rectangular, cuyo verde intenso contrasta con el brillo del metal. Su diseño se completa con cinco delicados flecos rígidos en cascada que aportan movimiento y sofisticación a cada paso.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925, técnica de filigrana elaborada a mano'], ['Piedra', 'Esmeralda natural colombiana, talla rectangular'], ['Dimensiones', '5,5 x 1,0 cm']] },
+  { id: 'blue-amore-dije', slug: 'blue-amore', name: 'Blue Amore', category: 'Joyería en Plata', price: '$480.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Realza tu estilo con la elegancia atemporal de este exclusivo dije, una pieza de alta joyería elaborada a mano por expertos joyeros. Su diseño moderno de líneas fluidas y envolventes abraza un zafiro natural certificado de corte ovalado (6x5 mm), destacando su profundo y sofisticado tono azul. Los bordes curvos están delicadamente adornados con micro-engastes brillantes que aportan un destello sutil y equilibrado sin restar protagonismo a la gema central. Fabricado en plata de ley 925, cuenta con un fino baño de rodio que no solo le otorga el acabado luminoso y distinguido del oro blanco, sino que también protege la joya contra el desgaste y el oscurecimiento, garantizando su brillo por mucho más tiempo.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Zafiro natural certificado, corte ovalado de 6 x 5 mm'], ['Dimensiones', '2,5 x 1,0 cm']] },
+  { id: 'princesa-dije', slug: 'princesa', name: 'Princesa', category: 'Joyería en Plata', price: '$185.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Lleva contigo el encanto y la buena fortuna con este delicado dije en forma de gatito, una pieza única elaborada por expertos joyeros. Su diseño minimalista y tierno enmarca en el centro una auténtica esmeralda natural colombiana de corte redondo, destacando su vibrante y característico tono verde. Con detalles sutiles en sus orejas y bigotes, esta joya combina la ternura de una pieza temática con la distinción de una de las gemas más preciadas del mundo. Fabricado en plata de ley 925 de alta calidad con un acabado brillante y pulido, es el accesorio ideal para el uso diario o el regalo perfecto para los amantes de los gatos y la joyería fina.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925, acabado brillante y pulido'], ['Piedra', 'Esmeralda natural colombiana, corte redondo'], ['Dimensiones', '15 x 10 mm']] },
+  { id: 'aurora-dije', slug: 'aurora', name: 'Aurora', category: 'Joyería en Plata', price: '$220.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Un toque de sofisticación minimalista. Este delicado dije en plata ley 925 con baño de rodio ofrece el brillo y la apariencia del oro blanco. Su diseño fluido en forma de lágrima estilizada resalta una auténtica esmeralda natural de corte redondo en la base, complementada con un sutil detalle brillante en la parte superior. Perfecto para llevar a diario o como un regalo inolvidable.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925 con baño de rodio'], ['Piedra', 'Esmeralda natural, corte redondo'], ['Dimensiones', '2,0 cm x 0,8 mm']] },
+
+  /* ---------- Hilera 5 (3 dijes) ---------- */
+  { id: 'alegria-dije', slug: 'alegria', name: 'Alegría', category: 'Joyería en Plata', price: '$180.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Lleva contigo la historia y la riqueza de nuestra tierra. Este dije de diseño precolombino, elaborado artesanalmente en plata de ley 925, rinde homenaje al arte ancestral colombiano. En su centro destaca una auténtica esmeralda natural colombiana en corte gota (lágrima), aportando un brillo único y vibrante. Una joya cargada de identidad, tradición y elegancia.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925, elaboración artesanal'], ['Piedra', 'Esmeralda natural colombiana, corte gota (lágrima)'], ['Dimensiones', '3,0 x 1,0 cm']] },
+  { id: 'redencion-dije', slug: 'redencion', name: 'Redención', category: 'Joyería en Plata', price: '$210.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Un símbolo clásico con un toque de color vibrante y distinción. Este delicado dije de cruz está elaborado en plata de ley 925 con baño de rodio, lo que le brinda un brillo impecable y mayor protección. En su centro destaca un rubí natural oscuro y brillante de corte redondo, rodeado por cinco circonitas talla marquesa que estilizan su silueta y maximizan su destello. Una pieza sofisticada y llena de significado, ideal para regalar o lucir a diario.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedras', 'Rubí natural de 3,0 mm, corte redondo, y cinco circonitas talla marquesa'], ['Dimensiones', '2,5 x 1,0 cm']] },
+  { id: 'amor-azul-dije', slug: 'amor-azul', name: 'Amor Azul', category: 'Joyería en Plata', price: '$1.200.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Sofisticación atemporal en una pieza de alta joyería. Este fino dije clásico tipo rosetón está elaborado en plata de ley 925 con baño de rodio (efecto oro blanco), un acabado de lujo que aporta un brillo espejo duradero y protege la joya contra el deslustre. Su diseño enmarcado en un halo luminoso de piedras blancas resalta un imponente zafiro natural de buen tamaño y corte ovalado, de un tono azul profundo y enigmático. Una joya clásica, distinguida y llena de presencia, ideal para ocasiones especiales o para elevar cualquier atuendo elegante.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Zafiro natural, corte ovalado de 6,5 x 9,3 mm, con halo de piedras blancas'], ['Dimensiones', '2,0 x 1,0 cm']] }
+].forEach(function (d) {
+  var label = d.label || d.name;
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, label, d.shots), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes en plata, tramo 1 (6 piezas). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'ilusion-aretes', slug: 'ilusion-aretes', name: 'Brisa Plateada', category: 'Joyería en Plata', price: '$650.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Aretes colgantes de halo en plata 925, con gancho de hilera de brillos y un dije móvil en forma de gota. En su centro lucen una esmeralda natural colombiana rodeada de microcirconitas blancas. Cierre de bisagra seguro.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata 925'], ['Piedra', 'Esmeralda natural colombiana de 4,0 x 5,5 mm, con microcirconitas blancas'], ['Largo', '2,8 cm'], ['Ancho', '0,8 cm']] },
+  { id: 'dulce-encanto-aretes', slug: 'dulce-encanto-aretes', name: 'Luz de Aurora', category: 'Joyería en Plata', price: '$650.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Eleva tu estilo con la profundidad y elegancia de estos aretes protagonizados por imponentes ágatas naturales de color verde intenso en corte lágrima. Cada gema central está enmarcada por un luminoso halo de microcirconitas blancas en engaste pavé, que aporta un destello sofisticado y ilumina el rostro. Fabricados en plata de ley 925 con un fino baño de rodio efecto oro blanco, ofrecen un acabado brillante, duradero y de estética clásica, ideal para eventos especiales o para elevar tu look diario.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Ágata verde natural, corte lágrima, con halo de microcirconitas blancas'], ['Dimensiones', '2,0 x 1,0 cm']] },
+  { id: 'luz-de-luna-aretes', slug: 'luz-de-luna-aretes', name: 'Encanto Lunar', category: 'Joyería en Plata', price: '$120.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes en plata de ley 925 con halo de circonitas y piedra central en forma de lágrima. Destacan por su estilo elegante y sofisticado.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925'], ['Piedra', 'Piedra central en forma de lágrima, con halo de circonitas']] },
+  { id: 'eterna-belleza-aretes', slug: 'eterna-belleza-aretes', name: 'Destello Celeste', category: 'Joyería en Plata', price: '$2.600.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Exclusivos y finos aretes en plata de ley con esmeraldas naturales colombianas de gran tamaño en forma de lágrima, acompañadas en su parte inferior por un triángulo de esmeraldas de adorno. Piedras de buen color y brillo, elaboradas por manos de joyeros expertos que se lucieron en la creación de esta fina joya.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley'], ['Piedras', 'Esmeraldas naturales colombianas, 3,33 ct en total'], ['Dimensiones', '3,5 cm de largo x 0,9 cm de ancho']] },
+  { id: 'sofia-aretes', slug: 'sofia-aretes', name: 'Alma Serena', category: 'Joyería en Plata', price: '$695.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes cortos de gancho con sistema de clip, en plata 925 con esmeraldas colombianas de excelente color y brillo, de forma ovalada y rodeadas por un halo de brillantes circonitas. Su tamaño y estilo los hacen ideales tanto para la oficina como para un cóctel.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata 925'], ['Piedras', 'Esmeraldas colombianas ovaladas, 0,50 ct, con halo de circonitas'], ['Dimensiones', '1,5 cm x 0,6 mm']] },
+  { id: 'victoria-aretes', slug: 'victoria-aretes', name: 'Estrella de Cristal', category: 'Joyería en Plata', price: '$180.000',
+    shots: ['portada', 'angulo-1'],
+    desc: 'Candongas de plata ley 925 con baño de rodio, efecto oro blanco, y sistema de seguridad en su agarre. Están engastadas con circonitas en su frontal y posterior. Diseño ágil y elegante.',
+    specs: [['Material', 'Plata ley 925 con baño de rodio'], ['Piedras', 'Circonitas en el frente y la parte posterior'], ['Dimensiones', '3,0 cm x 0,25 mm']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes en plata, tramo 2 (6 piezas). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'primavera-aretes', slug: 'primavera-aretes', name: 'Brillo de Luna', category: 'Joyería en Plata', price: '$110.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Finos aretes en plata de ley 925 con circonitas suizas de alta calidad y brillo, y baño de rodio efecto oro blanco para realzar la finura del metal. Su diseño moderno y atemporal une lágrimas encontradas de diferente tamaño, circundadas por halos de circonitas. Su tamaño los hace muy versátiles: se pueden llevar a diario o en ocasiones especiales.',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedras', 'Circonitas suizas de alta calidad'], ['Dimensiones', '2,0 cm x 0,8 mm']] },
+  { id: 'glamour-aretes', slug: 'glamour-aretes', name: 'Flor de Nácar', category: 'Joyería en Plata', price: '$1.100.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes largos y elegantes de sutil diseño, con zafiros naturales azules de talla marquesa (1,10 ct), de color profundo y certificados, lo que les da mucha exclusividad. Elaborados con especial esmero por nuestros joyeros especializados.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata'], ['Piedras', 'Zafiros naturales certificados, talla marquesa, 1,10 ct'], ['Dimensiones', '4,0 x 1,0 cm']] },
+  { id: 'angel-aretes', slug: 'angel-aretes', name: 'Armonía Plateada', category: 'Joyería en Plata', price: '$350.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes de perla natural con sistema de omega, lo que les da un toque de elegancia y personalidad. Un halo entorchado de apariencia envejecida rodea las perlas y le da carácter al estilo. Las piedras naturales de nuestras joyas son escogidas con particular esmero y dedicación para inspirar nuestros diseños.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata'], ['Piedra', 'Perla natural, con cierre tipo omega'], ['Dimensiones', '14 mm']] },
+  { id: 'brisa-aretes', slug: 'brisa-aretes', name: 'Perla Celestial', category: 'Joyería en Plata', price: '$490.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes de halo con esmeraldas naturales colombianas redondas de bonito color y brillo (3,5 mm), con sistema de huggies. Destacan por su sencillez y por la belleza natural de sus piedras.',
+    specs: [['Material', 'Plata'], ['Piedras', 'Esmeraldas naturales colombianas redondas de 3,5 mm, con halo'], ['Dimensiones', '7,5 mm x 12,0 mm']] },
+  { id: 'delicadeza-aretes', slug: 'delicadeza-aretes', name: 'Sueño de Plata', category: 'Joyería en Plata', price: '$1.500.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Este par de aretes destaca por sus esmeraldas naturales de color verde intenso y forma ovalada, con sistema de seguridad huggies que los hace muy prácticos de llevar. Las piedras son certificadas y las de adorno que las acompañan son circonitas suizas de excelente calidad y brillo.',
+    specs: [['Material', 'Plata'], ['Piedras', 'Esmeraldas naturales certificadas de 5 x 3 mm, ovaladas, con circonitas suizas'], ['Dimensiones', '16 mm x 0,3 mm']] },
+  { id: 'silver-glow-aretes', slug: 'silver-glow-aretes', name: 'Aura Divina', category: 'Joyería en Plata', price: '$480.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes largos con cuatro esmeraldas naturales colombianas redondas que acompañan este diseño estilizado y elegante, lleno de detalles que lo hacen una joya única. Elegantes y sobrios, una joya que debe estar en tu joyero personal. Piedras naturales certificadas.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata'], ['Piedras', 'Cuatro esmeraldas naturales colombianas redondas, certificadas'], ['Dimensiones', '4,0 x 1,0 cm']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes en plata, tramo 3 (2 piezas confirmadas). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'alma-aretes', slug: 'alma-aretes', name: 'Alma', category: 'Joyería en Oro', price: '$2.100.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Candongas clásicas de tamaño medianamente pequeño, muy discretas y elegantes por el tono blanco del metal y el liso pulido brillante de su superficie. Ideales para cualquier ocasión.',
+    specs: [['Material', 'Oro blanco de 18k'], ['Cierre', 'Sistema de seguridad de aguja'], ['Dimensiones', '1,1 cm x 0,4 mm']] },
+  { id: 'perla-de-luz-aretes', slug: 'perla-de-luz-aretes', name: 'Belleza Eterna', category: 'Joyería en Plata', price: '$430.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes de plata de ley 925 con baño de rodio efecto oro blanco, de diseño de ramas con engaste de circonitas. Sus piedras principales son perlas naturales en forma de pera, de muy bonito brillo y color. Este diseño muestra la creatividad de nuestros joyeros y la exclusividad de estas perlas, únicas en su forma e identidad. Todas las piedras naturales de nuestras joyas van respaldadas por su certificado de originalidad y garantía por escrito de la originalidad de todos los materiales.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedras', 'Perlas naturales en forma de pera, con circonitas'], ['Dimensiones', '3,0 x 1,0 cm'], ['Perlas', '1,2 cm x 0,9 mm']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes en plata, hilera 3 (piezas 5 y 6). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'lluvia-de-estrellas-aretes', slug: 'lluvia-de-estrellas-aretes', name: 'Lluvia de Estrellas', category: 'Joyería en Plata', price: '$150.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Hermosas candongas en plata de ley 925 con baño de rodio efecto oro blanco, con detalle de piedra en forma de corazón de color azul zafiro. Este color, junto al blanco del metal, les da un toque de elegancia y sobriedad. Las piedras de adorno son circonitas que imitan diamantes.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedras', 'Corazón azul zafiro, con circonitas'], ['Dimensiones', '2,0 cm']] },
+  { id: 'encanto-imperial-aretes', slug: 'encanto-imperial-aretes', name: 'Encanto Imperial', category: 'Joyería en Plata', price: '$1.580.000',
+    shots: ['portada', 'modelo'],
+    desc: 'Finas candongas en plata de ley 925 con baño de rodio efecto oro blanco, con piedras de esmeralda natural colombiana intercaladas con circonitas blancas. Esta combinación de tonalidades les imprime mucha identidad y estilo. Es una pieza única que debería hacer parte de tu joyero.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedras', 'Esmeralda natural colombiana (0,44 ct), con circonitas blancas'], ['Dimensiones', '2,5 cm x 1,7']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes, tramo 4: topos en oro blanco 18k (1 pieza). ---------- */
+[
+  { id: 'cristal-aretes', slug: 'cristal-aretes', name: 'Cristal de Luna', category: 'Joyería en Plata', price: '$3.460.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Aretes cortos tipo topo en oro blanco de 18k. Sus piedras son topacios naturales de color azul vivo, intenso y brillante. Su tamaño es medio: no pasarán desapercibidos y darán fuerza a tus outfits. Esta fina y exclusiva joya te hará ver fenomenal en un ambiente de fiesta o cóctel. Certificado de originalidad respaldado con el nombre del almacén.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro blanco de 18k'], ['Piedras', 'Topacios naturales azules'], ['Dimensiones', '13 x 10 mm']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Topos en plata (2 piezas). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'primavera-topos', slug: 'primavera-topos', name: 'Magnolia Real', category: 'Joyería en Plata', price: '$980.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Elegancia atemporal y diseño minimalista se unen en este par de topos elaborados en plata ley 925 de alto brillo. Cada pieza destaca por una auténtica esmeralda natural colombiana de talla redonda y 4 mm de diámetro, reconocida mundialmente por su intenso y vibrante color verde. Gracias a su engaste al bisel (borde liso de plata que rodea completamente la gema), la piedra queda protegida contra los golpes cotidianos y no se engancha en la ropa ni en el cabello, lo que los convierte en el accesorio ideal para el uso diario o para dar un toque sofisticado a cualquier ocasión.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925 de alto brillo'], ['Piedra', 'Esmeralda natural colombiana, talla redonda de 4 mm'], ['Engaste', 'Al bisel']] },
+  { id: 'glamour-topos', slug: 'glamour-topos', name: 'Elegancia Natural', category: 'Joyería en Plata', price: '$250.000',
+    shots: ['portada', 'modelo'],
+    desc: 'Luce la elegancia atemporal de la auténtica esmeralda colombiana con estos sofisticados topos. Su diseño minimalista resalta el verde vibrante y profundo de cada gema, con inclusiones que dejan a la vista su naturalidad e identidad, lo que los convierte en el accesorio ideal tanto para el uso diario como para ocasiones especiales.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Plata ley 925'], ['Piedra', 'Esmeralda natural colombiana de 3,0 mm'], ['Cierre', 'Sistema de topo']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Topos'), availability: d.availability, specs: d.specs
+  });
+});
+
+/* ---------- Aretes en plata, hilera 4 (7 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'corona-esmeralda-topos', slug: 'corona-esmeralda-topos', name: 'Topos Corona con Esmeralda (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'huggie-u-esmeralda-aretes', slug: 'huggie-u-esmeralda-aretes', name: 'Huggie en U con Esmeralda (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'barras-esmeraldas-aretes', slug: 'barras-esmeraldas-aretes', name: 'Colgantes de Barras con Esmeraldas (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'triangulo-esmeraldas-topos', slug: 'triangulo-esmeraldas-topos', name: 'Topos Triángulo de Esmeraldas (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'oval-halo-topos', slug: 'oval-halo-topos', name: 'Topos Ovalados con Halo (provisional)', kind: 'Topos', shots: ['portada', 'modelo'] },
+  { id: 'medallon-esmeralda-topos', slug: 'medallon-esmeralda-topos', name: 'Topos Medallón con Esmeralda (provisional)', kind: 'Topos', shots: ['portada'] },
+  { id: 'gota-halo-huggie-aretes', slug: 'gota-halo-huggie-aretes', name: 'Huggie con Gota y Halo (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Plata', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, d.kind),
+    specs: [['Material', 'Plata']]
+  });
+});
+
+/* ---------- Oro Blanco 18k (aretes). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'huggies-pave-aretes', slug: 'huggies-pave-aretes', name: 'Huggies Pavé (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'aros-esmeraldas-aretes', slug: 'aros-esmeraldas-aretes', name: 'Aros con Esmeraldas (provisional)', shots: ['portada', 'modelo'] },
+  { id: 'huggie-ancho-aretes', slug: 'huggie-ancho-aretes', name: 'Huggie Ancho Pavé (provisional)', shots: ['portada', 'angulo-1', 'modelo'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'),
+    specs: [['Material', 'Oro blanco de 18k']]
+  });
+});
+
+/* ---------- Candongas en oro amarillo de 18k (hilera 1, 5 piezas). Textos del cliente con ortografía corregida. ---------- */
+[
+  { id: 'primavera-candongas', slug: 'primavera-candongas', name: 'Primavera', price: '$2.420.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Candongas lisas de pulido brillante, clásicas, atemporales y versátiles, en oro amarillo de 18k. Su tamaño mediano y robusto las convierte en una joya con mucho carácter. Lucen bien en toda ocasión: un infaltable que debe estar sí o sí en tu joyero. Todas nuestras joyas salen con garantía de por vida, por escrito y con el nombre del almacén.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Dimensiones', '2,0 cm x 0,35 cm']] },
+  { id: 'glamour-candongas', slug: 'glamour-candongas', name: 'Glamour', price: '$2.180.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Candongas lisas de pulido brillante, clásicas, atemporales y versátiles, en oro amarillo de 18k. Su tamaño es medianamente grande. Muy versátiles: puedes llevarlas en toda ocasión y quedarán bien con todos tus outfits. Todas nuestras joyas salen con garantía de por vida, por escrito y con el nombre del almacén.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Dimensiones', '3,2 cm x 0,25 cm']] },
+  { id: 'angel-candongas', slug: 'angel-candongas', name: 'Ángel', price: '$2.050.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Eleva tu estilo diario con el brillo atemporal de estas sofisticadas candongas entorchadas en oro amarillo de 18 quilates. Su diseño destaca por una silueta en espiral fluida (estilo melcocha) que captura y refleja la luz desde cada ángulo, aportando movimiento y un toque moderno a un clásico de la joyería. Todas nuestras joyas cuentan con certificado de originalidad por los materiales en que están fabricadas.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Diseño', 'Entorchado en espiral (estilo melcocha)'], ['Dimensiones', '2,5 cm x 0,3 cm']] },
+  { id: 'brisa-candongas', slug: 'brisa-candongas', name: 'Brisa', price: '$1.480.000',
+    shots: ['portada', 'modelo'],
+    desc: 'Eleva tu estilo diario con estas elegantes candongas (argollas) elaboradas en auténtico oro amarillo de 18 quilates. Su diseño tubular de perfil redondo y acabado liso con brillo espejo aporta una luminosidad atemporal que combina fácilmente con cualquier atuendo, desde looks casuales hasta ocasiones formales. Cuentan con un práctico cierre de palanca articulado que asegura un ajuste firme, cómodo y seguro durante todo el día, facilitando su postura sin perder continuidad en la silueta circular del aro.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Cierre', 'Palanca articulado'], ['Dimensiones', '2,5 cm x 1,60 cm']] },
+  { id: 'delicadeza-candongas', slug: 'delicadeza-candongas', name: 'Delicadeza', price: '$1.750.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Elegantes y atemporales, estas candongas destacan por su diseño tubular con relieve en espiral (estilo melcocha o entorchado) y un acabado liso altamente pulido que refleja la luz con cada movimiento. Fabricadas en auténtico oro amarillo de 18 quilates, cuentan con un práctico y seguro broche de bisagra (cierre italiano o leverback) que facilita su postura y garantiza comodidad durante todo el día. Su estructura hueca las hace sumamente ligeras, convirtiéndolas en el accesorio ideal tanto para elevar un atuendo diario como para complementar una ocasión especial.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Cierre', 'Broche de bisagra (cierre italiano o leverback)'], ['Dimensiones', '2,0 cm x 0,3 cm']] },
+  { id: 'brillo-eterno-candongas', slug: 'brillo-eterno-candongas', name: 'Brillo Eterno', price: 'Consultar precio',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Eleva tu estilo diario con estas mini candongas tipo huggie en oro amarillo de 18k. Su estructura compacta cuenta con un engaste de garras que sostiene una fila de circonitas blancas de corte redondo, maximizando su luminosidad desde cualquier ángulo. Versátiles: ideales para usar solas o combinar en múltiples perforaciones (ear stack).',
+    specs: [['Material', 'Oro amarillo de 18k con acabado pulido espejo'], ['Piedras', 'Circonitas cúbicas (cubic zirconia) blancas de alto brillo'], ['Cierre', 'Bisagra oculta con broche a presión (clic)'], ['Dimensiones', '1,4 cm x 1,4 mm']] },
+  { id: 'estrella-polar-candongas', slug: 'estrella-polar-candongas', name: 'Estrella Polar', price: '$1.450.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Eleva tu estilo diario con la sofisticación atemporal de estas delicadas candongas tipo huggie, meticulosamente elaboradas en oro amarillo macizo de 18 quilates. Cada pieza destaca por una vibrante esmeralda natural colombiana de talla redonda engastada en garras, acompañada de sutiles diamantes naturales que aportan un destello extra de luminosidad. Su cierre de clic integrado garantiza un ajuste cómodo, seguro y continuo alrededor del lóbulo, convirtiéndolas en una joya versátil tanto para lucir sola como en combinaciones (ear stacking).',
+    specs: [['Material', 'Oro amarillo macizo de 18k'], ['Piedra principal', 'Esmeralda natural colombiana, talla redonda de 1,4 mm'], ['Diamantes', 'Naturales de 1,2 mm'], ['Cierre', 'Clic integrado'], ['Diámetro', '1,1 cm']] },
+  { id: 'ilusion-candongas', slug: 'ilusion-candongas', name: 'Ilusión', price: '$1.390.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Minicandongas tipo huggie en oro amarillo de 18 quilates con cierre de clic. Cuentan con esmeraldas naturales colombianas de talla redonda engastadas en 4 uñas. Una joya versátil, cómoda y con el brillo auténtico de nuestras gemas.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Piedra', 'Esmeralda natural colombiana, talla redonda de 2,0 mm'], ['Engaste', '4 uñas'], ['Cierre', 'Clic'], ['Diámetro', '1,1 cm']] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: d.price, desc: d.desc,
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Candongas'), availability: 'Disponible en inventario', specs: d.specs
+  });
+});
+
+/* Piezas sin precio publicado: el botón de WhatsApp de la ficha pide el precio en vez de citar "Consultar precio". */
+(function () {
+  var originalPopulate = populateProduct;
+  populateProduct = function (id) {
+    originalPopulate(id);
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (p && /^consultar/i.test(p.price)) {
+      var text = encodeURIComponent('Hola, quisiera conocer el precio y la disponibilidad de la pieza "' + p.name + '". ¿Me pueden ayudar?');
+      document.getElementById('pd-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + text;
+    }
+  };
+})();
+
+/* ---------- Fase 1: tipo y material por pieza ----------
+   Solo las piezas con datos reales entran a la página Colección. Los productos provisionales
+   del prototipo original (sin tipo) no se listan. 'material' puede ser un arreglo (pieza mixta). */
+var CATALOG_META = {};
+function tagProducts(ids, tipo, material) {
+  ids.forEach(function (id) { CATALOG_META[id] = { tipo: tipo, material: material }; });
+}
+tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata', 'armonia-plata',
+  'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
+  'anillos-de-mujer', 'plata');
+tagProducts(['victoria', 'magnifique', 'signature', 'queen', 'anillo-dama-oro'], 'anillos-de-mujer', 'oro');
+tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
+tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
+tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
+tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
+  'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
+  'elegancia-dije', 'cruz-de-amor-dije', 'serena-dije', 'divina-dije', 'trebol-de-amor-dije',
+  'tortuga-encanto-dije', 'destello-filigrana-dije', 'blue-amore-dije', 'princesa-dije', 'aurora-dije',
+  'alegria-dije', 'redencion-dije', 'amor-azul-dije'], 'dijes-y-cadenas', 'plata');
+tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'eterna-belleza-aretes',
+  'sofia-aretes', 'victoria-aretes',
+  'primavera-aretes', 'glamour-aretes', 'angel-aretes', 'brisa-aretes', 'delicadeza-aretes', 'silver-glow-aretes',
+  'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
+tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
+tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
+tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
+tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'triangulo-esmeraldas-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
+tagProducts(['huggie-u-esmeralda-aretes', 'barras-esmeraldas-aretes', 'gota-halo-huggie-aretes'], 'aretes-y-aros', 'plata');
+/* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
+var COLLECTION_IDS = { 'oro-blanco': ['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'] };
+var COLLECTION_HERO = {
+  'oro-blanco': {
+    material: 'oro',
+    banner: 'assets/images/home-propuesta/banner-oro-blanco.jpg',
+    alt: 'Colección de Oro Blanco de 18k de Joyería Los Andes',
+    title: 'Oro Blanco 18k',
+    text: ''
+  }
+};
+PRODUCTS.forEach(function (p) {
+  var m = CATALOG_META[p.id];
+  if (m) { p.tipo = m.tipo; p.material = m.material; }
+  Object.keys(COLLECTION_IDS).forEach(function (k) { if (COLLECTION_IDS[k].indexOf(p.id) > -1) p.coleccion = k; });
+  if (m && m.tipo === 'dijes-y-cadenas') p.subtipo = 'dije'; /* subtipo: 'dije' o 'cadena' */
+  /* Evora y Latido: fuera de las páginas de Plata y Oro por decisión del cliente (siguen en la vista de categoría). */
+  if (p.id === 'evora-dije' || p.id === 'latido-dije') p.excludeFromMaterialPages = true;
+});
+
+/* Cabecera de categoría (banner + texto de entrada). 'banner' vacío = solo el texto, sin imagen.
+   Banner recomendado: 2072 × 759 px, igual que el del Home y el de plata.
+   El banner de dijes dice "Plata 925", por eso solo se usa en la página de Plata. */
+var CATEGORY_HERO = {
+  'topos': {
+    banner: 'assets/images/home-propuesta/banner-topos-plata.jpg',
+    alt: 'Topos en Plata de Joyería Los Andes: elegancia y brillo para tu día a día',
+    eyebrow: 'Colección',
+    title: 'Topos en Plata',
+    text: ''
+  },
+  'dijes-y-cadenas': {
+    banner: 'assets/images/home-propuesta/banner-dijes-925.jpg',
+    alt: 'Colección de dijes y cadenas de Joyería Los Andes: dije y aretes de mariposa con esmeralda',
+    eyebrow: 'Colección',
+    title: 'Dijes y Cadenas',
+    text: 'Piezas delicadas con esmeraldas naturales colombianas y otras gemas elegidas por sus características especiales, para llevar cerca del corazón.'
+  }
+};
+
+/* Cabecera de cada página de material. Plata usa el banner existente; Oro todavía no tiene banner (solo texto). */
+var MATERIAL_HERO = {
+  plata: {
+    banner: 'assets/images/colecciones-en-plata.png',
+    alt: 'Colecciones en Plata de Joyería Los Andes: diseños elegantes y atemporales que realzan tu estilo',
+    eyebrow: 'Colecciones', title: 'Colecciones en Plata', text: ''
+  },
+  oro: {
+    banner: '',
+    alt: 'Colecciones en Oro de Joyería Los Andes',
+    eyebrow: 'Colecciones', title: 'Colecciones en Oro',
+    text: 'Joyas en oro de 18k con esmeraldas naturales colombianas, diamantes y otras gemas, para acompañar tus momentos más especiales.'
+  }
+};
+
+var CATALOG_SUBTYPES = {
+  'dijes-y-cadenas': [
+    { slug: '', label: 'Todo' },
+    { slug: 'dije', label: 'Dijes' },
+    { slug: 'cadena', label: 'Cadenas' }
+  ]
+};
+
+var CATALOG_MATERIALS = [
+  { slug: '', label: 'Todo' },
+  { slug: 'plata', label: 'Plata' },
+  { slug: 'oro', label: 'Oro' }
+];
+
+/* 'lock' = página de un material (#/coleccion/plata o #/coleccion/oro): sin selector de material. */
+var catalogState = { tipo: '', material: '', sub: '', lock: false };
+var lastCatalogHash = '';
+
+/* El platino (Evora) se muestra en la página de Oro: es un metal precioso y no es plata. */
+function productHasMaterial(p, material) {
+  if (!material) return true;
+  if (p.excludeFromMaterialPages) return false;
+  var list = Array.isArray(p.material) ? p.material : [p.material];
+  if (material === 'oro') return list.indexOf('oro') !== -1 || list.indexOf('platino') !== -1;
+  return list.indexOf(material) !== -1;
+}
+
+/* Lee la ruta: #/coleccion (todo) · #/coleccion/<categoría> · #/coleccion/<plata|oro> (página de material). */
+function syncCatalogFromHash() {
+  var r = parseRoute();
+  if (r.view !== 'coleccion') return;
+  if (!r.arg) { catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = ''; catalogState.lock = false; return; }
+  var isType = HOME_CATEGORIES.some(function (c) { return c.slug === r.arg; });
+  if (isType) {
+    if (catalogState.tipo !== r.arg) catalogState.sub = '';
+    catalogState.tipo = r.arg; catalogState.material = ''; catalogState.lock = false;
+  } else if (r.arg === 'oro' || r.arg === 'plata') {
+    catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = r.arg; catalogState.lock = true;
+  }
+}
+
+function rememberCatalogHash() {
+  if (parseRoute().view === 'coleccion') lastCatalogHash = location.hash;
+}
+
+/* Vista "Todas": una sección por categoría, en el orden de HOME_CATEGORIES. El banner de una categoría
+   (dijes) se antepone a sus piezas, pero solo en la página de Plata, porque dice "Plata 925". */
+function renderCatalogGroups(container, items) {
+  container.innerHTML = '';
+  function addSection(id, name, cfg, list) {
+    if (!list.length) return;
+    var withBanner = !!(cfg && cfg.banner && (cfg.material || 'plata') === catalogState.material);
+    var section = document.createElement('section');
+    section.className = 'catalog-group';
+    section.id = 'grupo-' + id;
+    section.setAttribute('aria-label', name);
+    section.innerHTML = withBanner
+      ? '<img class="catalog-hero-banner catalog-group-banner" src="' + cfg.banner + '" alt="' + cfg.alt + '" loading="lazy" decoding="async">' +
+        '<div class="catalog-hero-copy has-banner"><h3 class="visually-hidden">' + cfg.title + '</h3>' +
+        (cfg.text ? '<p class="catalog-hero-text">' + cfg.text + '</p>' : '') + '</div>'
+      : '<div class="catalog-group-head"><h3 class="catalog-group-title">' + name + '</h3><span class="gold-rule" aria-hidden="true"></span></div>';
+    var grid = document.createElement('div');
+    grid.className = 'product-grid catalog-results';
+    section.appendChild(grid);
+    container.appendChild(section);
+    renderProductCards(grid, list);
+  }
+  HOME_CATEGORIES.forEach(function (c) {
+    addSection(c.slug, c.name, CATEGORY_HERO[c.slug], items.filter(function (p) { return p.tipo === c.slug && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); }));
+  });
+  /* Colecciones propias del material (p. ej. Oro Blanco en la página de Oro), al final. */
+  Object.keys(COLLECTION_HERO).forEach(function (k) {
+    var cfg = COLLECTION_HERO[k];
+    if (cfg.material !== catalogState.material) return;
+    addSection(k, cfg.title, cfg, items.filter(function (p) { return p.coleccion === k; }));
+  });
+}
+
+/* ---------- Menú de salto (páginas de Plata y Oro) ----------
+   Enlaces fijos bajo el encabezado que llevan a cada categoría de la página; resalta la que se está viendo. */
+var jumpObserver = null;
+function renderJumpNav() {
+  var nav = document.getElementById('catalog-jump');
+  var groupsEl = document.getElementById('catalog-groups');
+  if (!nav || !groupsEl) return;
+  if (jumpObserver) { jumpObserver.disconnect(); jumpObserver = null; }
+  var sections = catalogState.lock && !catalogState.tipo ? [].slice.call(groupsEl.querySelectorAll('.catalog-group')) : [];
+  nav.hidden = sections.length < 2;
+  if (nav.hidden) { nav.innerHTML = ''; return; }
+  nav.innerHTML = '<div class="catalog-jump-row">' + sections.map(function (s) {
+    return '<a class="catalog-jump-link" href="#' + s.id + '" data-jump="' + s.id + '">' + s.getAttribute('aria-label') + '</a>';
+  }).join('') + '</div>';
+  if ('IntersectionObserver' in window) {
+    jumpObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        nav.querySelectorAll('.catalog-jump-link').forEach(function (a) {
+          var on = a.dataset.jump === en.target.id;
+          a.classList.toggle('is-active', on);
+          if (on) {
+            a.setAttribute('aria-current', 'true');
+            var row = a.parentNode;
+            if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+          } else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(function (s) { jumpObserver.observe(s); });
+  }
+}
+
+function applyCatalog() {
+  var results = document.getElementById('catalog-results');
+  if (!results) return;
+  rememberCatalogHash();
+  var items = PRODUCTS.filter(function (p) {
+    return p.tipo && (!catalogState.tipo || p.tipo === catalogState.tipo) &&
+      productHasMaterial(p, catalogState.material) &&
+      (!catalogState.sub || p.subtipo === catalogState.sub);
+  });
+  /* Sin categoría elegida ("Todas"): las piezas se agrupan por categoría, cada una con su encabezado
+     (y su banner, si lo tiene) para que no se vean mezcladas. Con una categoría elegida: una sola cuadrícula. */
+  var grouped = !catalogState.tipo && !catalogState.sub;
+  var groupsEl = document.getElementById('catalog-groups');
+  if (grouped) {
+    renderCatalogGroups(groupsEl, items);
+    results.innerHTML = '';
+    results.hidden = true;
+    groupsEl.hidden = items.length === 0;
+  } else {
+    renderProductCards(results, items);
+    groupsEl.innerHTML = '';
+    groupsEl.hidden = true;
+    results.hidden = items.length === 0;
+  }
+  renderCatalogExtras();
+  renderJumpNav();
+
+  var empty = document.getElementById('catalog-empty');
+  empty.hidden = items.length > 0;
+  document.getElementById('catalog-count').textContent =
+    items.length ? items.length + (items.length === 1 ? ' pieza' : ' piezas') : '';
+
+  document.querySelectorAll('[data-filter-material]').forEach(function (b) {
+    var on = b.dataset.filterMaterial === catalogState.material;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* Qué cabecera mostrar: dijes (banner solo en Plata) > cabecera del material > ninguna. */
+function currentHero() {
+  var cat = CATEGORY_HERO[catalogState.tipo];
+  if (cat && (catalogState.material === 'plata' || !catalogState.lock)) {
+    return { cfg: cat, banner: catalogState.material === 'plata' ? cat.banner : '', isCategory: true };
+  }
+  var mat = MATERIAL_HERO[catalogState.material];
+  if (mat) return { cfg: mat, banner: mat.banner, isCategory: false, slider: catalogState.material === 'oro' && catalogState.lock };
+  return null;
+}
+
+/* ---------- Slider de la página Colecciones en Oro ----------
+   Cada diapositiva es un banner terminado (texto incluido en la imagen). Medidas: 1920 × 640 px (computador) y
+   1920 × 1920 px (celular). 'movil' = ruta de la versión de celular; mientras no exista, el celular usa la de computador. */
+var GOLD_BANNERS = [
+  { pc: 'assets/images/home-propuesta/slider-oro-1-pc', movil: '', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' }
+];
+
+var GOLD_TRUST = [
+  { label: 'Oro de 18k', svg: '<circle cx="12" cy="15" r="6"/><path d="M9 6.5 12 3l3 3.5"/><path d="M9.5 15.5l1.7 1.7 3.3-3.6"/>' },
+  { label: 'Esmeraldas naturales colombianas', svg: '<path d="M7 3h10l4 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/>' },
+  { label: 'Diseño a la medida', svg: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/>' },
+  { label: 'Envíos a todo Colombia', svg: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>' }
+];
+
+var goldSliderTimer = null;
+
+function goldSliderHTML() {
+  var n = GOLD_BANNERS.length;
+  var slides = GOLD_BANNERS.map(function (s, i) {
+    return '<article class="gs-slide" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + n + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
+      '<picture>' +
+        (s.movil ? '<source media="(max-width: 767px)" srcset="' + s.movil + '.webp" type="image/webp"><source media="(max-width: 767px)" srcset="' + s.movil + '.jpg">' : '') +
+        '<source srcset="' + s.pc + '.webp" type="image/webp">' +
+        '<img src="' + s.pc + '.jpg" alt="' + s.alt + '" width="1920" height="640" decoding="async"' + (i ? ' loading="lazy"' : '') + '>' +
+      '</picture></article>';
+  }).join('');
+  var controls = n > 1
+    ? '<button type="button" class="gs-arrow gs-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button type="button" class="gs-arrow gs-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="gs-dots">' + GOLD_BANNERS.map(function (s, i) {
+        return '<button type="button" class="gs-dot' + (i ? '' : ' is-active') + '" data-gs-dot="' + i + '" aria-label="Ir al banner ' + (i + 1) + '"></button>';
+      }).join('') + '</div>'
+    : '';
+  return '<section class="gold-slider" aria-roledescription="carrusel" aria-label="Colecciones en Oro">' +
+      '<div class="gs-viewport"><div class="gs-track">' + slides + '</div></div>' + controls + '</section>';
+}
+
+function goldTrustHTML() {
+  return '<ul class="gold-trust">' + GOLD_TRUST.map(function (g) {
+    return '<li><svg viewBox="0 0 24 24" aria-hidden="true">' + g.svg + '</svg><span>' + g.label + '</span></li>';
+  }).join('') + '</ul>';
+}
+
+function initGoldSlider(root) {
+  clearInterval(goldSliderTimer);
+  var box = root.querySelector('.gold-slider');
+  if (!box) return;
+  var track = box.querySelector('.gs-track');
+  var slides = box.querySelectorAll('.gs-slide');
+  var dots = box.querySelectorAll('.gs-dot');
+  var n = slides.length, cur = 0, paused = false;
+  if (n < 2) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function go(i) {
+    cur = (i + n) % n;
+    track.style.transform = 'translateX(' + (-cur * 100) + '%)';
+    slides.forEach(function (s, k) {
+      var on = k === cur;
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      
+    });
+    dots.forEach(function (d, k) { d.classList.toggle('is-active', k === cur); });
+  }
+  box.querySelector('.gs-prev').addEventListener('click', function () { go(cur - 1); });
+  box.querySelector('.gs-next').addEventListener('click', function () { go(cur + 1); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.dataset.gsDot)); }); });
+
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); }
+    x0 = null; setTimeout(function () { paused = false; }, 6000);
+  });
+  box.addEventListener('mouseenter', function () { paused = true; });
+  box.addEventListener('mouseleave', function () { paused = false; });
+  box.addEventListener('focusin', function () { paused = true; });
+  box.addEventListener('focusout', function () { paused = false; });
+
+  if (!reduce) {
+    goldSliderTimer = setInterval(function () {
+      if (!document.body.contains(box) || !box.offsetParent) { clearInterval(goldSliderTimer); return; }
+      if (!paused && !document.hidden) go(cur + 1);
+    }, 5600);
+  }
+}
+
+/* Cabecera, chips de categoría, subfiltro y pie de la selección actual. */
+function renderCatalogExtras() {
+  var h = currentHero();
+  var index = document.getElementById('collections-index');
+  var hero = document.getElementById('catalog-hero');
+  var types = document.getElementById('catalog-types');
+  var matRow = document.getElementById('catalog-material');
+  var sub = document.getElementById('catalog-sub');
+  var foot = document.getElementById('catalog-footer');
+  index.classList.toggle('has-category-hero', !!h);
+
+  hero.hidden = !h;
+  if (h && h.slider && hero.dataset.kind === 'oro-slider') {
+    /* El slider ya está montado: no se reinicia al cambiar de filtro. */
+  } else if (h && h.slider) {
+    clearInterval(goldSliderTimer);
+    hero.dataset.kind = 'oro-slider';
+    hero.innerHTML = goldSliderHTML() +
+      '<div class="catalog-hero-copy gs-intro"><h2 class="visually-hidden">' + h.cfg.title + '</h2><p class="catalog-hero-text">' + h.cfg.text + '</p></div>' + goldTrustHTML();
+    initGoldSlider(hero);
+  } else if (h) {
+    clearInterval(goldSliderTimer);
+    hero.dataset.kind = '';
+    var cfg = h.cfg;
+    hero.innerHTML =
+      (h.banner ? '<img class="catalog-hero-banner" src="' + h.banner + '" alt="' + cfg.alt + '" decoding="async">' : '') +
+      '<div class="catalog-hero-copy' + (h.banner ? ' has-banner' : '') + '">' +
+      (h.banner
+        ? '<h2 class="visually-hidden">' + cfg.title + '</h2>'
+        : '<p class="eyebrow">' + cfg.eyebrow + '</p><h2 class="catalog-hero-title">' + cfg.title + '</h2><span class="gold-rule" aria-hidden="true"></span>') +
+      (cfg.text ? '<p class="catalog-hero-text">' + cfg.text + '</p>' : '') + '</div>';
+  } else {
+    clearInterval(goldSliderTimer);
+    hero.dataset.kind = '';
+    hero.innerHTML = '';
+  }
+
+  /* En la página de un material solo se listan las categorías que tienen piezas en ese material. */
+  var cats = HOME_CATEGORIES.filter(function (c) {
+    return !catalogState.lock || PRODUCTS.some(function (p) {
+      return p.tipo === c.slug && productHasMaterial(p, catalogState.material);
+    });
+  });
+  types.innerHTML = [{ slug: '', name: 'Todas' }].concat(cats.map(function (c) { return { slug: c.slug, name: c.name }; }))
+    .map(function (c) {
+      var on = c.slug === catalogState.tipo;
+      return '<button type="button" class="chip' + (on ? ' is-active' : '') + '" data-filter-tipo="' + c.slug + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + c.name + '</button>';
+    }).join('');
+
+  matRow.hidden = catalogState.lock;
+  types.hidden = catalogState.lock && !catalogState.tipo;
+
+  var subs = CATALOG_SUBTYPES[catalogState.tipo];
+  sub.hidden = !subs;
+  sub.innerHTML = subs ? subs.map(function (s) {
+    var on = s.slug === catalogState.sub;
+    return '<button type="button" class="chip chip-sub' + (on ? ' is-active' : '') + '" data-filter-sub="' + s.slug + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.label + '</button>';
+  }).join('') : '';
+
+  foot.hidden = !CATEGORY_HERO[catalogState.tipo];
+}
+
+/* Reemplaza la página Colección de app.js (solo en esta propuesta): una cuadrícula con filtros. */
+renderCollectionsIndex = function () {
+  var root = document.getElementById('collection-grid');
+  root.className = 'catalog-browser';
+  var materialChips = CATALOG_MATERIALS.map(function (m) {
+    return '<button type="button" class="chip chip-material" data-filter-material="' + m.slug + '" aria-pressed="false">' + m.label + '</button>';
+  }).join('');
+  var waText = encodeURIComponent('Hola, me interesa esta colección. ¿Me pueden dar información?');
+  var customWa = encodeURIComponent('Hola, me gustaría diseñar una joya a medida. ¿Me pueden asesorar?');
+  root.innerHTML =
+    '<div class="catalog-hero" id="catalog-hero" hidden></div>' +
+    '<div class="catalog-filters">' +
+      '<div class="chip-row" id="catalog-types" role="group" aria-label="Categoría"></div>' +
+      '<div class="chip-row chip-row-material" id="catalog-material" role="group" aria-label="Material">' + materialChips + '</div>' +
+      '<div class="chip-row chip-row-sub" id="catalog-sub" role="group" aria-label="Tipo de pieza" hidden></div>' +
+    '</div>' +
+    '<nav class="catalog-jump" id="catalog-jump" aria-label="Ir a una categoría" hidden></nav>' +
+    '<p class="catalog-count" id="catalog-count" aria-live="polite"></p>' +
+    '<div class="product-grid catalog-results" id="catalog-results"></div>' +
+    '<div class="catalog-groups" id="catalog-groups" hidden></div>' +
+    '<div class="catalog-empty" id="catalog-empty" hidden>' +
+      '<p class="catalog-empty-title">Estamos preparando esta colección</p>' +
+      '<p class="catalog-empty-text">Pronto verás aquí nuevas piezas. Si buscas algo en especial, con gusto te asesoramos.</p>' +
+      '<a class="btn btn-primary" href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waText + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>' +
+    '</div>' +
+    '<div class="catalog-footer" id="catalog-footer" hidden>' +
+      '<p class="catalog-footer-text">¿Buscas algo distinto? Creamos joyas únicas diseñadas exclusivamente para cada cliente.</p>' +
+      '<div class="catalog-footer-actions">' +
+        '<a class="btn btn-primary" href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + customWa + '" target="_blank" rel="noopener">Diseña tu joya</a>' +
+        '<a class="secondary-link" href="#/servicios">Conoce nuestra esencia <span class="secondary-link-arrow">→</span></a>' +
+      '</div>' +
+    '</div>';
+
+  root.addEventListener('click', function (e) {
+    var j = e.target.closest('[data-jump]');
+    if (j) {
+      e.preventDefault();
+      var target = document.getElementById(j.dataset.jump);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    var t = e.target.closest('[data-filter-tipo]');
+    var m = e.target.closest('[data-filter-material]');
+    var s = e.target.closest('[data-filter-sub]');
+    if (t) {
+      catalogState.tipo = t.dataset.filterTipo;
+      catalogState.sub = '';
+      /* En la página de un material la dirección se mantiene (#/coleccion/plata); en el resto sigue la categoría. */
+      if (!catalogState.lock) history.replaceState(null, '', catalogState.tipo ? '#/coleccion/' + catalogState.tipo : '#/coleccion');
+    } else if (s) {
+      catalogState.sub = s.dataset.filterSub;
+    } else if (m) {
+      catalogState.material = m.dataset.filterMaterial;
+    } else { return; }
+    applyCatalog();
+  });
+
+  syncCatalogFromHash();
+  applyCatalog();
+};
+
+/* Resalta en el menú la página de material activa (los enlaces de Plata y Oro no usan data-nav). */
+function updateMaterialNav() {
+  var r = parseRoute();
+  var active = (r.view === 'coleccion' && (r.arg === 'plata' || r.arg === 'oro')) ? r.arg : '';
+  document.querySelectorAll('[data-material-nav]').forEach(function (el) {
+    var on = el.dataset.materialNav === active;
+    el.classList.toggle('active', on);
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', function () { syncCatalogFromHash(); applyCatalog(); updateMaterialNav(); });
+document.addEventListener('DOMContentLoaded', updateMaterialNav);
+
+/* "Volver" en la ficha: regresa a la página de Plata/Oro (o categoría) de donde se vino. */
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('#product-back')) return;
+  e.preventDefault(); e.stopPropagation();
+  var target = lastCatalogHash;
+  if (!target) {
+    var p = PRODUCTS.find(function (x) { return x.id === parseRoute().arg; });
+    target = p && productHasMaterial(p, 'plata') ? '#/coleccion/plata' : '#/coleccion/oro';
+  }
+  location.hash = target;
+}, true);
+
+document.addEventListener('DOMContentLoaded', function () {
+  var grid = document.getElementById('home-cat-grid');
+  HOME_CATEGORIES.forEach(function (c) {
+    var a = document.createElement('a');
+    a.className = 'home-cat';
+    a.href = '#/coleccion/' + c.slug;
+    a.setAttribute('aria-label', 'Explorar ' + c.name);
+    a.innerHTML =
+      '<img src="' + c.img + '" alt="" loading="lazy">' +
+      '<span class="home-cat-copy"><span class="home-cat-name">' + c.name + '</span>' +
+      '<span class="home-cat-cta">Explorar</span></span>';
+    grid.appendChild(a);
+  });
+
+  /* Paso 1: bloque de confianza con los textos del cliente (ESSENCE, js/app.js). */
+  var essenceGrid = document.getElementById('home-essence-grid');
+  ESSENCE.forEach(function (e) {
+    var card = document.createElement('div');
+    card.className = 'essence-card';
+    card.innerHTML =
+      '<span class="essence-icon" aria-hidden="true">' + e.icon + '</span>' +
+      '<div><p class="essence-name">' + e.name + '</p><p class="essence-desc">' + e.desc + '</p></div>';
+    essenceGrid.appendChild(card);
+  });
+
+  var items = SILVER_SHOWCASE_IDS.map(function (id) {
+    return PRODUCTS.find(function (p) { return p.id === id; });
+  }).filter(Boolean);
+  renderProductCards(document.getElementById('silver-grid'), items);
+
+  var goldItems = GOLD_SHOWCASE_IDS.map(function (id) {
+    return PRODUCTS.find(function (p) { return p.id === id; });
+  }).filter(Boolean);
+  renderProductCards(document.getElementById('gold-grid'), goldItems);
+
+  /* Paso 2: WhatsApp del bloque de diseño a la medida. */
+  var customText = encodeURIComponent('Hola, me gustaría crear una joya a medida. ¿Me pueden asesorar?');
+  document.getElementById('custom-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + customText;
+
+  document.getElementById('eva-invite-btn').addEventListener('click', openEva);
+});
+
+
+/* ---------- Menús desplegables de "Colecciones en Oro" y "Colecciones en Plata" (encabezado, computador) ----------
+   Se abren al pasar el cursor (o con el teclado) y llevan a cada categoría dentro de la página del material.
+   Las categorías sin piezas todavía aparecen atenuadas con la etiqueta "Pronto". */
+function buildMaterialDropdown(ddId, material) {
+  var dd = document.getElementById(ddId);
+  if (!dd) return;
+  var route = '#/coleccion/' + material;
+  var inCollection = function (p) { return p.coleccion && COLLECTION_HERO[p.coleccion].material === material; };
+  var items = HOME_CATEGORIES.map(function (c) {
+    return { slug: c.slug, name: c.name, has: PRODUCTS.some(function (p) { return p.tipo === c.slug && productHasMaterial(p, material) && !inCollection(p); }) };
+  });
+  Object.keys(COLLECTION_HERO).forEach(function (k) {
+    var cfg = COLLECTION_HERO[k];
+    if (cfg.material !== material) return;
+    items.push({ slug: k, name: cfg.title, has: PRODUCTS.some(function (p) { return p.coleccion === k; }) });
+  });
+  var panel = document.createElement('div');
+  panel.className = 'nav-dropdown-panel';
+  panel.setAttribute('role', 'menu');
+  panel.setAttribute('aria-label', 'Categorías en ' + material);
+  panel.innerHTML = items.map(function (it) {
+    return it.has
+      ? '<a class="nav-dropdown-item" role="menuitem" href="' + route + '" data-jump-slug="' + it.slug + '">' + it.name + '</a>'
+      : '<span class="nav-dropdown-item is-soon" role="menuitem" aria-disabled="true">' + it.name + '<small>Pronto</small></span>';
+  }).join('');
+  dd.appendChild(panel);
+
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-jump-slug]');
+    if (!a) return;
+    e.preventDefault();
+    var slug = a.dataset.jumpSlug;
+    var navigating = location.hash.indexOf(route) !== 0;
+    if (navigating) location.hash = route;
+    /* Se vuelve a buscar la sección en cada intento (la vista se redibuja al cambiar de página) y se espera a que sea visible. */
+    function go() {
+      var el = document.getElementById('grupo-' + slug);
+      if (!el || el.offsetParent === null) return false;
+      var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 64;
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - hh - 64), behavior: 'smooth' });
+      return true;
+    }
+    var tries = 0;
+    (function attempt() {
+      if (!go() && tries++ < 40) return setTimeout(attempt, 100);
+      if (navigating) setTimeout(go, 900);
+    })();
+    dd.classList.add('is-closed');
+    if (document.activeElement) document.activeElement.blur();
+  });
+  dd.addEventListener('mouseleave', function () { dd.classList.remove('is-closed'); });
+}
+buildMaterialDropdown('nav-oro-dropdown', 'oro');
+buildMaterialDropdown('nav-plata-dropdown', 'plata');
+
+
+/* ---------- Carrito de compras (propuesta) ----------
+   Guarda las piezas en el navegador (localStorage), muestra un panel lateral con cantidades y total,
+   y cierra el pedido por WhatsApp. El cierre vive en LA_CART.checkout(): cuando el cliente apruebe el sitio,
+   ahí se conecta la pasarela de pago (tarjeta / PSE) sin tocar el resto del carrito. */
+var LA_CART = (function () {
+  var KEY = 'losandes-cart-v1';
+  var items = [];                       // [{ id, qty }]
+  try { items = JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (i) { return i && i.id && i.qty > 0; }); } catch (e) { items = []; }
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+  function product(id) { return PRODUCTS.find(function (p) { return p.id === id; }); }
+  function amount(p) { return /^\s*\$/.test(p.price) ? parseInt(String(p.price).replace(/\D/g, ''), 10) || 0 : 0; }
+  function money(n) { return '$' + n.toLocaleString('es-CO'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* Resumen breve de lo que se adquiere, armado solo con los datos de la ficha (material, piedras, medidas, disponibilidad). */
+  function summary(p) {
+    var rows = p.specs || [], mat = '', stones = '', dims = [];
+    rows.forEach(function (r) {
+      var k = String(r[0]).toLowerCase(), v = String(r[1]);
+      if (/^material/.test(k)) mat = v;
+      else if (/^piedra|^esmeralda|^diamante|^zafiro|^perla/.test(k) && !stones) stones = v;
+      else if (/dimension|medida|^largo|^ancho|di[aá]metro|tama[nñ]o/.test(k)) dims.push(/^dimension|^medida|^tama/.test(k) ? v : r[0] + ' ' + v);
+    });
+    var parts = [p.category.replace(/^Joyería en /, 'En ').replace(/^En /, 'Joya en ')];
+    if (mat) parts = [mat];
+    if (stones) parts.push(stones.length > 70 ? stones.slice(0, 67).replace(/[ ,;]+\S*$/, '') + '…' : stones);
+    if (dims.length) parts.push(dims.join(', '));
+    if (p.availability) parts.push(p.availability);
+    return parts.join(' · ');
+  }
+  function valid() { return items.filter(function (i) { return product(i.id); }); }
+  function count() { return valid().reduce(function (n, i) { return n + i.qty; }, 0); }
+  function totals() {
+    var sum = 0, pending = 0;
+    valid().forEach(function (i) { var a = amount(product(i.id)); if (a) sum += a * i.qty; else pending += i.qty; });
+    return { sum: sum, pending: pending };
+  }
+
+  /* ---- interfaz ---- */
+  var btn, badge, overlay, panel, list, foot, toast, toastTimer, lastFocus;
+
+  function build() {
+    btn = document.createElement('button');
+    btn.className = 'cart-trigger'; btn.type = 'button';
+    btn.setAttribute('aria-label', 'Abrir el carrito de compras'); btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-badge" hidden>0</span>';
+    badge = btn.querySelector('.cart-badge');
+    var eva = document.getElementById('eva-trigger');
+    eva.parentNode.insertBefore(btn, eva);
+    btn.addEventListener('click', open);
+
+    overlay = document.createElement('div');
+    overlay.className = 'cart-overlay'; overlay.hidden = true;
+    overlay.innerHTML =
+      '<aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">' +
+        '<header class="cart-head"><h2 id="cart-title">Tu carrito</h2><button class="cart-close" type="button" aria-label="Cerrar el carrito">&times;</button></header>' +
+        '<div class="cart-list" id="cart-list"></div>' +
+        '<footer class="cart-foot" id="cart-foot"></footer>' +
+      '</aside>';
+    document.body.appendChild(overlay);
+    panel = overlay.querySelector('.cart-panel'); list = overlay.querySelector('#cart-list'); foot = overlay.querySelector('#cart-foot');
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector('.cart-close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) close(); });
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cart]');
+      if (!b) return;
+      var id = b.dataset.id, act = b.dataset.cart;
+      if (act === 'inc') change(id, 1); else if (act === 'dec') change(id, -1); else if (act === 'del') remove(id);
+    });
+    foot.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cart]');
+      if (!b) return;
+      if (b.dataset.cart === 'checkout') api.checkout();
+      else if (b.dataset.cart === 'clear') { items = []; save(); refresh(); }
+    });
+
+    toast = document.createElement('div');
+    toast.className = 'cart-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+    refresh();
+  }
+
+  function render() {
+    var v = valid();
+    if (!v.length) {
+      list.innerHTML = '<p class="cart-empty">Tu carrito está vacío.<br><span>Agrega piezas desde las colecciones y envía tu pedido por WhatsApp.</span></p>';
+      foot.innerHTML = '';
+      return;
+    }
+    list.innerHTML = v.map(function (i) {
+      var p = product(i.id), a = amount(p);
+      return '<article class="cart-item">' +
+        '<img src="' + esc(p.img) + '" alt="" width="72" height="72" loading="lazy">' +
+        '<div class="cart-item-info"><p class="cart-item-name">' + esc(p.name) + '</p>' +
+          '<p class="cart-item-desc">' + esc(summary(p)) + '</p>' +
+          '<p class="cart-item-price">' + (a ? money(a) : 'Precio por confirmar') + '</p>' +
+          '<div class="cart-qty"><button type="button" data-cart="dec" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
+            '<span aria-live="polite">' + i.qty + '</span>' +
+            '<button type="button" data-cart="inc" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div></div>' +
+        '<button class="cart-del" type="button" data-cart="del" data-id="' + esc(p.id) + '" aria-label="Quitar ' + esc(p.name) + ' del carrito">&times;</button>' +
+      '</article>';
+    }).join('');
+    var t = totals();
+    foot.innerHTML =
+      '<div class="cart-total"><span>Total</span><strong>' + money(t.sum) + '</strong></div>' +
+      (t.pending ? '<p class="cart-note">' + t.pending + (t.pending === 1 ? ' pieza' : ' piezas') + ' sin precio publicado: el valor se confirma por WhatsApp y no está incluido en el total.</p>' : '') +
+      '<p class="cart-note">Sujeto a disponibilidad en inventario. Te confirmamos el pedido y el envío por WhatsApp.</p>' +
+      '<button class="btn btn-primary cart-checkout" type="button" data-cart="checkout">Enviar pedido por WhatsApp</button>' +
+      '<button class="cart-clear" type="button" data-cart="clear">Vaciar carrito</button>';
+  }
+
+  function refresh() {
+    var n = count();
+    if (badge) { badge.textContent = n; badge.hidden = !n; btn.setAttribute('aria-label', 'Abrir el carrito de compras' + (n ? ' (' + n + ')' : '')); }
+    if (list) render();
+  }
+
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
+  }
+
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.hidden = false; document.body.classList.add('cart-open');
+    requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    overlay.querySelector('.cart-close').focus();
+  }
+  function close() {
+    overlay.classList.remove('is-open'); document.body.classList.remove('cart-open');
+    setTimeout(function () { overlay.hidden = true; }, 220);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---- operaciones ---- */
+  function add(id) {
+    var p = product(id); if (!p) return;
+    var it = items.find(function (i) { return i.id === id; });
+    if (it) it.qty = Math.min(9, it.qty + 1); else items.push({ id: id, qty: 1 });
+    save(); refresh(); say('«' + p.name + '» agregado al carrito');
+  }
+  function change(id, d) {
+    var it = items.find(function (i) { return i.id === id; }); if (!it) return;
+    it.qty += d;
+    if (it.qty < 1) return remove(id);
+    it.qty = Math.min(9, it.qty); save(); refresh();
+  }
+  function remove(id) { items = items.filter(function (i) { return i.id !== id; }); save(); refresh(); }
+
+  /* Cierre del pedido. Punto de conexión de la pasarela de pago: reemplazar este método. */
+  function checkoutWhatsApp() {
+    var v = valid(); if (!v.length) return;
+    var t = totals();
+    var lines = ['Hola, quisiera hacer este pedido en Joyería Los Andes:', ''];
+    v.forEach(function (i) {
+      var p = product(i.id), a = amount(p);
+      lines.push('• ' + p.name + ' x' + i.qty + ' — ' + (a ? money(a * i.qty) : 'precio por confirmar'));
+      lines.push('   ' + summary(p));
+    });
+    lines.push('', 'Total: ' + money(t.sum) + (t.pending ? ' (más ' + t.pending + (t.pending === 1 ? ' pieza' : ' piezas') + ' con precio por confirmar)' : ''), '', '¿Me confirman disponibilidad y forma de pago y envío?');
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  }
+
+  var api = { add: add, remove: remove, open: open, close: close, count: count, checkout: checkoutWhatsApp };
+
+  /* ---- ganchos en el catálogo y la ficha ---- */
+  var baseCards = renderProductCards;
+  renderProductCards = function (grid, list) {
+    baseCards(grid, list);
+    [].slice.call(grid.children).forEach(function (card, idx) {
+      var p = list[idx]; if (!p || card.querySelector('.p-add')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'p-add'; b.textContent = 'Agregar al carrito';
+      b.setAttribute('aria-label', 'Agregar ' + p.name + ' al carrito');
+      b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); add(p.id); });
+      b.addEventListener('keydown', function (e) { e.stopPropagation(); });
+      (card.querySelector('.product-copy') || card).appendChild(b);
+    });
+  };
+
+  var basePopulate = populateProduct;
+  populateProduct = function (id) {
+    basePopulate(id);
+    var actions = document.querySelector('.product-actions');
+    if (!actions) return;
+    var b = document.getElementById('pd-add-cart');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button'; b.id = 'pd-add-cart'; b.className = 'btn btn-primary btn-add-cart';
+      actions.insertBefore(b, actions.firstChild);
+      b.addEventListener('click', function () { add(b.dataset.product); });
+    }
+    b.dataset.product = id; b.textContent = 'Agregar al carrito';
+  };
+
+  /* Si el carrito guardado contiene piezas que ya no existen, se limpian al iniciar. */
+  items = valid(); save();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  return api;
+})();

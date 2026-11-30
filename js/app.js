@@ -5,23 +5,24 @@
 
 var WHATSAPP_NUMBER = '573132091591';
 
-/* Joyas destacadas del Home — ids de PRODUCTS (no se duplican datos). */
-var FEATURED_IDS = ['victoria', 'queen', 'magestic', 'muzo', 'imperial', 'verde-real'];
+/* Colecciones en Oro del Home — ids de PRODUCTS, en orden de despliegue. */
+var GOLD_IDS = ['victoria', 'magnifique', 'signature'];
 
-/* Galería fotográfica real — Anillo Victoria. Las imágenes son copias de los originales. */
+/* Galería fotográfica real — Anillo Victoria. Orden: portada, 1, 2, modelo.
+   Fuente: RECURSOS GRÁFICOS/ANILLO VICTORIA (archivos "MAGNIFIQUE …": PORTADA→victoria-angulo-1, 1→angulo-2, 2→principal). */
 var VICTORIA_GALLERY = [
-  { src: 'assets/images/products/victoria-gallery/victoria-principal.png', alt: 'Anillo Victoria, vista frontal' },
-  { src: 'assets/images/products/victoria-gallery/victoria-angulo-1.png', alt: 'Anillo Victoria, vista inclinada' },
-  { src: 'assets/images/products/victoria-gallery/victoria-angulo-2.png', alt: 'Anillo Victoria, segunda vista inclinada con baguettes' },
-  { src: 'assets/images/products/victoria-gallery/victoria-modelo.png', alt: 'Modelo luciendo el Anillo Victoria' }
+  { src: 'assets/images/products/victoria-gallery/victoria-angulo-1.png', alt: 'Anillo Victoria, vista frontal' },
+  { src: 'assets/images/products/victoria-gallery/victoria-angulo-2.png', alt: 'Anillo Victoria, primer ángulo' },
+  { src: 'assets/images/products/victoria-gallery/victoria-principal.png', alt: 'Anillo Victoria, segundo ángulo' },
+  { src: 'assets/images/products/victoria-gallery/victoria-modelo.png', alt: 'Anillo Victoria en la mano de una modelo' }
 ];
 
 /* Servicios — vista Colección, después del índice de colecciones. */
 var MAJESTIC_GALLERY = [
-  { src: 'assets/images/products/majestic/majestic-anillo.png', alt: 'Anillo Majestic lucido por la modelo' },
-  { src: 'assets/images/products/majestic/majestic-1.png', alt: 'Anillo Majestic, plano fotográfico 1' },
-  { src: 'assets/images/products/majestic/majestic-2.png', alt: 'Anillo Majestic, plano fotográfico 2' },
-  { src: 'assets/images/products/majestic/majestic-3.png', alt: 'Anillo Majestic, plano fotográfico 3' }
+  { src: 'assets/images/products/majestic/majestic-3.png', alt: 'Anillo Majestic, vista frontal' },
+  { src: 'assets/images/products/majestic/majestic-1.png', alt: 'Anillo Majestic, primer ángulo' },
+  { src: 'assets/images/products/majestic/majestic-2.png', alt: 'Anillo Majestic, segundo ángulo' },
+  { src: 'assets/images/products/majestic/majestic-anillo.png', alt: 'Anillo Majestic lucido por la modelo' }
 ];
 
 /* Galería fotográfica real — Anillo ISABELLA (plata 925). Copias de los originales en
@@ -67,6 +68,83 @@ var ARMONIA_GALLERY = [
   { src: 'assets/images/products/armonia/armonia-modelo.png', alt: 'Anillo ARMONÍA en la mano de una modelo' }
 ];
 
+/* Galería fotográfica real — Anillo ONDINA (plata 925). */
+var ONDINA_GALLERY = [
+  { src: 'assets/images/products/ondina/ondina-portada.png', alt: 'Anillo ONDINA, vista frontal' },
+  { src: 'assets/images/products/ondina/ondina-angulo-1.png', alt: 'Anillo ONDINA, primer ángulo' },
+  { src: 'assets/images/products/ondina/ondina-angulo-2.png', alt: 'Anillo ONDINA, segundo ángulo' },
+  { src: 'assets/images/products/ondina/ondina-modelo.png', alt: 'Anillo ONDINA en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo VELISSE (plata 925). */
+var VELISSE_GALLERY = [
+  { src: 'assets/images/products/velisse/velisse-portada.png', alt: 'Anillo VELISSE, vista frontal' },
+  { src: 'assets/images/products/velisse/velisse-angulo-1.png', alt: 'Anillo VELISSE, primer ángulo' },
+  { src: 'assets/images/products/velisse/velisse-angulo-2.png', alt: 'Anillo VELISSE, segundo ángulo' },
+  { src: 'assets/images/products/velisse/velisse-modelo.png', alt: 'Anillo VELISSE en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo SOLENNE (plata). Copias de
+   RECURSOS GRÁFICOS/COLECCIONES EN PLATA ANILLOS DE MUJER 11. */
+var SOLENNE_GALLERY = [
+  { src: 'assets/images/products/solenne/solenne-portada.png', alt: 'Anillo SOLENNE, vista frontal' },
+  { src: 'assets/images/products/solenne/solenne-angulo-1.png', alt: 'Anillo SOLENNE, primer ángulo' },
+  { src: 'assets/images/products/solenne/solenne-angulo-2.png', alt: 'Anillo SOLENNE, segundo ángulo' },
+  { src: 'assets/images/products/solenne/solenne-modelo.png', alt: 'Anillo SOLENNE en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo PRESTIGE (plata 925). Copias de
+   RECURSOS GRÁFICOS/COLECCIONES EN PLATA ANILLOS DE MUJER 12. */
+var PRESTIGE_GALLERY = [
+  { src: 'assets/images/products/prestige/prestige-portada.png', alt: 'Anillo PRESTIGE, vista frontal' },
+  { src: 'assets/images/products/prestige/prestige-modelo.png', alt: 'Anillo PRESTIGE en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo AMORIA (plata-paladio con rodio). Copias de
+   RECURSOS GRÁFICOS/COLECCIONES EN PLATA ANILLOS DE MUJR 8 (archivos "SILUETA …"). */
+var AMORIA_GALLERY = [
+  { src: 'assets/images/products/amoria/amoria-portada.png', alt: 'Anillo AMORIA, vista frontal' },
+  { src: 'assets/images/products/amoria/amoria-angulo-1.png', alt: 'Anillo AMORIA, primer ángulo' },
+  { src: 'assets/images/products/amoria/amoria-angulo-2.png', alt: 'Anillo AMORIA, segundo ángulo' },
+  { src: 'assets/images/products/amoria/amoria-modelo.png', alt: 'Anillo AMORIA en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo PROMESA (plata 925). Copias de
+   RECURSOS GRÁFICOS/COLECIONES EN PLATA ANILLOS DE MUJER 3 (archivos "PROMESA …"). */
+var PROMESA_GALLERY = [
+  { src: 'assets/images/products/promesa/promesa-portada.png', alt: 'Anillo PROMESA, vista frontal' },
+  { src: 'assets/images/products/promesa/promesa-angulo-1.png', alt: 'Anillo PROMESA, primer ángulo' },
+  { src: 'assets/images/products/promesa/promesa-angulo-2.png', alt: 'Anillo PROMESA, segundo ángulo' },
+  { src: 'assets/images/products/promesa/promesa-modelo.png', alt: 'Anillo PROMESA en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Argolla ETERNIDAD (oro y plata 925). Copias de
+   RECURSOS GRÁFICOS/COLECCIÓN EN PLATA ANILLLOS. */
+var ETERNIDAD_GALLERY = [
+  { src: 'assets/images/products/eternidad/eternidad-portada.png', alt: 'Argolla ETERNIDAD, vista frontal' },
+  { src: 'assets/images/products/eternidad/eternidad-angulo-1.png', alt: 'Argolla ETERNIDAD, primer ángulo' },
+  { src: 'assets/images/products/eternidad/eternidad-angulo-2.png', alt: 'Argolla ETERNIDAD, segundo ángulo' },
+  { src: 'assets/images/products/eternidad/eternidad-modelo.png', alt: 'Argolla ETERNIDAD en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo MAGNIFIQUE (oro amarillo 18k). Copias de
+   RECURSOS GRÁFICOS/COLCCIÓN 6. */
+var MAGNIFIQUE_GALLERY = [
+  { src: 'assets/images/products/magnifique/magnifique-portada.png', alt: 'Anillo MAGNIFIQUE, vista frontal' },
+  { src: 'assets/images/products/magnifique/magnifique-angulo-1.png', alt: 'Anillo MAGNIFIQUE, primer ángulo' },
+  { src: 'assets/images/products/magnifique/magnifique-angulo-2.png', alt: 'Anillo MAGNIFIQUE, segundo ángulo' },
+  { src: 'assets/images/products/magnifique/magnifique-modelo.png', alt: 'Anillo MAGNIFIQUE en la mano de una modelo' }
+];
+
+/* Galería fotográfica real — Anillo SIGNATURE (oro amarillo 18k). Copias de
+   RECURSOS GRÁFICOS/COLECCIÓN 2. */
+var SIGNATURE_GALLERY = [
+  { src: 'assets/images/products/signature/signature-portada.png', alt: 'Anillo SIGNATURE, vista frontal' },
+  { src: 'assets/images/products/signature/signature-angulo-1.png', alt: 'Anillo SIGNATURE, primer ángulo' },
+  { src: 'assets/images/products/signature/signature-angulo-2.png', alt: 'Anillo SIGNATURE, segundo ángulo' },
+  { src: 'assets/images/products/signature/signature-modelo.png', alt: 'Anillo SIGNATURE en la mano de una modelo' }
+];
+
 var SERVICES = [
   { icon: '💍', name: 'Diseño Personalizado',
     desc: 'Creamos joyas únicas diseñadas exclusivamente para cada cliente.' },
@@ -82,20 +160,16 @@ var SERVICES = [
     desc: 'Te acompañamos en la elección de la joya ideal para cada ocasión.' }
 ];
 
-/* Beneficios — cierre de la vista Colección, antes de Contacto. */
-var BENEFITS = [
-  { icon: '💎', name: 'Catálogo disponible 24/7',
-    desc: 'Tus clientes podrán explorar tus colecciones en cualquier momento.' },
-  { icon: '📲', name: 'Atención directa por WhatsApp',
-    desc: 'Cada producto puede convertirse en una conversación inmediata.' },
-  { icon: '❤️', name: 'Mayor confianza en la marca',
-    desc: 'Una App transmite innovación, respaldo y profesionalismo.' },
-  { icon: '🎁', name: 'Experiencia personalizada',
-    desc: 'El cliente encuentra más fácilmente la joya ideal.' },
-  { icon: '🚀', name: 'Mayor intención de compra',
-    desc: 'Una mejor experiencia genera más consultas y más oportunidades de venta.' },
-  { icon: '✨', name: 'Preparada para crecer',
-    desc: 'Esta Demo puede evolucionar hacia una App completa con IA, citas, pagos, realidad aumentada y mucho más.' }
+/* Nuestra Esencia — página Servicios. Textos del cliente (solo "rocas" → "piedras naturales"). */
+var ESSENCE = [
+  { icon: '💎', name: 'Piedras naturales',
+    desc: 'Utilizamos piedras naturales elegidas por sus características especiales para que cada joya sea una pieza única y especial. Tienen certificación de originalidad.' },
+  { icon: '✋', name: 'Hecho a mano',
+    desc: 'Nuestros joyeros son expertos que trabajan a mano con metales nobles como lo son el oro 18k y la plata de ley 925.' },
+  { icon: '✨', name: 'Cada esmeralda es única',
+    desc: 'Todas las piedras de esmeralda natural son únicas, nunca una será igual a la otra y han sido escogidas con paciencia para cumplir un propósito específico en cada joya.' },
+  { icon: '🔁', name: 'Réplica por encargo',
+    desc: 'Nuestras piezas se pueden replicar por encargo en el tono de oro o material que elija el cliente (en este caso el valor puede variar de acuerdo con los inventarios de piedras existentes).' }
 ];
 
 /* EVA — Asesora Virtual. "collection" debe calzar con el "name" en COLLECTIONS. */
@@ -169,9 +243,30 @@ var PRODUCTS = [
   { id: 'perla', name: 'Perla', category: 'Anillos de Compromiso', price: '$4.700.000',
     desc: 'Esmeralda ovalada engastada en bisel, con acentos de diamante, en oro rosa 18k.',
     img: 'assets/images/products/ring-perla.webp' },
-  { id: 'victoria', name: 'Victoria', category: 'Anillos de Compromiso', price: '$9.500.000',
-    desc: 'Esmeralda talla esmeralda con doble halo de diamantes, en oro amarillo 18k.',
-    img: 'assets/images/products/victoria-gallery/victoria-principal.png' },
+  { id: 'victoria', name: 'Victoria', category: 'Anillos de Compromiso', price: '$5.880.000 PCO',
+    desc: 'Anillo con esmeralda natural colombiana de forma cuadrada de 5 × 5 mm y diamantes naturales en baguette, en oro amarillo de 18k.',
+    img: 'assets/images/products/victoria-gallery/victoria-angulo-1.png',
+    availability: 'Pieza disponible en inventario',
+    specs: [
+      ['Material', 'Oro amarillo de 18k'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Cuadrada'],
+      ['Dimensiones', '5 × 5 mm'],
+      ['Diamantes', 'Naturales, en baguette']
+    ] },
+  { id: 'magnifique', name: 'MAGNIFIQUE', category: 'Anillos de Compromiso', price: '$5.600.000',
+    desc: 'Anillo solitario con piedra central de esmeralda natural colombiana de forma redonda de 5,5 mm, en oro amarillo de 18k. Especial para pedida de mano o aniversario.',
+    img: 'assets/images/products/magnifique/magnifique-portada.png',
+    gallery: MAGNIFIQUE_GALLERY,
+    availability: 'Pieza disponible en el inventario',
+    specs: [
+      ['Tipo', 'Anillo solitario'],
+      ['Material', 'Oro amarillo de 18k'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Redonda'],
+      ['Dimensiones', '5,5 mm'],
+      ['Especial para', 'Pedida de mano o aniversario']
+    ] },
 
   // Argollas de Matrimonio
   { id: 'armony', name: 'Armony', category: 'Argollas de Matrimonio', price: '$3.200.000',
@@ -183,9 +278,19 @@ var PRODUCTS = [
   { id: 'infinity', name: 'Infinity', category: 'Argollas de Matrimonio', price: '$6.500.000',
     desc: 'Par de argollas con motivo infinito en pavé de diamantes, oro 18k.',
     img: 'assets/images/products/wedding-band-infinity.webp' },
-  { id: 'signature', name: 'Signature', category: 'Argollas de Matrimonio', price: '$3.400.000',
-    desc: 'Par de argollas en oro rosa 18k, acabado mate.',
-    img: 'assets/images/products/wedding-band-signature.webp' },
+  { id: 'signature', name: 'SIGNATURE', category: 'Anillos de Compromiso', price: '$8.500.000',
+    desc: 'Anillo con piedra central de esmeralda natural colombiana cuadrada de 5,5 mm, rodeada de un halo de diamantes de adorno, en oro amarillo de 18k.',
+    img: 'assets/images/products/signature/signature-portada.png',
+    gallery: SIGNATURE_GALLERY,
+    availability: 'Pieza disponible en inventario',
+    specs: [
+      ['Tipo', 'Anillo con halo de diamantes'],
+      ['Material', 'Oro amarillo de 18k'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Cuadrada'],
+      ['Dimensiones', '5,5 mm'],
+      ['Halo', 'Diamantes de adorno']
+    ] },
 
   // Anillos de Grado
   { id: 'excellence', name: 'Excellence', category: 'Anillos de Grado', price: '$2.100.000',
@@ -213,10 +318,18 @@ var PRODUCTS = [
   { id: 'magestic', name: 'Magestic', category: 'Alta Joyería', price: '$45.000.000',
     desc: 'Collar de alta joyería con esmeraldas y diamantes engastados a mano, oro 18k.',
     img: 'assets/images/products/necklace-magestic.webp' },
-  { id: 'queen', name: 'Majestic', category: 'Joyería en Plata', price: '$18.500.000',
+  { id: 'queen', name: 'Majestic', category: 'Joyería en Plata', price: '$2.900.000',
     cardImg: 'assets/images/products/majestic/majestic-card.jfif',
-    desc: 'Anillo statement con esmeralda cojín y halo escalonado de diamantes.',
-    img: 'assets/images/products/majestic/majestic-anillo.png' },
+    desc: 'Anillo Churumbela de oro blanco de 18k con 16 piedras de diamante natural de 1,43 mm. Tiene un diseño muy sutil y versátil, muy adecuado para compromiso, boda o aniversario.',
+    img: 'assets/images/products/majestic/majestic-3.png',
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Tipo', 'Anillo Churumbela'],
+      ['Material', 'Oro blanco de 18k'],
+      ['Piedras', '16 diamantes naturales'],
+      ['Tamaño de cada piedra', '1,43 mm'],
+      ['Ideal para', 'Compromiso, boda o aniversario']
+    ] },
 
   // Joyería en Oro
   { id: 'gold-escence', name: 'Gold Escence', category: 'Joyería en Oro', price: '$1.850.000',
@@ -313,6 +426,98 @@ var PRODUCTS = [
       ['Color', 'Verde profundo'],
       ['Dimensiones', '5,31 × 7,51 mm'],
       ['Elaboración', 'Trabajada a mano con la experiencia y técnica de nuestros joyeros']
+    ] },
+  { id: 'ondina-plata', name: 'ONDINA', category: 'Anillos de Mujer en Plata', price: '$490.000',
+    desc: 'Anillo solitario exclusivo, con diseño de aro con hendidura superficial y piedra central de esmeralda natural colombiana en forma oval, ubicada en diagonal.',
+    img: 'assets/images/products/ondina/ondina-portada.png',
+    gallery: ONDINA_GALLERY,
+    availability: 'En inventario',
+    specs: [
+      ['Material', 'Plata de ley 925 de alta pureza'],
+      ['Diseño', 'Anillo solitario con hendidura superficial en el aro'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Oval'],
+      ['Orientación', 'Diagonal'],
+      ['Dimensiones', '4,3 × 6,5 mm'],
+      ['Elaboración', 'Trabajada por manos expertas de joyeros']
+    ] },
+  { id: 'velisse-plata', name: 'VELISSE', category: 'Anillos de Mujer en Plata', price: '$700.000',
+    desc: 'Anillo Clúster con esmeralda central semi cuadrada de bonito color verde con inclusiones que resaltan su originalidad y belleza natural.',
+    img: 'assets/images/products/velisse/velisse-portada.png',
+    gallery: VELISSE_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Material', 'Plata de ley 925 de alta pureza, trabajada por manos de expertos joyeros'],
+      ['Piedra', 'Esmeralda central semi cuadrada'],
+      ['Dimensiones', '7,30 × 6,80 mm']
+    ] },
+  { id: 'solenne-plata', name: 'SOLENNE', category: 'Anillos de Mujer en Plata', price: '$590.000',
+    desc: 'Solitario con fino detalle doble en sus agarres que lo hace marcar la diferencia. Esmeralda central de color verde brillante que realza la belleza de la joya. El diseño robusto de su aro le imprime mucho carácter a este diseño clásico y atemporal. Ideal para compromiso, boda o aniversario.',
+    img: 'assets/images/products/solenne/solenne-portada.png',
+    gallery: SOLENNE_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Material', 'Plata de ley 925'],
+      ['Diseño', 'Solitario con fino detalle doble en sus agarres'],
+      ['Piedra central', 'Esmeralda'],
+      ['Color', 'Verde brillante'],
+      ['Dimensiones', '6,0 × 6,0 mm'],
+      ['Aro', 'Diseño robusto, clásico y atemporal'],
+      ['Ideal para', 'Compromiso, boda o aniversario']
+    ] },
+  { id: 'prestige-plata', name: 'PRESTIGE', category: 'Anillos de Mujer en Plata', price: '$380.000',
+    desc: 'Anillo con diseño especial de halo en estrella y piedra central de esmeralda natural colombiana en forma de lágrima, de color oscuro. Plata de ley 925 de alta pureza trabajada a mano por expertos joyeros.',
+    img: 'assets/images/products/prestige/prestige-portada.png',
+    gallery: PRESTIGE_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Material', 'Plata de ley 925 de alta pureza'],
+      ['Diseño', 'Halo en estrella'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Lágrima'],
+      ['Color', 'Oscuro'],
+      ['Dimensiones', '7,0 × 5,5 mm'],
+      ['Elaboración', 'Trabajada a mano por expertos joyeros']
+    ] },
+  { id: 'amoria-plata', name: 'AMORIA', category: 'Anillos de Mujer en Plata', price: '$500.000',
+    desc: 'Anillo de exclusivo diseño ondulado que rodea una esmeralda natural colombiana de forma ovalada, con bonita translucidez y color. Estructura en metal de plata-paladio con acabado de rodio para realzar el brillo del metal.',
+    img: 'assets/images/products/amoria/amoria-portada.png',
+    gallery: AMORIA_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Material', 'Estructura en metal de plata-paladio'],
+      ['Acabado', 'Rodio, para realzar el brillo del metal'],
+      ['Diseño', 'Exclusivo diseño ondulado'],
+      ['Piedra central', 'Esmeralda natural colombiana'],
+      ['Forma', 'Ovalada'],
+      ['Dimensiones', '7,0 × 6,0 mm']
+    ] },
+  { id: 'promesa-plata', name: 'PROMESA', category: 'Anillos de Mujer en Plata', price: '$1.300.000',
+    desc: 'Anillo de fino y delicado diseño con esmeraldas naturales colombianas. Elaborado con diseño 3D en plata de ley 925 de alta pureza, trabajada a mano por expertos joyeros.',
+    img: 'assets/images/products/promesa/promesa-portada.png',
+    gallery: PROMESA_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Material', 'Plata de ley 925 de alta pureza'],
+      ['Diseño', 'Fino y delicado, elaborado con diseño 3D'],
+      ['Piedras', 'Esmeraldas naturales colombianas'],
+      ['Esmeralda central', '4,7 × 5,6 mm'],
+      ['Esmeraldas laterales', '2,4 mm'],
+      ['Elaboración', 'Trabajada a mano por expertos joyeros']
+    ] },
+  { id: 'eternidad-plata', name: 'ETERNIDAD', category: 'Anillos de Mujer en Plata', price: '$550.000',
+    noStones: true,
+    desc: 'Argolla de oro y plata en combinación de tonos y ensamble. Centro de oro con diseño corrugado en relieve y base de plata de ley 925. Elaborada a mano por expertos joyeros.',
+    img: 'assets/images/products/eternidad/eternidad-portada.png',
+    gallery: ETERNIDAD_GALLERY,
+    availability: 'Disponible en inventario',
+    specs: [
+      ['Tipo', 'Argolla en combinación de tonos y ensamble'],
+      ['Materiales', 'Oro y plata de ley 925'],
+      ['Centro', 'Oro con diseño corrugado en relieve'],
+      ['Base', 'Plata de ley 925'],
+      ['Ancho', '7,5 mm'],
+      ['Elaboración', 'A mano por expertos joyeros']
     ] }
 ];
 
@@ -398,6 +603,10 @@ function renderRoute() {
     showCollectionsIndex();
     heading = document.querySelector('#collections-index .section-title');
     title = 'Colección';
+  } else if (r.view === 'servicios') {
+    goTo('servicios');
+    heading = document.querySelector('#view-servicios .section-title');
+    title = 'Servicios';
   } else if (r.view === 'contacto') {
     goTo('contacto');
     heading = document.querySelector('#view-contacto .section-title');
@@ -558,6 +767,11 @@ function populateProduct(id) {
   });
   specs.hidden = !(p.specs && p.specs.length);
 
+  /* Autenticidad: la frase de piedras no aplica a piezas sin piedras (p.noStones). */
+  document.getElementById('pd-trust-stones').hidden = !!p.noStones;
+  var customText = encodeURIComponent('Hola, me interesa que me repliquen por encargo la pieza "' + p.name + '" en otro tono de oro o material. ¿Me pueden asesorar?');
+  document.getElementById('pd-trust-custom').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + customText;
+
   var waText = encodeURIComponent('Hola, me interesa la pieza "' + p.name + '" (' + p.price + '). ¿Me pueden dar más información?');
   document.getElementById('pd-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waText;
   document.getElementById('pd-info').dataset.product = p.name;
@@ -596,8 +810,10 @@ function renderCollectionsIndex() {
 
     /* La primera tarjeta muestra la pieza ISABELLA. 'Anillos de Compromiso' sigue intacta en
        COLLECTIONS/PRODUCTS y accesible desde EVA, el Home y su ruta #/coleccion/anillos-de-compromiso. */
-    { title: 'Colecciones Destacadas', names: [{ product: 'isabella-plata' }, { product: 'destello-plata' }, { product: 'silueta-plata' }, { product: 'esencia-plata' }, { product: 'armonia-plata' },'Anillos de Mujer en Plata'] },
-    { title: 'Otras Colecciones', names: ['Regalos Especiales'] }
+    { title: 'Colecciones en Plata', names: [{ product: 'isabella-plata' }, { product: 'destello-plata' }, { product: 'silueta-plata' }, { product: 'esencia-plata' }, { product: 'armonia-plata' }, { product: 'ondina-plata' }, { product: 'velisse-plata' }, { product: 'solenne-plata' }, { product: 'prestige-plata' }, { product: 'amoria-plata' }, { product: 'promesa-plata' }, { product: 'eternidad-plata' }, { product: 'queen' }] },
+
+    /* Sección ORO: cada tarjeta es una pieza real; se van reemplazando/añadiendo según llega el material del cliente. */
+    { title: 'Colecciones en Oro', names: [{ product: 'victoria' }, { product: 'magnifique' }, { product: 'signature' }] }
   ];
   groups.forEach(function (group) {
     var section = document.createElement('section');
@@ -660,18 +876,19 @@ function renderServices() {
   });
 }
 
-/* ---------- beneficios ---------- */
-function renderBenefits() {
-  var grid = document.getElementById('benefits-grid');
-  BENEFITS.forEach(function (b) {
+/* ---------- nuestra esencia ---------- */
+function renderEssence() {
+  var grid = document.getElementById('essence-grid');
+  ESSENCE.forEach(function (e) {
     var card = document.createElement('div');
-    card.className = 'benefit-card';
+    card.className = 'essence-card';
     card.innerHTML =
-      '<span class="benefit-icon">' + b.icon + '</span>' +
-      '<p class="benefit-name">' + b.name + '</p>' +
-      '<p class="benefit-desc">' + b.desc + '</p>';
+      '<span class="essence-icon" aria-hidden="true">' + e.icon + '</span>' +
+      '<div><p class="essence-name">' + e.name + '</p><p class="essence-desc">' + e.desc + '</p></div>';
     grid.appendChild(card);
   });
+  var waText = encodeURIComponent('Hola, me gustaría recibir información más específica sobre una pieza.');
+  document.getElementById('essence-whatsapp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waText;
 }
 
 /* ---------- EVA — Asesora Virtual ---------- */
@@ -759,11 +976,11 @@ function renderProductCards(grid, items) {
   });
 }
 
-function renderFeatured() {
-  var items = FEATURED_IDS.map(function (id) {
+function renderGoldCollections() {
+  var items = GOLD_IDS.map(function (id) {
     return PRODUCTS.find(function (p) { return p.id === id; });
   }).filter(Boolean);
-  renderProductCards(document.getElementById('featured-grid'), items);
+  renderProductCards(document.getElementById('gold-grid'), items);
 }
 
 function showCollectionsIndex() {
@@ -788,8 +1005,8 @@ function openCollection(name) {
 document.addEventListener('DOMContentLoaded', function () {
   renderCollectionsIndex();
   renderServices();
-  renderBenefits();
-  renderFeatured();
+  renderEssence();
+  renderGoldCollections();
   renderEvaOptions();
   document.querySelectorAll('[data-nav]').forEach(function (el) {
     var target = el.dataset.nav;
