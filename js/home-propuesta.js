@@ -327,15 +327,20 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Aretes en plata, hilera 4 (7 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+/* ---------- Aretes en plata, hilera 3 (pieza 16). Ficha provisional: nombre, precio y textos por confirmar con el cliente. ---------- */
+PRODUCTS.push({
+  id: 'pendientes-halo-ovalado-aretes', name: 'Pendientes Halo Ovalado con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/pendientes-halo-ovalado-aretes/pendientes-halo-ovalado-aretes-portada.png',
+  gallery: dijeGallery('pendientes-halo-ovalado-aretes', 'Pendientes Halo Ovalado con Esmeralda', ['portada', 'modelo'], 'Aretes'),
+  specs: [['Material', 'Plata']]
+});
+
+/* ---------- Aretes en plata, hilera 4 (3 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
 [
   { id: 'corona-esmeralda-topos', slug: 'corona-esmeralda-topos', name: 'Topos Corona con Esmeralda (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'huggie-u-esmeralda-aretes', slug: 'huggie-u-esmeralda-aretes', name: 'Huggie en U con Esmeralda (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'barras-esmeraldas-aretes', slug: 'barras-esmeraldas-aretes', name: 'Colgantes de Barras con Esmeraldas (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'triangulo-esmeraldas-topos', slug: 'triangulo-esmeraldas-topos', name: 'Topos Triángulo de Esmeraldas (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'oval-halo-topos', slug: 'oval-halo-topos', name: 'Topos Ovalados con Halo (provisional)', kind: 'Topos', shots: ['portada', 'modelo'] },
-  { id: 'medallon-esmeralda-topos', slug: 'medallon-esmeralda-topos', name: 'Topos Medallón con Esmeralda (provisional)', kind: 'Topos', shots: ['portada'] },
-  { id: 'gota-halo-huggie-aretes', slug: 'gota-halo-huggie-aretes', name: 'Huggie con Gota y Halo (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1'] }
+  { id: 'medallon-esmeralda-topos', slug: 'medallon-esmeralda-topos', name: 'Topos Medallón con Esmeralda (provisional)', kind: 'Topos', shots: ['portada', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Plata', price: 'Consultar precio',
@@ -346,10 +351,30 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
+/* ---------- Dijes en oro (8 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'cruz-esmeraldas-dije-oro', slug: 'cruz-esmeraldas-dije-oro', name: 'Dije Cruz con Esmeraldas (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'cruz-lisa-dije-oro', slug: 'cruz-lisa-dije-oro', name: 'Dije Cruz Lisa (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'estrella-david-dije-oro', slug: 'estrella-david-dije-oro', name: 'Dije Estrella de David (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'amatista-ovalada-dije-oro', slug: 'amatista-ovalada-dije-oro', name: 'Dije Amatista Ovalada (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'rubi-ovalado-dije-oro', slug: 'rubi-ovalado-dije-oro', name: 'Dije Rubí Ovalado (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'amatista-lavanda-dije-oro', slug: 'amatista-lavanda-dije-oro', name: 'Dije Amatista Lavanda (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'zafiro-azul-dije-oro', slug: 'zafiro-azul-dije-oro', name: 'Dije Zafiro Azul (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'corazon-dije-oro', slug: 'corazon-dije-oro', name: 'Dije Corazón (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Dije'),
+    specs: [['Material', 'Oro']]
+  });
+});
+
 /* ---------- Oro Blanco 18k (aretes). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
 [
   { id: 'huggies-pave-aretes', slug: 'huggies-pave-aretes', name: 'Huggies Pavé (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'aros-esmeraldas-aretes', slug: 'aros-esmeraldas-aretes', name: 'Aros con Esmeraldas (provisional)', shots: ['portada', 'modelo'] },
+  { id: 'aros-esmeraldas-aretes', slug: 'aros-esmeraldas-aretes', name: 'Aros con Esmeraldas (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'huggie-ancho-aretes', slug: 'huggie-ancho-aretes', name: 'Huggie Ancho Pavé (provisional)', shots: ['portada', 'angulo-1', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
@@ -358,6 +383,90 @@ function dijeGallery(slug, label, shots, kind) {
     img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
     gallery: dijeGallery(d.slug, d.name, d.shots, 'Aretes'),
     specs: [['Material', 'Oro blanco de 18k']]
+  });
+});
+
+/* ---------- Oro Blanco 18k, segunda tanda (6 piezas). Fichas provisionales: nombre, precio y textos por confirmar. ---------- */
+[
+  { id: 'topos-lagrima-oro-blanco', slug: 'topos-lagrima-oro-blanco', name: 'Topos Lágrima con Esmeralda y Halo (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1'] },
+  { id: 'aros-esmeralda-central-aretes', slug: 'aros-esmeralda-central-aretes', name: 'Aros con Esmeralda Central (provisional)', kind: 'Aretes', shots: ['portada'] },
+  { id: 'aros-zafiros-corazon-aretes', slug: 'aros-zafiros-corazon-aretes', name: 'Aros con Zafiros en Corazón (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1'] },
+  { id: 'huggie-diamantes-aretes', slug: 'huggie-diamantes-aretes', name: 'Huggie de Diamantes (provisional)', kind: 'Aretes', shots: ['portada'] },
+  { id: 'dije-flor-esmeralda-oro-blanco', slug: 'dije-flor-esmeralda-oro-blanco', name: 'Dije Flor con Esmeralda (provisional)', kind: 'Dije', shots: ['portada', 'modelo'] },
+  { id: 'dije-halo-esmeralda-oro-blanco', slug: 'dije-halo-esmeralda-oro-blanco', name: 'Dije Halo con Esmeralda Ovalada (provisional)', kind: 'Dije', shots: ['portada', 'modelo'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, d.kind),
+    specs: [['Material', 'Oro blanco de 18k']]
+  });
+});
+
+/* ---------- Topos en oro (30 piezas). Nombres del cliente (asignados al azar); precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Corazón Radiante', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-02', slug: 'topos-oro-02', name: 'Armonía', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Rubí Imperial', material: 'Oro amarillo de 18k', shots: ['portada'] },
+  { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-05', slug: 'topos-oro-05', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Bella Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Mini Elegance', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Nube Dorada', material: 'Material por confirmar (oro blanco)', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Diamante Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-11', slug: 'topos-oro-11', name: 'Estrella de Luz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Cristal Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-13', slug: 'topos-oro-13', name: 'Tesoro Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-14', slug: 'topos-oro-14', name: 'Brillo Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1'] },
+  { id: 'topos-oro-15', slug: 'topos-oro-15', name: 'Encanto Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-16', slug: 'topos-oro-16', name: 'Sol Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-17', slug: 'topos-oro-17', name: 'Aurora Mini', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-18', slug: 'topos-oro-18', name: 'Luna Brillante', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-19', slug: 'topos-oro-19', name: 'Dulce Esencia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-20', slug: 'topos-oro-20', name: 'Luz Divina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-21', slug: 'topos-oro-21', name: 'Esencia Solar', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1'] },
+  { id: 'topos-oro-22', slug: 'topos-oro-22', name: 'Círculo Perfecto', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-23', slug: 'topos-oro-23', name: 'Elegancia Mini', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-24', slug: 'topos-oro-24', name: 'Perla de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1'] },
+  { id: 'topos-oro-25', slug: 'topos-oro-25', name: 'Mariposa Real', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-26', slug: 'topos-oro-26', name: 'Rayo de Sol', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-27', slug: 'topos-oro-27', name: 'Flor Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Flor de Luz', material: 'Oro amarillo de 18k', shots: ['portada'] },
+  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Prisma Dorado', material: 'Oro amarillo de 18k', shots: ['portada'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Topos'),
+    specs: [['Material', d.material]]
+  });
+});
+
+/* ---------- Anillos de mujer en oro (12 piezas). Nombres del cliente (al azar); precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'anillo-oro-05', slug: 'anillo-oro-05', name: 'Monaco', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-07', slug: 'anillo-oro-07', name: 'Gabrielle', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-08', slug: 'anillo-oro-08', name: 'Toscana Elite', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-09', slug: 'anillo-oro-09', name: 'Emperatriz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-10', slug: 'anillo-oro-10', name: 'Cleopatra', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro bicolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-12', slug: 'anillo-oro-12', name: 'Catalina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Perla Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-14', slug: 'anillo-oro-14', name: 'Firenze Royal', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-15', slug: 'anillo-oro-15', name: 'Amalia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-16', slug: 'anillo-oro-16', name: 'Capri', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-18', slug: 'anillo-oro-18', name: 'París Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Anillo'),
+    specs: [['Material', d.material]]
   });
 });
 
@@ -427,9 +536,11 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
   'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen', 'anillo-dama-oro'], 'anillos-de-mujer', 'oro');
+tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18'], 'anillos-de-mujer', 'oro');
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
+tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro'], 'dijes-y-cadenas', 'oro');
 tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
   'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
   'elegancia-dije', 'cruz-de-amor-dije', 'serena-dije', 'divina-dije', 'trebol-de-amor-dije',
@@ -438,14 +549,16 @@ tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 
 tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'eterna-belleza-aretes',
   'sofia-aretes', 'victoria-aretes',
   'primavera-aretes', 'glamour-aretes', 'angel-aretes', 'brisa-aretes', 'delicadeza-aretes', 'silver-glow-aretes',
-  'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
+  'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes', 'pendientes-halo-ovalado-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
+tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-05', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
+tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes'], 'aretes-y-aros', 'oro');
+tagProducts(['dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
 tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
-tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'triangulo-esmeraldas-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
-tagProducts(['huggie-u-esmeralda-aretes', 'barras-esmeraldas-aretes', 'gota-halo-huggie-aretes'], 'aretes-y-aros', 'plata');
+tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
-var COLLECTION_IDS = { 'oro-blanco': ['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'] };
+var COLLECTION_IDS = { 'oro-blanco': ['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
 var COLLECTION_HERO = {
   'oro-blanco': {
     material: 'oro',
@@ -471,6 +584,10 @@ var CATEGORY_HERO = {
   'topos': {
     banner: 'assets/images/home-propuesta/banner-topos-plata.jpg',
     alt: 'Topos en Plata de Joyería Los Andes: elegancia y brillo para tu día a día',
+    oro: {
+      banner: 'assets/images/home-propuesta/banner-topos-oro.jpg',
+      alt: 'Topos exclusivos en oro de Joyería Los Andes: distinción y brillo en cada detalle'
+    },
     eyebrow: 'Colección',
     title: 'Topos en Plata',
     text: ''
@@ -478,6 +595,10 @@ var CATEGORY_HERO = {
   'dijes-y-cadenas': {
     banner: 'assets/images/home-propuesta/banner-dijes-925.jpg',
     alt: 'Colección de dijes y cadenas de Joyería Los Andes: dije y aretes de mariposa con esmeralda',
+    oro: {
+      banner: 'assets/images/home-propuesta/banner-dijes-oro.jpg',
+      alt: 'Dijes exclusivos en oro de Joyería Los Andes: símbolos de estilo, fe y elegancia'
+    },
     eyebrow: 'Colección',
     title: 'Dijes y Cadenas',
     text: 'Piezas delicadas con esmeraldas naturales colombianas y otras gemas elegidas por sus características especiales, para llevar cerca del corazón.'
@@ -653,7 +774,12 @@ function applyCatalog() {
 function currentHero() {
   var cat = CATEGORY_HERO[catalogState.tipo];
   if (cat && (catalogState.material === 'plata' || !catalogState.lock)) {
-    return { cfg: cat, banner: catalogState.material === 'plata' ? cat.banner : '', isCategory: true };
+    var oroHero = catalogState.material === 'oro' && cat.oro;
+    return {
+      cfg: oroHero ? Object.assign({}, cat, cat.oro) : cat,
+      banner: catalogState.material === 'plata' ? cat.banner : (oroHero ? cat.oro.banner : ''),
+      isCategory: true
+    };
   }
   var mat = MATERIAL_HERO[catalogState.material];
   if (mat) return { cfg: mat, banner: mat.banner, isCategory: false, slider: catalogState.material === 'oro' && catalogState.lock };
