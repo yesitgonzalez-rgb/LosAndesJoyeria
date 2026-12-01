@@ -470,6 +470,20 @@ PRODUCTS.push({
   });
 });
 
+/* ---------- Anillos de hombre en plata (2 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'anillo-hombre-esmeralda-plata', slug: 'anillo-hombre-esmeralda-plata', name: 'Anillo Hombre con Esmeralda (provisional)', material: 'Plata 925', shots: ['portada'] },
+  { id: 'anillo-hombre-zafiro-plata', slug: 'anillo-hombre-zafiro-plata', name: 'Anillo Hombre con Zafiro Azul (provisional)', material: 'Plata', shots: ['portada', 'angulo-1', 'angulo-2'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Plata', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Anillo'),
+    specs: [['Material', d.material]]
+  });
+});
+
 /* ---------- Candongas en oro amarillo de 18k (hilera 1, 5 piezas). Textos del cliente con ortografía corregida. ---------- */
 [
   { id: 'primavera-candongas', slug: 'primavera-candongas', name: 'Primavera', price: '$2.420.000',
@@ -536,6 +550,7 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
   'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen', 'anillo-dama-oro'], 'anillos-de-mujer', 'oro');
+tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata'], 'anillos-de-hombre', 'plata');
 tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18'], 'anillos-de-mujer', 'oro');
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
@@ -650,6 +665,15 @@ var CATEGORY_HERO = {
   },
   /* Pulseras: por ahora solo hay pulseras en plata, así que el banner "Pulseras en Plata" se muestra también
      en la vista de la categoría (bannerAny). Cuando lleguen pulseras de oro, quitar bannerAny y añadir 'oro'. */
+  /* Anillos de hombre: por ahora solo plata (bannerAny: el banner también sale en la vista de la categoría). */
+  'anillos-de-hombre': {
+    banner: 'assets/images/home-propuesta/banner-anillos-hombre.jpg',
+    bannerAny: true,
+    alt: 'Anillos para hombre de Joyería Los Andes: estilo, carácter y distinción en cada diseño',
+    eyebrow: 'Colección',
+    title: 'Anillos para Hombre',
+    text: ''
+  },
   'pulseras': {
     banner: 'assets/images/home-propuesta/banner-pulseras-plata.jpg',
     bannerAny: true,
