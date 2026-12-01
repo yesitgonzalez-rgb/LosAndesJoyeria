@@ -381,3 +381,5 @@ body.cart-open { overflow: hidden; }
 .gold-slider.is-home { background: var(--white); }
 .gold-slider.is-home .gs-dots { position: static; padding: 12px 0 6px; background: var(--white); }
 .gold-slider.is-home .gs-arrow { top: calc(50% - 14px); }
+
+.home-video-frame.section-video { width: min(100%, 860px); margin: 8px auto 26px; }
