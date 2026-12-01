@@ -568,6 +568,25 @@ var COLLECTION_HERO = {
     text: ''
   }
 };
+/* Esmeraldas Colombianas (EVA y Home): reúne todas las piezas del catálogo que llevan esmeralda.
+   Una pieza cuenta si su nombre, descripción o ficha técnica menciona la esmeralda; las fichas provisionales
+   aún sin texto se listan aquí según la foto (esmeralda visible). Al completar una ficha con "esmeralda" ya no hace falta listarla. */
+var EMERALD_EXTRA_IDS = ['oval-halo-topos',
+  'anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11',
+  'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18',
+  'topos-oro-06', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-16',
+  'topos-oro-17', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-29'];
+function hasEmerald(p) {
+  if (EMERALD_EXTRA_IDS.indexOf(p.id) !== -1) return true;
+  var text = [p.name, p.desc].concat((p.specs || []).map(function (s) { return s.join(' '); })).join(' ');
+  return /esmeralda/i.test(text);
+}
+var EMERALD_HERO = {
+  eyebrow: 'Colección', title: 'Esmeraldas Colombianas',
+  alt: 'Esmeraldas Colombianas de Joyería Los Andes',
+  text: 'La belleza incomparable de las esmeraldas colombianas convertidas en joyas únicas. Aquí reunimos todas las piezas de nuestras colecciones que llevan esmeralda natural.'
+};
+
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
   if (m) { p.tipo = m.tipo; p.material = m.material; }
@@ -575,6 +594,32 @@ PRODUCTS.forEach(function (p) {
   if (m && m.tipo === 'dijes-y-cadenas') p.subtipo = 'dije'; /* subtipo: 'dije' o 'cadena' */
   /* Evora y Latido: fuera de las páginas de Plata y Oro por decisión del cliente (siguen en la vista de categoría). */
   if (p.id === 'evora-dije' || p.id === 'latido-dije') p.excludeFromMaterialPages = true;
+  p.esmeralda = hasEmerald(p);
+});
+
+/* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
+   no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
+[['victoria', 'victoria-gallery/victoria-principal.png'],
+ ['destello-plata', 'destello/destello-angulo-1.png'],
+ ['eternidad-plata', 'eternidad/eternidad-angulo-2.png'],
+ ['promesa-plata', 'promesa/promesa-angulo-1.png'],
+ ['silueta-plata', 'silueta/silueta-angulo-1.png']
+].forEach(function (f) {
+  var p = PRODUCTS.find(function (x) { return x.id === f[0]; });
+  if (!p) return;
+  var src = 'assets/images/products/' + f[1];
+  var g = p.gallery;
+  if (g && g.length) {
+    var k = g.findIndex(function (x) { return x.src === src; });
+    if (k > 0) {
+      /* se intercambian solo las fotos (no los textos), para que la primera siga diciendo "vista frontal" */
+      p.gallery = g.map(function (x) { return { src: x.src, alt: x.alt }; });
+      var first = p.gallery[0].src;
+      p.gallery[0].src = src;
+      p.gallery[k].src = first;
+    }
+  }
+  p.img = src;
 });
 
 /* Cabecera de categoría (banner + texto de entrada). 'banner' vacío = solo el texto, sin imagen.
@@ -635,7 +680,7 @@ var CATALOG_MATERIALS = [
 ];
 
 /* 'lock' = página de un material (#/coleccion/plata o #/coleccion/oro): sin selector de material. */
-var catalogState = { tipo: '', material: '', sub: '', lock: false };
+var catalogState = { tipo: '', material: '', sub: '', lock: false, gem: '' };  /* gem 'esmeralda' = vista Esmeraldas Colombianas */
 var lastCatalogHash = '';
 
 /* El platino (Evora) se muestra en la página de Oro: es un metal precioso y no es plata. */
@@ -651,13 +696,15 @@ function productHasMaterial(p, material) {
 function syncCatalogFromHash() {
   var r = parseRoute();
   if (r.view !== 'coleccion') return;
-  if (!r.arg) { catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = ''; catalogState.lock = false; return; }
+  if (!r.arg) { catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = ''; catalogState.lock = false; catalogState.gem = ''; return; }
   var isType = HOME_CATEGORIES.some(function (c) { return c.slug === r.arg; });
   if (isType) {
     if (catalogState.tipo !== r.arg) catalogState.sub = '';
-    catalogState.tipo = r.arg; catalogState.material = ''; catalogState.lock = false;
+    catalogState.tipo = r.arg; catalogState.material = ''; catalogState.lock = false; catalogState.gem = '';
   } else if (r.arg === 'oro' || r.arg === 'plata') {
-    catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = r.arg; catalogState.lock = true;
+    catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = r.arg; catalogState.lock = true; catalogState.gem = '';
+  } else if (r.arg === 'esmeraldas-colombianas') {
+    catalogState.tipo = ''; catalogState.sub = ''; catalogState.material = ''; catalogState.lock = false; catalogState.gem = 'esmeralda';
   }
 }
 
@@ -738,6 +785,7 @@ function applyCatalog() {
   var items = PRODUCTS.filter(function (p) {
     return p.tipo && (!catalogState.tipo || p.tipo === catalogState.tipo) &&
       productHasMaterial(p, catalogState.material) &&
+      (!catalogState.gem || p.esmeralda) &&
       (!catalogState.sub || p.subtipo === catalogState.sub);
   });
   /* Sin categoría elegida ("Todas"): las piezas se agrupan por categoría, cada una con su encabezado
@@ -772,6 +820,7 @@ function applyCatalog() {
 
 /* Qué cabecera mostrar: dijes (banner solo en Plata) > cabecera del material > ninguna. */
 function currentHero() {
+  if (catalogState.gem) return { cfg: EMERALD_HERO, banner: '', isCategory: false };
   var cat = CATEGORY_HERO[catalogState.tipo];
   if (cat && (catalogState.material === 'plata' || !catalogState.lock)) {
     var oroHero = catalogState.material === 'oro' && cat.oro;
@@ -802,9 +851,16 @@ var GOLD_TRUST = [
 
 var goldSliderTimer = null;
 
-function goldSliderHTML() {
-  var n = GOLD_BANNERS.length;
-  var slides = GOLD_BANNERS.map(function (s, i) {
+/* Slider de la página Servicios: mismas medidas (1920 × 640 px) y mismo componente que el de Oro. */
+var SERVICES_BANNERS = [
+  { pc: 'assets/images/home-propuesta/slider-servicios-1-pc', movil: '', alt: 'Restauración de joyas en Joyería Los Andes: recupera su brillo original, ajustes y mantenimiento, conserva su valor y belleza' },
+  { pc: 'assets/images/home-propuesta/slider-servicios-2-pc', movil: '', alt: 'Ajuste de talla en Joyería Los Andes: adaptamos tus anillos para un ajuste perfecto' }
+];
+
+function goldSliderHTML(banners, label) {
+  banners = banners || GOLD_BANNERS;
+  var n = banners.length;
+  var slides = banners.map(function (s, i) {
     return '<article class="gs-slide" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + n + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
       '<picture>' +
         (s.movil ? '<source media="(max-width: 767px)" srcset="' + s.movil + '.webp" type="image/webp"><source media="(max-width: 767px)" srcset="' + s.movil + '.jpg">' : '') +
@@ -815,11 +871,11 @@ function goldSliderHTML() {
   var controls = n > 1
     ? '<button type="button" class="gs-arrow gs-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
       '<button type="button" class="gs-arrow gs-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
-      '<div class="gs-dots">' + GOLD_BANNERS.map(function (s, i) {
+      '<div class="gs-dots">' + banners.map(function (s, i) {
         return '<button type="button" class="gs-dot' + (i ? '' : ' is-active') + '" data-gs-dot="' + i + '" aria-label="Ir al banner ' + (i + 1) + '"></button>';
       }).join('') + '</div>'
     : '';
-  return '<section class="gold-slider" aria-roledescription="carrusel" aria-label="Colecciones en Oro">' +
+  return '<section class="gold-slider" aria-roledescription="carrusel" aria-label="' + (label || 'Colecciones en Oro') + '">' +
       '<div class="gs-viewport"><div class="gs-track">' + slides + '</div></div>' + controls + '</section>';
 }
 
@@ -829,8 +885,10 @@ function goldTrustHTML() {
   }).join('') + '</ul>';
 }
 
-function initGoldSlider(root) {
-  clearInterval(goldSliderTimer);
+/* own = true: slider independiente (Servicios), con su propio temporizador; no se detiene al cambiar de página. */
+function initGoldSlider(root, own) {
+  var tid = null;
+  if (!own) clearInterval(goldSliderTimer);
   var box = root.querySelector('.gold-slider');
   if (!box) return;
   var track = box.querySelector('.gs-track');
@@ -866,12 +924,21 @@ function initGoldSlider(root) {
   box.addEventListener('focusout', function () { paused = false; });
 
   if (!reduce) {
-    goldSliderTimer = setInterval(function () {
-      if (!document.body.contains(box) || !box.offsetParent) { clearInterval(goldSliderTimer); return; }
+    tid = setInterval(function () {
+      if (!document.body.contains(box)) { clearInterval(tid); return; }
+      if (!box.offsetParent) { if (!own) clearInterval(tid); return; }
       if (!paused && !document.hidden) go(cur + 1);
     }, 5600);
+    if (!own) goldSliderTimer = tid;
   }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.getElementById('services-slider');
+  if (!root) return;
+  root.innerHTML = goldSliderHTML(SERVICES_BANNERS, 'Servicios');
+  initGoldSlider(root, true);
+});
 
 /* Cabecera, chips de categoría, subfiltro y pie de la selección actual. */
 function renderCatalogExtras() {
@@ -983,7 +1050,7 @@ renderCollectionsIndex = function () {
       catalogState.tipo = t.dataset.filterTipo;
       catalogState.sub = '';
       /* En la página de un material la dirección se mantiene (#/coleccion/plata); en el resto sigue la categoría. */
-      if (!catalogState.lock) history.replaceState(null, '', catalogState.tipo ? '#/coleccion/' + catalogState.tipo : '#/coleccion');
+      if (!catalogState.lock && !catalogState.gem) history.replaceState(null, '', catalogState.tipo ? '#/coleccion/' + catalogState.tipo : '#/coleccion');
     } else if (s) {
       catalogState.sub = s.dataset.filterSub;
     } else if (m) {
@@ -1007,6 +1074,18 @@ function updateMaterialNav() {
   });
 }
 window.addEventListener('hashchange', function () { syncCatalogFromHash(); applyCatalog(); updateMaterialNav(); });
+
+/* "Esmeraldas Colombianas" (EVA, Home, #/coleccion/esmeraldas-colombianas) ya no abre la colección antigua de
+   app.js (3 piezas): muestra el catálogo con todo lo que lleva esmeralda. El resto de colecciones no cambia. */
+var baseOpenCollection = openCollection;
+openCollection = function (name) {
+  if (name === 'Esmeraldas Colombianas') {
+    showCollectionsIndex();
+    window.scrollTo(0, 0);
+    return;
+  }
+  baseOpenCollection(name);
+};
 document.addEventListener('DOMContentLoaded', updateMaterialNav);
 
 /* "Volver" en la ficha: regresa a la página de Plata/Oro (o categoría) de donde se vino. */
