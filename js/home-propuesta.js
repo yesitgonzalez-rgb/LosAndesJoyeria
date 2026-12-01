@@ -752,14 +752,21 @@ function renderCatalogGroups(container, items) {
   container.innerHTML = '';
   function addSection(id, name, cfg, list, keepEmpty) {
     if (!list.length && !keepEmpty) return;
-    var withBanner = !!(cfg && cfg.banner && ((cfg.material || 'plata') === catalogState.material || (cfg.bannerAny && !catalogState.material)));
+    /* Banner de la sección: el de plata en la página de Plata, el de oro (cfg.oro) en la página de Oro, y el de
+       las categorías con bannerAny también en "Todas". */
+    var bn = '', balt = '', btitle = name;
+    if (cfg) {
+      if (cfg.banner && ((cfg.material || 'plata') === catalogState.material || (cfg.bannerAny && !catalogState.material))) { bn = cfg.banner; balt = cfg.alt; btitle = cfg.title; }
+      else if (catalogState.material === 'oro' && cfg.oro && cfg.oro.banner) { bn = cfg.oro.banner; balt = cfg.oro.alt; }
+    }
+    var withBanner = !!bn;
     var section = document.createElement('section');
     section.className = 'catalog-group';
     section.id = 'grupo-' + id;
     section.setAttribute('aria-label', name);
     section.innerHTML = withBanner
-      ? '<img class="catalog-hero-banner catalog-group-banner" src="' + cfg.banner + '" alt="' + cfg.alt + '" loading="lazy" decoding="async">' +
-        '<div class="catalog-hero-copy has-banner"><h3 class="visually-hidden">' + cfg.title + '</h3>' +
+      ? '<img class="catalog-hero-banner catalog-group-banner" src="' + bn + '" alt="' + balt + '"' + (cfg.bannerAny ? ' width="2172" height="724"' : ' loading="lazy"') + ' decoding="async">' +
+        '<div class="catalog-hero-copy has-banner"><h3 class="visually-hidden">' + btitle + '</h3>' +
         (cfg.text ? '<p class="catalog-hero-text">' + cfg.text + '</p>' : '') + '</div>'
       : '<div class="catalog-group-head"><h3 class="catalog-group-title">' + name + '</h3><span class="gold-rule" aria-hidden="true"></span></div>';
     var grid = document.createElement('div');
@@ -1213,7 +1220,9 @@ function buildMaterialDropdown(ddId, material) {
   var route = '#/coleccion/' + material;
   var inCollection = function (p) { return p.coleccion && COLLECTION_HERO[p.coleccion].material === material; };
   var items = HOME_CATEGORIES.map(function (c) {
-    return { slug: c.slug, name: c.name, has: PRODUCTS.some(function (p) { return p.tipo === c.slug && productHasMaterial(p, material) && !inCollection(p); }) };
+    /* Pulseras ya tiene su banner (y aviso de "en preparación") en la página de Plata: el enlace funciona aunque aún no haya piezas. */
+    var showEmpty = c.slug === 'pulseras' && material === 'plata' && CATEGORY_HERO[c.slug] && CATEGORY_HERO[c.slug].bannerAny;
+    return { slug: c.slug, name: c.name, has: showEmpty || PRODUCTS.some(function (p) { return p.tipo === c.slug && productHasMaterial(p, material) && !inCollection(p); }) };
   });
   Object.keys(COLLECTION_HERO).forEach(function (k) {
     var cfg = COLLECTION_HERO[k];
