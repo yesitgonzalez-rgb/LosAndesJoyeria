@@ -374,3 +374,10 @@ body.cart-open { overflow: hidden; }
 .home-video-channel { margin: 14px 0 0; font-size: 14px; }
 .home-video-channel a { color: var(--emerald-dark); text-decoration: none; border-bottom: 1px solid rgba(185, 153, 81, .6); padding-bottom: 2px; }
 .home-video-channel a:hover, .home-video-channel a:focus-visible { color: var(--gold); outline: none; }
+
+/* Carrusel del Home: cambio de diapositiva más suave y lento (el de Oro y Servicios no cambia). */
+.gold-slider.is-home .gs-track { transition: transform 1.4s cubic-bezier(.45, 0, .2, 1); }
+/* Los puntos del carrusel del Home van debajo del banner, para no tapar las miniaturas del banner de Plata. */
+.gold-slider.is-home { background: var(--white); }
+.gold-slider.is-home .gs-dots { position: static; padding: 12px 0 6px; background: var(--white); }
+.gold-slider.is-home .gs-arrow { top: calc(50% - 14px); }

@@ -1053,24 +1053,30 @@ function initGoldSlider(root, own) {
       if (!document.body.contains(box)) { clearInterval(tid); return; }
       if (!box.offsetParent) { if (!own) clearInterval(tid); return; }
       if (!paused && !document.hidden) go(cur + 1);
-    }, 5600);
+    }, Number(box.dataset.interval) || 5600);
     if (!own) goldSliderTimer = tid;
   }
 }
 
 /* Carrusel de banners del Home (reemplaza el banner único). Mismas medidas que los demás: 1920 × 640 px. */
 var HOME_BANNERS = [
-  { pc: 'assets/images/home-propuesta/home-slider-1', movil: '', href: '#/coleccion', alt: 'Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar.' },
-  { pc: 'assets/images/home-propuesta/home-slider-2', movil: '', href: '#/coleccion/oro', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' },
-  { pc: 'assets/images/home-propuesta/home-slider-3', movil: '', href: '#/coleccion/plata', jump: 'topos', alt: 'Topos en Plata de Joyería Los Andes: elegancia y brillo para tu día a día' },
-  { pc: 'assets/images/home-propuesta/home-slider-4', movil: '', href: '#/coleccion/anillos-de-hombre', alt: 'Anillos para hombre de Joyería Los Andes: estilo, carácter y distinción en cada diseño' },
-  { pc: 'assets/images/home-propuesta/home-slider-5', movil: '', href: '#/servicios', alt: 'Diseño personalizado en Joyería Los Andes: creamos joyas únicas diseñadas exclusivamente para cada cliente' }
+  { pc: 'assets/images/home-propuesta/home-slider-v2-1', movil: '', href: '#/coleccion', alt: 'Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar.' },
+  { pc: 'assets/images/home-propuesta/home-slider-v2-2', movil: '', href: '#/coleccion/oro', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' },
+  { pc: 'assets/images/home-propuesta/home-slider-v2-3', movil: '', href: '#/coleccion/plata', alt: 'Colecciones en Plata de Joyería Los Andes: diseños elegantes y atemporales que realzan tu estilo' },
+  { pc: 'assets/images/home-propuesta/home-slider-v2-4', movil: '', href: '#/coleccion/anillos-de-hombre', alt: 'Anillos para hombre de Joyería Los Andes: estilo, carácter y distinción en cada diseño' },
+  { pc: 'assets/images/home-propuesta/home-slider-v2-5', movil: '', href: '#/servicios', alt: 'Diseño personalizado en Joyería Los Andes: creamos joyas únicas diseñadas exclusivamente para cada cliente' }
 ];
 
 document.addEventListener('DOMContentLoaded', function () {
   var home = document.getElementById('home-slider');
   if (!home) return;
   home.innerHTML = goldSliderHTML(HOME_BANNERS, 'Joyería Los Andes');
+  var box = home.querySelector('.gold-slider');
+  box.classList.add('is-home');
+  box.dataset.interval = '7000';
+  /* Proporción de los banners del Home (el de Plata se ve completo) y carga de todas las diapositivas desde el
+     inicio: así, al pasar de una a otra, la siguiente ya está lista y no aparece en blanco de golpe. */
+  [].forEach.call(box.querySelectorAll('img'), function (im) { im.setAttribute('height', '703'); im.loading = 'eager'; });
   initGoldSlider(home, true);
 });
 
