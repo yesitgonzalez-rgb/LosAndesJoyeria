@@ -484,6 +484,21 @@ PRODUCTS.push({
   });
 });
 
+/* ---------- Pulseras en plata (3 piezas, con foto de modelo). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'pulsera-halos-esmeraldas', slug: 'pulsera-halos-esmeraldas', name: 'Pulsera Halos con Esmeraldas (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'pulsera-flor-esmeralda', slug: 'pulsera-flor-esmeralda', name: 'Pulsera Flor con Esmeralda (provisional)', shots: ['portada', 'modelo'] },
+  { id: 'pulsera-gota-esmeralda', slug: 'pulsera-gota-esmeralda', name: 'Pulsera Gota con Esmeralda (provisional)', shots: ['portada', 'modelo'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Plata', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Pulsera'),
+    specs: [['Material', 'Plata']]
+  });
+});
+
 /* ---------- Candongas en oro amarillo de 18k (hilera 1, 5 piezas). Textos del cliente con ortografía corregida. ---------- */
 [
   { id: 'primavera-candongas', slug: 'primavera-candongas', name: 'Primavera', price: '$2.420.000',
@@ -550,6 +565,7 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
   'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen', 'anillo-dama-oro'], 'anillos-de-mujer', 'oro');
+tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda'], 'pulseras', 'plata');
 tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata'], 'anillos-de-hombre', 'plata');
 tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18'], 'anillos-de-mujer', 'oro');
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
