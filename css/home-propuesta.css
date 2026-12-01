@@ -370,3 +370,7 @@ body.cart-open { overflow: hidden; }
 .home-video-play:focus-visible { box-shadow: 0 0 0 3px var(--gold); }
 .home-video-frame.is-playing .home-video-play, .home-video-frame.is-playing .home-video-poster { display: none; }
 @media (max-width: 767px) { .home-video-frame { border-radius: 12px; } .home-video-play { padding: 11px 20px 11px 14px; font-size: 14px; } }
+
+.home-video-channel { margin: 14px 0 0; font-size: 14px; }
+.home-video-channel a { color: var(--emerald-dark); text-decoration: none; border-bottom: 1px solid rgba(185, 153, 81, .6); padding-bottom: 2px; }
+.home-video-channel a:hover, .home-video-channel a:focus-visible { color: var(--gold); outline: none; }
