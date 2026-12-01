@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261130y">
-<link rel="stylesheet" href="css/home-propuesta.css?v=20261130y">
+<link rel="stylesheet" href="css/styles.css?v=20261201a">
+<link rel="stylesheet" href="css/home-propuesta.css?v=20261201a">
 </head>
 <body>
 
@@ -65,13 +65,8 @@
   <section class="view active-view" id="view-home" data-view="home">
 <aside class="la-message-strip" aria-label="Información de Joyería Los Andes"><div class="la-message-strip-inner"><div class="la-message-copy"><span class="la-message-spark">✦</span><p class="la-message-text" aria-live="polite">Bienvenidos a Joyería Los Andes. Gracias por visitarnos.</p></div><a class="la-message-whatsapp" href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></div></aside>
     <div class="hero">
-      <a class="hero-banner-link" href="#/coleccion" data-nav="coleccion"
-         aria-label="Explorar las colecciones de Los Andes Joyería">
-        <img class="hero-banner-image"
-             src="assets/images/hero-lujo-esmeralda.png"
-             alt="Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar. Joyas de lujo hechas a mano."
-             width="2048" height="750" fetchpriority="high" decoding="async">
-      </a>
+      <!-- Carrusel de banners (js/home-propuesta.js · HOME_BANNERS). Sin JavaScript queda el banner principal. -->
+      <div id="home-slider"><noscript><a class="hero-banner-link" href="#/coleccion"><img class="hero-banner-image" src="assets/images/hero-lujo-esmeralda.png" alt="Los Andes Joyería. Descubre colecciones únicas hechas a mano." width="2048" height="750"></a></noscript></div>
       <h1 class="hero-title visually-hidden">Los Andes Joyería: descubre nuestras colecciones</h1>
     </div>
 
@@ -91,6 +86,8 @@
       </div>
       <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
+
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="topos"><img src="assets/images/home-propuesta/banner-topos-oro.jpg" alt="Topos exclusivos en oro de Joyería Los Andes: distinción y brillo en cada detalle. Ver topos en oro" width="2172" height="724" loading="lazy" decoding="async"></a>
 
     <!-- PROPUESTA paso 1: confianza (textos del cliente, desde ESSENCE en js/app.js) -->
     <section class="home-essence" aria-labelledby="home-essence-title">
@@ -115,6 +112,8 @@
       </div>
     </section>
 
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="cadenas"><img src="assets/images/home-propuesta/banner-cadenas-oro.jpg" alt="Cadenas de oro 18k de Joyería Los Andes: elegancia que te acompaña siempre. Ver cadenas" width="2172" height="724" loading="lazy" decoding="async"></a>
+
     <!-- PROPUESTA: vitrina de Colecciones en Plata (paralela a Oro) -->
     <section class="featured silver-collections" aria-labelledby="silver-title">
       <div class="featured-intro">
@@ -127,6 +126,8 @@
         <a class="btn btn-outline" href="#/coleccion/plata">Ver colecciones en plata</a>
       </div>
     </section>
+
+    <a class="home-strip" href="#/coleccion/plata" data-jump-group="pulseras"><img src="assets/images/home-propuesta/banner-pulseras-plata.jpg" alt="Pulseras en plata de Joyería Los Andes: elegancia y estilo en cada detalle. Ver pulseras" width="2172" height="724" loading="lazy" decoding="async"></a>
 
     <!-- PROPUESTA paso 2: diseño a la medida -->
     <section class="custom-design" aria-labelledby="custom-title">
@@ -144,6 +145,8 @@
         </div>
       </div>
     </section>
+
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="dijes-y-cadenas"><img src="assets/images/home-propuesta/banner-dijes-oro.jpg" alt="Dijes exclusivos en oro de Joyería Los Andes: símbolos de estilo, fe y elegancia. Ver dijes" width="2172" height="724" loading="lazy" decoding="async"></a>
 
     <!-- PROPUESTA: invitación a EVA para quien llega por primera vez -->
     <aside class="eva-invite" aria-label="Asesoría de EVA">
@@ -424,7 +427,7 @@
 </nav>
 
 <div class="propuesta-tag" aria-hidden="true">Propuesta de Home · no publicada</div>
-<script src="js/app.js?v=20261130y"></script>
-<script src="js/home-propuesta.js?v=20261130y"></script>
+<script src="js/app.js?v=20261201a"></script>
+<script src="js/home-propuesta.js?v=20261201a"></script>
 </body>
 </html>

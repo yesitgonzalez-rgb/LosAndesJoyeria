@@ -346,3 +346,14 @@ body.cart-open { overflow: hidden; }
 .cart-item-price { margin-top: 4px; }
 
 .catalog-soon { margin: 18px 0 8px; text-align: center; font-size: 15px; color: var(--gray); }
+
+
+/* ---------- Home: carrusel de banners y franjas de colección ---------- */
+.hero #home-slider .gold-slider { background: var(--white); }
+.gs-link { display: block; line-height: 0; }
+.gs-link:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+.home-strip { display: block; width: 100vw; margin: 34px 0 34px calc(50% - 50vw); line-height: 0; overflow: hidden; }
+.home-strip img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease), filter .3s; }
+.home-strip:hover img { transform: scale(1.02); filter: brightness(1.03); }
+.home-strip:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .home-strip img { transition: none; } .home-strip:hover img { transform: none; } }

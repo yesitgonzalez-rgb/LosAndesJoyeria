@@ -983,12 +983,14 @@ function goldSliderHTML(banners, label) {
   banners = banners || GOLD_BANNERS;
   var n = banners.length;
   var slides = banners.map(function (s, i) {
-    return '<article class="gs-slide" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + n + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
-      '<picture>' +
+    var pic = '<picture>' +
         (s.movil ? '<source media="(max-width: 767px)" srcset="' + s.movil + '.webp" type="image/webp"><source media="(max-width: 767px)" srcset="' + s.movil + '.jpg">' : '') +
         '<source srcset="' + s.pc + '.webp" type="image/webp">' +
-        '<img src="' + s.pc + '.jpg" alt="' + s.alt + '" width="1920" height="640" decoding="async"' + (i ? ' loading="lazy"' : '') + '>' +
-      '</picture></article>';
+        '<img src="' + s.pc + '.jpg" alt="' + s.alt + '" width="1920" height="640" decoding="async"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
+      '</picture>';
+    /* Con "href" la diapositiva es un enlace a su colección ("jump" = sección de la página a la que se baja). */
+    if (s.href) pic = '<a class="gs-link" href="' + s.href + '"' + (s.jump ? ' data-jump-group="' + s.jump + '"' : '') + (i ? ' tabindex="-1"' : '') + '>' + pic + '</a>';
+    return '<article class="gs-slide" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' de ' + n + '"' + (i ? ' aria-hidden="true"' : '') + '>' + pic + '</article>';
   }).join('');
   var controls = n > 1
     ? '<button type="button" class="gs-arrow gs-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
@@ -1026,6 +1028,7 @@ function initGoldSlider(root, own) {
     slides.forEach(function (s, k) {
       var on = k === cur;
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      var lnk = s.querySelector('a.gs-link'); if (lnk) lnk.tabIndex = on ? 0 : -1;
       
     });
     dots.forEach(function (d, k) { d.classList.toggle('is-active', k === cur); });
@@ -1054,6 +1057,46 @@ function initGoldSlider(root, own) {
     if (!own) goldSliderTimer = tid;
   }
 }
+
+/* Carrusel de banners del Home (reemplaza el banner único). Mismas medidas que los demás: 1920 × 640 px. */
+var HOME_BANNERS = [
+  { pc: 'assets/images/home-propuesta/home-slider-1', movil: '', href: '#/coleccion', alt: 'Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar.' },
+  { pc: 'assets/images/home-propuesta/home-slider-2', movil: '', href: '#/coleccion/oro', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' },
+  { pc: 'assets/images/home-propuesta/home-slider-3', movil: '', href: '#/coleccion/plata', jump: 'topos', alt: 'Topos en Plata de Joyería Los Andes: elegancia y brillo para tu día a día' },
+  { pc: 'assets/images/home-propuesta/home-slider-4', movil: '', href: '#/coleccion/anillos-de-hombre', alt: 'Anillos para hombre de Joyería Los Andes: estilo, carácter y distinción en cada diseño' },
+  { pc: 'assets/images/home-propuesta/home-slider-5', movil: '', href: '#/servicios', alt: 'Diseño personalizado en Joyería Los Andes: creamos joyas únicas diseñadas exclusivamente para cada cliente' }
+];
+
+document.addEventListener('DOMContentLoaded', function () {
+  var home = document.getElementById('home-slider');
+  if (!home) return;
+  home.innerHTML = goldSliderHTML(HOME_BANNERS, 'Joyería Los Andes');
+  initGoldSlider(home, true);
+});
+
+/* Enlaces a una sección concreta de la página de Plata u Oro (franjas del Home y carrusel):
+   se abre la página del material y se baja hasta esa categoría. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-jump-group]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  var route = a.getAttribute('href');
+  var slug = a.dataset.jumpGroup;
+  var navigating = location.hash.indexOf(route) !== 0;
+  if (navigating) location.hash = route;
+  function go() {
+    var el = document.getElementById('grupo-' + slug);
+    if (!el || el.offsetParent === null) return false;
+    var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 64;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - hh - 64), behavior: 'smooth' });
+    return true;
+  }
+  var tries = 0;
+  (function attempt() {
+    if (!go() && tries++ < 40) return setTimeout(attempt, 100);
+    if (navigating) setTimeout(go, 900);
+  })();
+});
 
 document.addEventListener('DOMContentLoaded', function () {
   var root = document.getElementById('services-slider');
