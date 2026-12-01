@@ -788,6 +788,19 @@ function applyCatalog() {
       (!catalogState.gem || p.esmeralda) &&
       (!catalogState.sub || p.subtipo === catalogState.sub);
   });
+  /* Orden: primero las piezas de oro y después las de plata, sin mezclar; dentro de cada material, primero las
+     de la vitrina del Home (en su orden) y luego el resto en el orden en que se cargaron. */
+  var showcaseOrder = GOLD_SHOWCASE_IDS.concat(SILVER_SHOWCASE_IDS);
+  function sortKey(p) {
+    var mats = Array.isArray(p.material) ? p.material : [p.material];
+    var onlySilver = mats.indexOf('plata') !== -1 && mats.indexOf('oro') === -1 && mats.indexOf('platino') === -1;
+    var show = showcaseOrder.indexOf(p.id);
+    return [onlySilver ? 1 : 0, show === -1 ? 99 : show, PRODUCTS.indexOf(p)];
+  }
+  items.sort(function (a, b) {
+    var ka = sortKey(a), kb = sortKey(b);
+    return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2];
+  });
   /* Sin categoría elegida ("Todas"): las piezas se agrupan por categoría, cada una con su encabezado
      (y su banner, si lo tiene) para que no se vean mezcladas. Con una categoría elegida: una sola cuadrícula. */
   var grouped = !catalogState.tipo && !catalogState.sub;
@@ -854,7 +867,10 @@ var goldSliderTimer = null;
 /* Slider de la página Servicios: mismas medidas (1920 × 640 px) y mismo componente que el de Oro. */
 var SERVICES_BANNERS = [
   { pc: 'assets/images/home-propuesta/slider-servicios-1-pc', movil: '', alt: 'Restauración de joyas en Joyería Los Andes: recupera su brillo original, ajustes y mantenimiento, conserva su valor y belleza' },
-  { pc: 'assets/images/home-propuesta/slider-servicios-2-pc', movil: '', alt: 'Ajuste de talla en Joyería Los Andes: adaptamos tus anillos para un ajuste perfecto' }
+  { pc: 'assets/images/home-propuesta/slider-servicios-2-pc', movil: '', alt: 'Ajuste de talla en Joyería Los Andes: adaptamos tus anillos para un ajuste perfecto' },
+  { pc: 'assets/images/home-propuesta/slider-servicios-3-pc', movil: '', alt: 'Asesoría personalizada en Joyería Los Andes: te acompañamos en la elección de la joya ideal para cada ocasión' },
+  { pc: 'assets/images/home-propuesta/slider-servicios-4-pc', movil: '', alt: 'Grabados personalizados en Joyería Los Andes: mensajes y fechas especiales para convertir cada joya en un recuerdo único' },
+  { pc: 'assets/images/home-propuesta/slider-servicios-5-pc', movil: '', alt: 'Diseño de joyas a la medida: boceto a lápiz y anillo de oro blanco con esmeralda y diamantes' }
 ];
 
 function goldSliderHTML(banners, label) {
