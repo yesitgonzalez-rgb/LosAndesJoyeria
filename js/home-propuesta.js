@@ -750,9 +750,9 @@ function rememberCatalogHash() {
    (dijes) se antepone a sus piezas, pero solo en la página de Plata, porque dice "Plata 925". */
 function renderCatalogGroups(container, items) {
   container.innerHTML = '';
-  function addSection(id, name, cfg, list) {
-    if (!list.length) return;
-    var withBanner = !!(cfg && cfg.banner && (cfg.material || 'plata') === catalogState.material);
+  function addSection(id, name, cfg, list, keepEmpty) {
+    if (!list.length && !keepEmpty) return;
+    var withBanner = !!(cfg && cfg.banner && ((cfg.material || 'plata') === catalogState.material || (cfg.bannerAny && !catalogState.material)));
     var section = document.createElement('section');
     section.className = 'catalog-group';
     section.id = 'grupo-' + id;
@@ -766,10 +766,21 @@ function renderCatalogGroups(container, items) {
     grid.className = 'product-grid catalog-results';
     section.appendChild(grid);
     container.appendChild(section);
-    renderProductCards(grid, list);
+    if (list.length) renderProductCards(grid, list);
+    else {
+      /* Categoría con banner pero sin piezas cargadas todavía (Pulseras): se muestra el banner y un aviso. */
+      var soon = document.createElement('p');
+      soon.className = 'catalog-soon';
+      soon.textContent = 'Estamos preparando esta colección. Pronto verás aquí nuevas piezas.';
+      section.appendChild(soon);
+    }
   }
   HOME_CATEGORIES.forEach(function (c) {
-    addSection(c.slug, c.name, CATEGORY_HERO[c.slug], items.filter(function (p) { return p.tipo === c.slug && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); }));
+    var cfgC = CATEGORY_HERO[c.slug];
+    var list = items.filter(function (p) { return p.tipo === c.slug && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); });
+    /* Pulseras: hoy solo existe su banner "en Plata"; aparece en la página de Plata y en "Todas", no en Oro ni con filtro de esmeralda. */
+    var keep = c.slug === 'pulseras' && cfgC && cfgC.bannerAny && catalogState.material !== 'oro' && !catalogState.gem;
+    addSection(c.slug, c.name, cfgC, list, keep);
   });
   /* Colecciones propias del material (p. ej. Oro Blanco en la página de Oro), al final. */
   Object.keys(COLLECTION_HERO).forEach(function (k) {

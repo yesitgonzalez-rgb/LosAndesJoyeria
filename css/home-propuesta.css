@@ -344,3 +344,5 @@ body.cart-open { overflow: hidden; }
 
 .cart-item-desc { margin: 3px 0 2px; font-size: 12.5px; line-height: 1.4; color: #6b6b6b; }
 .cart-item-price { margin-top: 4px; }
+
+.catalog-soon { margin: 18px 0 8px; text-align: center; font-size: 15px; color: var(--gray); }
