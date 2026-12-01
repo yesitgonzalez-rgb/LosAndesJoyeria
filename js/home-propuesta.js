@@ -647,6 +647,16 @@ var CATEGORY_HERO = {
     eyebrow: 'Colección',
     title: 'Dijes y Cadenas',
     text: 'Piezas delicadas con esmeraldas naturales colombianas y otras gemas elegidas por sus características especiales, para llevar cerca del corazón.'
+  },
+  /* Pulseras: por ahora solo hay pulseras en plata, así que el banner "Pulseras en Plata" se muestra también
+     en la vista de la categoría (bannerAny). Cuando lleguen pulseras de oro, quitar bannerAny y añadir 'oro'. */
+  'pulseras': {
+    banner: 'assets/images/home-propuesta/banner-pulseras-plata.jpg',
+    bannerAny: true,
+    alt: 'Pulseras en Plata de Joyería Los Andes: elegancia y estilo en cada detalle',
+    eyebrow: 'Colección',
+    title: 'Pulseras en Plata',
+    text: ''
   }
 };
 
@@ -839,7 +849,7 @@ function currentHero() {
     var oroHero = catalogState.material === 'oro' && cat.oro;
     return {
       cfg: oroHero ? Object.assign({}, cat, cat.oro) : cat,
-      banner: catalogState.material === 'plata' ? cat.banner : (oroHero ? cat.oro.banner : ''),
+      banner: (catalogState.material === 'plata' || (cat.bannerAny && !catalogState.material)) ? cat.banner : (oroHero ? cat.oro.banner : ''),
       isCategory: true
     };
   }
