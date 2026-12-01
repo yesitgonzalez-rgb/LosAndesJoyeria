@@ -870,7 +870,7 @@ var SERVICES_BANNERS = [
   { pc: 'assets/images/home-propuesta/slider-servicios-2-pc', movil: '', alt: 'Ajuste de talla en Joyería Los Andes: adaptamos tus anillos para un ajuste perfecto' },
   { pc: 'assets/images/home-propuesta/slider-servicios-3-pc', movil: '', alt: 'Asesoría personalizada en Joyería Los Andes: te acompañamos en la elección de la joya ideal para cada ocasión' },
   { pc: 'assets/images/home-propuesta/slider-servicios-4-pc', movil: '', alt: 'Grabados personalizados en Joyería Los Andes: mensajes y fechas especiales para convertir cada joya en un recuerdo único' },
-  { pc: 'assets/images/home-propuesta/slider-servicios-5-pc', movil: '', alt: 'Diseño de joyas a la medida: boceto a lápiz y anillo de oro blanco con esmeralda y diamantes' }
+  { pc: 'assets/images/home-propuesta/slider-servicios-5-pc', movil: '', alt: 'Diseño personalizado en Joyería Los Andes: creamos joyas únicas diseñadas exclusivamente para cada cliente' }
 ];
 
 function goldSliderHTML(banners, label) {
