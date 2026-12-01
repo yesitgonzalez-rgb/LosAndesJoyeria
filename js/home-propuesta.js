@@ -499,6 +499,24 @@ PRODUCTS.push({
   });
 });
 
+/* ---------- Cadenas de oro 18k (6 modelos). Fichas provisionales: nombre, precio, largo y textos por confirmar con el cliente. ---------- */
+[
+  { id: 'cadena-oro-01', slug: 'cadena-oro-01', name: 'Cadena de Oro Modelo 1 (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-02', slug: 'cadena-oro-02', name: 'Cadena de Oro Modelo 2 (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-03', slug: 'cadena-oro-03', name: 'Cadena de Oro Modelo 3 (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-04', slug: 'cadena-oro-04', name: 'Cadena de Oro Modelo 4 (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-05', slug: 'cadena-oro-05', name: 'Cadena de Oro Modelo 5 (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-06', slug: 'cadena-oro-06', name: 'Cadena de Oro Modelo 6 (provisional)', shots: ['portada', 'angulo-1'] }
+].forEach(function (d) {
+  PRODUCTS.push({
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
+    desc: 'Ficha en preparación: descripción comercial, largo, grosor y disponibilidad por confirmar.',
+    img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
+    gallery: dijeGallery(d.slug, d.name, d.shots, 'Cadena'),
+    specs: [['Material', 'Oro de 18k']]
+  });
+});
+
 /* ---------- Candongas en oro amarillo de 18k (hilera 1, 5 piezas). Textos del cliente con ortografía corregida. ---------- */
 [
   { id: 'primavera-candongas', slug: 'primavera-candongas', name: 'Primavera', price: '$2.420.000',
@@ -571,6 +589,7 @@ tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09',
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
+tagProducts(['cadena-oro-01', 'cadena-oro-02', 'cadena-oro-03', 'cadena-oro-04', 'cadena-oro-05', 'cadena-oro-06'], 'dijes-y-cadenas', 'oro');
 tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro'], 'dijes-y-cadenas', 'oro');
 tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
   'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
@@ -623,6 +642,7 @@ PRODUCTS.forEach(function (p) {
   if (m) { p.tipo = m.tipo; p.material = m.material; }
   Object.keys(COLLECTION_IDS).forEach(function (k) { if (COLLECTION_IDS[k].indexOf(p.id) > -1) p.coleccion = k; });
   if (m && m.tipo === 'dijes-y-cadenas') p.subtipo = 'dije'; /* subtipo: 'dije' o 'cadena' */
+  if (p.id.indexOf('cadena-oro-') === 0) p.subtipo = 'cadena';
   /* Evora y Latido: fuera de las páginas de Plata y Oro por decisión del cliente (siguen en la vista de categoría). */
   if (p.id === 'evora-dije' || p.id === 'latido-dije') p.excludeFromMaterialPages = true;
   p.esmeralda = hasEmerald(p);
@@ -656,6 +676,15 @@ PRODUCTS.forEach(function (p) {
 /* Cabecera de categoría (banner + texto de entrada). 'banner' vacío = solo el texto, sin imagen.
    Banner recomendado: 2072 × 759 px, igual que el del Home y el de plata.
    El banner de dijes dice "Plata 925", por eso solo se usa en la página de Plata. */
+/* Cadenas de oro: sección propia dentro de "Dijes y cadenas" (banner solo de oro). */
+var CHAINS_HERO = {
+  eyebrow: 'Colección', title: 'Cadenas de Oro 18k',
+  banner: 'assets/images/home-propuesta/banner-cadenas-oro.jpg',
+  alt: 'Cadenas de oro 18k de Joyería Los Andes: elegancia que te acompaña siempre',
+  oro: { banner: 'assets/images/home-propuesta/banner-cadenas-oro.jpg', alt: 'Cadenas de oro 18k de Joyería Los Andes: elegancia que te acompaña siempre' },
+  text: ''
+};
+
 var CATEGORY_HERO = {
   'topos': {
     banner: 'assets/images/home-propuesta/banner-topos-plata.jpg',
@@ -801,9 +830,16 @@ function renderCatalogGroups(container, items) {
   HOME_CATEGORIES.forEach(function (c) {
     var cfgC = CATEGORY_HERO[c.slug];
     var list = items.filter(function (p) { return p.tipo === c.slug && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); });
+    var chains = [];
+    if (c.slug === 'dijes-y-cadenas') {
+      /* Las cadenas van en su propia sección (con su banner) justo después de los dijes. */
+      chains = list.filter(function (p) { return p.subtipo === 'cadena'; });
+      list = list.filter(function (p) { return p.subtipo !== 'cadena'; });
+    }
     /* Pulseras: hoy solo existe su banner "en Plata"; aparece en la página de Plata y en "Todas", no en Oro ni con filtro de esmeralda. */
     var keep = c.slug === 'pulseras' && cfgC && cfgC.bannerAny && catalogState.material !== 'oro' && !catalogState.gem;
     addSection(c.slug, c.name, cfgC, list, keep);
+    if (chains.length) addSection('cadenas', 'Cadenas', CHAINS_HERO, chains);
   });
   /* Colecciones propias del material (p. ej. Oro Blanco en la página de Oro), al final. */
   Object.keys(COLLECTION_HERO).forEach(function (k) {
@@ -902,6 +938,8 @@ function applyCatalog() {
 /* Qué cabecera mostrar: dijes (banner solo en Plata) > cabecera del material > ninguna. */
 function currentHero() {
   if (catalogState.gem) return { cfg: EMERALD_HERO, banner: '', isCategory: false };
+  /* Dijes y cadenas con el filtro "Cadenas": cabecera propia de las cadenas de oro. */
+  if (catalogState.tipo === 'dijes-y-cadenas' && catalogState.sub === 'cadena') return { cfg: CHAINS_HERO, banner: CHAINS_HERO.banner, isCategory: true };
   var cat = CATEGORY_HERO[catalogState.tipo];
   if (cat && (catalogState.material === 'plata' || !catalogState.lock)) {
     var oroHero = catalogState.material === 'oro' && cat.oro;
