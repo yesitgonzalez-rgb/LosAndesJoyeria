@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261201a">
-<link rel="stylesheet" href="css/home-propuesta.css?v=20261201a">
+<link rel="stylesheet" href="css/styles.css?v=20261201c">
+<link rel="stylesheet" href="css/home-propuesta.css?v=20261201c">
 </head>
 <body>
 
@@ -88,6 +88,25 @@
     </section>
 
     <a class="home-strip" href="#/coleccion/oro" data-jump-group="topos"><img src="assets/images/home-propuesta/banner-topos-oro.jpg" alt="Topos exclusivos en oro de Joyería Los Andes: distinción y brillo en cada detalle. Ver topos en oro" width="2172" height="724" loading="lazy" decoding="async"></a>
+
+    <!-- PROPUESTA: video de marca (se carga solo al pulsar el botón; js/home-propuesta.js · home-video) -->
+    <section class="home-video" aria-labelledby="home-video-title">
+      <div class="featured-intro">
+        <p class="eyebrow">Conoce Los Andes</p>
+        <h2 class="featured-title" id="home-video-title">Joyas que cuentan una historia</h2>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="home-video-frame" id="home-video-frame">
+        <img class="home-video-poster" src="assets/images/home-propuesta/home-video-poster.jpg" alt="Joyería Los Andes, esmeraldas colombianas. Creamos tu joya." width="1280" height="720" loading="lazy" decoding="async">
+        <button class="home-video-play" id="home-video-play" type="button" aria-label="Reproducir el video de Joyería Los Andes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span>Ver video</span>
+        </button>
+      </div>
+      <div class="featured-more">
+        <a class="btn btn-outline" href="#/coleccion">Explorar las colecciones</a>
+      </div>
+    </section>
 
     <!-- PROPUESTA paso 1: confianza (textos del cliente, desde ESSENCE en js/app.js) -->
     <section class="home-essence" aria-labelledby="home-essence-title">
@@ -427,7 +446,7 @@
 </nav>
 
 <div class="propuesta-tag" aria-hidden="true">Propuesta de Home · no publicada</div>
-<script src="js/app.js?v=20261201a"></script>
-<script src="js/home-propuesta.js?v=20261201a"></script>
+<script src="js/app.js?v=20261201c"></script>
+<script src="js/home-propuesta.js?v=20261201c"></script>
 </body>
 </html>

@@ -1569,3 +1569,24 @@ var LA_CART = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   return api;
 })();
+
+
+/* ---------- Video de marca del Home ----------
+   El archivo (assets/videos/home-los-andes.mp4, ~15 MB) NO se descarga con la página: solo cuando la persona
+   pulsa "Ver video" (preload none + clic). Así el Home sigue siendo liviano. */
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('#home-video-play');
+  if (!btn) return;
+  var frame = document.getElementById('home-video-frame');
+  if (!frame || frame.querySelector('video')) return;
+  var v = document.createElement('video');
+  v.className = 'home-video-player';
+  v.src = 'assets/videos/home-los-andes.mp4';
+  v.poster = 'assets/images/home-propuesta/home-video-poster.jpg';
+  v.controls = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('aria-label', 'Video de Joyería Los Andes');
+  frame.appendChild(v);
+  frame.classList.add('is-playing');
+  v.play().catch(function () { /* si el navegador lo bloquea, la persona usa los controles */ });
+  v.addEventListener('ended', function () { frame.classList.remove('is-playing'); v.remove(); });
+});
