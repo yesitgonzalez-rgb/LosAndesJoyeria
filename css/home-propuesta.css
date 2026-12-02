@@ -278,7 +278,7 @@ a.nav-dropdown-item:hover, a.nav-dropdown-item:focus-visible { background: rgba(
 
 /* Franja única de medios de pago (Visa, Mastercard, American Express, Diners Club, PSE) */
 .pay-badge-strip { height: auto; padding: 8px 14px; }
-.pay-badge-strip img { height: 46px; width: auto; max-width: min(78vw, 340px); }
+.pay-badge-strip img { height: auto; width: auto; max-height: 46px; max-width: min(88vw, 420px); }
 
 /* Iconos de redes sociales del pie de página */
 .footer-social { display: flex; gap: 10px; margin-top: 12px; }
