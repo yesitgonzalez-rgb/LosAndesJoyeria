@@ -20,16 +20,7 @@ var HOME_CATEGORIES = [
 var SILVER_SHOWCASE_IDS = ['promesa-plata', 'armonia-plata', 'destello-plata', 'solenne-plata'];
 
 /* Vitrina de oro de la propuesta: 4 piezas (la vigente en index.html conserva GOLD_IDS de app.js). */
-var GOLD_SHOWCASE_IDS = ['victoria', 'magnifique', 'signature', 'anillo-dama-oro'];
-
-/* Pieza PROVISIONAL (solo en la propuesta): foto de "ANILLO DAMA EN ORO HOME" sin datos comerciales aún.
-   Se añade en runtime para no tocar PRODUCTS de js/app.js ni el index.html vigente.
-   Reemplazar nombre, precio y descripción cuando llegue la información del cliente. */
-PRODUCTS.push({
-  id: 'anillo-dama-oro', name: 'Princesa Real', category: 'Joyería en Oro', price: 'Consultar precio',
-  desc: 'Anillo en oro con esmeralda de talla rectangular y dos diamantes laterales. Consulta sus características y disponibilidad.',
-  img: 'assets/images/home-propuesta/anillo-dama-oro.png'
-});
+var GOLD_SHOWCASE_IDS = ['victoria', 'magnifique', 'signature', 'anillo-oro-18'];
 
 /* ---------- Dijes (primera tanda de 6). Textos del cliente con ortografía corregida.
    Precios PENDIENTES ('Consultar precio'); a "infinito" y "mariposa-encanto" les falta confirmar disponibilidad. ---------- */
@@ -227,12 +218,12 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Aretes largos y elegantes de sutil diseño, con zafiros naturales azules de talla marquesa (1,10 ct), de color profundo y certificados, lo que les da mucha exclusividad. Elaborados con especial esmero por nuestros joyeros especializados.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata'], ['Piedras', 'Zafiros naturales certificados, talla marquesa, 1,10 ct'], ['Dimensiones', '4,0 x 1,0 cm']] },
-  { id: 'angel-aretes', slug: 'angel-aretes', name: 'Armonía Plateada', category: 'Joyería en Plata', price: '$350.000',
+  { id: 'angel-aretes', slug: 'angel-aretes', name: 'Perla Celestial', category: 'Joyería en Plata', price: '$350.000',
     shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Aretes de perla natural con sistema de omega, lo que les da un toque de elegancia y personalidad. Un halo entorchado de apariencia envejecida rodea las perlas y le da carácter al estilo. Las piedras naturales de nuestras joyas son escogidas con particular esmero y dedicación para inspirar nuestros diseños.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata'], ['Piedra', 'Perla natural, con cierre tipo omega'], ['Dimensiones', '14 mm']] },
-  { id: 'brisa-aretes', slug: 'brisa-aretes', name: 'Perla Celestial', category: 'Joyería en Plata', price: '$490.000',
+  { id: 'brisa-aretes', slug: 'brisa-aretes', name: 'Armonía Plateada', category: 'Joyería en Plata', price: '$490.000',
     shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Aretes de halo con esmeraldas naturales colombianas redondas de bonito color y brillo (3,5 mm), con sistema de huggies. Destacan por su sencillez y por la belleza natural de sus piedras.',
     specs: [['Material', 'Plata'], ['Piedras', 'Esmeraldas naturales colombianas redondas de 3,5 mm, con halo'], ['Dimensiones', '7,5 mm x 12,0 mm']] },
@@ -410,10 +401,10 @@ PRODUCTS.push({
   { id: 'topos-oro-02', slug: 'topos-oro-02', name: 'Armonía', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Rubí Imperial', material: 'Oro amarillo de 18k', shots: ['portada'] },
   { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-05', slug: 'topos-oro-05', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-05', slug: 'topos-oro-05', name: 'Mini Elegance', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Bella Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Mini Elegance', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Nube Dorada', material: 'Material por confirmar (oro blanco)', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Diamante Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-11', slug: 'topos-oro-11', name: 'Estrella de Luz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
@@ -582,7 +573,7 @@ function tagProducts(ids, tipo, material) {
 tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata', 'armonia-plata',
   'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
   'anillos-de-mujer', 'plata');
-tagProducts(['victoria', 'magnifique', 'signature', 'queen', 'anillo-dama-oro'], 'anillos-de-mujer', 'oro');
+tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda'], 'pulseras', 'plata');
 tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata'], 'anillos-de-hombre', 'plata');
 tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18'], 'anillos-de-mujer', 'oro');
