@@ -328,23 +328,39 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Dijes en oro (8 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
+/* ---------- Dijes en oro (8 piezas). Hilera 1 (4 primeras) con textos del cliente; las demás siguen provisionales. ---------- */
 [
-  { id: 'cruz-esmeraldas-dije-oro', slug: 'cruz-esmeraldas-dije-oro', name: 'Dije Cruz con Esmeraldas (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'cruz-lisa-dije-oro', slug: 'cruz-lisa-dije-oro', name: 'Dije Cruz Lisa (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'estrella-david-dije-oro', slug: 'estrella-david-dije-oro', name: 'Dije Estrella de David (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'amatista-ovalada-dije-oro', slug: 'amatista-ovalada-dije-oro', name: 'Dije Amatista Ovalada (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'cruz-esmeraldas-dije-oro', slug: 'cruz-esmeraldas-dije-oro', name: 'Símbolo de Amor', price: '$4.500.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Eleva tu estilo con esta exclusiva cruz de diseño redondeado, elaborada en oro amarillo de 18 quilates, una joya que fusiona sutileza y máxima elegancia. Su estructura destaca por seis esmeraldas naturales colombianas certificadas de corte redondo, cada una rodeada por un luminoso halo de circonitas que realza el profundo verdor y la pureza de cada gema. Su tamaño mediano le da el protagonismo ideal para capturar miradas en cualquier ocasión, siempre con un aire refinado. Forjada a mano por maestros joyeros, cada detalle refleja perfección y esmero: una auténtica obra de arte pensada para perdurar. Incluye certificado de autenticidad que avala el origen natural de sus esmeraldas colombianas y la ley del oro.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Piedras', 'Esmeraldas colombianas naturales certificadas, 3,0 mm, con halos de circonitas'], ['Dimensiones', '3,7 x 2,0 cm']] },
+  { id: 'cruz-lisa-dije-oro', slug: 'cruz-lisa-dije-oro', name: 'Encanto Divino', price: '$450.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Un símbolo atemporal de fe y elegancia minimalista. Este delicado dije de cruz, elaborado en auténtico oro amarillo de 18 quilates, destaca por sus líneas suaves y redondeadas y su diseño de volumen sutil, con un ligero realce en el centro. Su acabado liso, pulido y brillante refleja la luz con intensidad y aporta un destello cálido y sofisticado. Gracias a su tamaño pequeño y su reasa amplia, es una pieza versátil y ligera, ideal para llevar a diario con cadenas finas o para combinar en capas (layering) con otros collares. Un obsequio significativo y duradero para bautizos, primeras comuniones o cumpleaños.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Acabado', 'Liso, pulido espejo de alto brillo'], ['Diseño', 'Silueta clásica con bordes suaves y relieve central'], ['Tamaño', 'Pequeño y discreto (ideal para uso diario o infantil/juvenil)'], ['Dimensiones', '1,7 x 0,9 cm']] },
+  { id: 'estrella-david-dije-oro', slug: 'estrella-david-dije-oro', name: 'Nobleza Dorada', price: '$1.100.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Lleva contigo un símbolo clásico de identidad y protección con este delicado dije de Estrella de David, elaborado en auténtico oro amarillo de 18 quilates. Su diseño calado destaca por un fino acabado con superficie grafilada, un detalle artesanal que captura y refleja la luz en cada movimiento y aporta un brillo y una luminosidad únicos al metal. Incorpora un pasacadena amplio y resistente, pensado para deslizarse con facilidad en cadenas de distintos grosores.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Acabado', 'Calado con superficie grafilada'], ['Dimensiones', '2,5 x 1,5 cm']] },
+  { id: 'amatista-ovalada-dije-oro', slug: 'amatista-ovalada-dije-oro', name: 'Estrella Imperial', price: '$2.200.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Con un diseño simple y atemporal, este dije destaca por el intenso color y brillo de su amatista natural certificada de corte ovalado, la verdadera protagonista de la pieza. Su delicada montura en oro de 18k aporta un toque de minimalismo y sofisticación, y lo convierte en una joya versátil, ideal para cualquier ocasión.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro de 18k'], ['Piedra', 'Amatista natural certificada, corte ovalado'], ['Dimensiones', '2,2 x 1,0 cm']] },
   { id: 'rubi-ovalado-dije-oro', slug: 'rubi-ovalado-dije-oro', name: 'Dije Rubí Ovalado (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'amatista-lavanda-dije-oro', slug: 'amatista-lavanda-dije-oro', name: 'Dije Amatista Lavanda (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'zafiro-azul-dije-oro', slug: 'zafiro-azul-dije-oro', name: 'Dije Zafiro Azul (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'corazon-dije-oro', slug: 'corazon-dije-oro', name: 'Dije Corazón (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
-    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
-    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: d.price || 'Consultar precio',
+    desc: d.desc || 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
     img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
     gallery: dijeGallery(d.slug, d.name, d.shots, 'Dije'),
-    specs: [['Material', 'Oro']]
+    availability: d.availability,
+    specs: d.specs || [['Material', 'Oro']]
   });
 });
 
