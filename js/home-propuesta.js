@@ -57,7 +57,7 @@ function dijeGallery(slug, label, shots, kind) {
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata ley 925, acabado pulido'], ['Piedra', 'Esmeralda natural colombiana, cabujón forma lágrima'], ['Longitud', '3,0 cm'], ['Ancho', '10 mm']] },
   { id: 'arbol-de-la-vida-dije', slug: 'arbol-de-la-vida', name: 'Árbol de la Vida', category: 'Joyería en Plata', price: 'Consultar precio',
-    shots: ['portada', 'modelo'],
+    shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Elegante dije en plata de ley 925 que resalta la belleza de dos esmeraldas naturales colombianas. Su diseño clásico y delicado combina una piedra principal de corte oval coronada por una sutil esmeralda redonda en engaste de garras, creando una pieza atemporal con el brillo intenso y auténtico de las gemas de Colombia.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata de ley 925'], ['Piedras', 'Dos esmeraldas naturales colombianas: oval y redonda'], ['Longitud', '2,1 cm'], ['Ancho', '7,4 mm']] },
@@ -89,7 +89,7 @@ function dijeGallery(slug, label, shots, kind) {
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata ley 925, acabado brillante'], ['Piedra', 'Esmeralda natural colombiana, corte redondo'], ['Dimensiones', '10 × 10 mm']] },
 
-  /* ---------- Hilera 3 (5 dijes) ---------- */
+  /* ---------- Hilera 3 (4 dijes; Divina se eliminó por repetida) ---------- */
   { id: 'elegancia-dije', slug: 'elegancia', name: 'Elegancia', category: 'Joyería en Plata', price: '$350.000',
     shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Destaca tu estilo con la elegancia atemporal de esta pieza única. Elaborado en auténtica plata ley 925 con acabado brillante, este dije de diseño vertical y estilizado tiene como protagonista una esmeralda natural colombiana de 4 mm, reconocida mundialmente por su tono verde intenso y profundo. La gema central está escoltada en ambos extremos por destellantes circonitas suizas de corte redondo que aportan un brillo excepcional y enmarcan la pureza del verde. Una joya versátil y refinada.',
@@ -100,8 +100,8 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Lleva contigo el brillo inconfundible de la gema más emblemática de Colombia. Este delicado dije en forma de cruz combina esmeraldas naturales en cortes variados —cuadrado, redondo y baguette— meticulosamente engastadas a mano en plata de ley 925 de acabado pulido. Una pieza atemporal elaborada por maestros joyeros que une fe, tradición y alta artesanía en cada detalle.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata ley 925, acabado pulido'], ['Piedras', 'Esmeraldas naturales colombianas en cortes cuadrado, redondo y baguette'], ['Dimensiones', '23 x 12 mm']] },
-  { id: 'trebol-de-amor-dije', slug: 'trebol-de-amor', name: 'Trébol de Amor', category: 'Joyería en Plata', price: '$650.000',
-    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+  { id: 'trebol-de-amor-dije', slug: 'trebol-de-amor', name: 'Trébol de Amor', category: 'Joyería en Oro', price: '$650.000',
+    shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Delicado dije de diseño orgánico inspirado en tres pétalos estilizados, elaborado en oro blanco de 18 quilates con acabado brillante. En su centro destaca una vibrante esmeralda natural de corte redondo de 2 mm, engastada con cuatro garras que maximizan su luminosidad y color. Una pieza sutil, atemporal y versátil, perfecta para llevar a diario o como un regalo significativo.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Oro blanco de 18k, acabado brillante'], ['Piedra', 'Esmeralda natural, corte redondo de 2 mm'], ['Engaste', 'Cuatro garras']] },
@@ -110,11 +110,6 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Descubre la sofisticación clásica con este exclusivo dije elaborado en plata de ley 925, protagonizado por una auténtica esmeralda natural colombiana. Su intensa tonalidad verde, característica de las mejores gemas de Colombia, resalta gracias a su corte rectangular (talla esmeralda) y un delicado marco exterior de microcircones que aportan un brillo sutil y elegante. El engaste de cuatro garras garantiza la máxima seguridad de la piedra, mientras que su pasacadenas pulido de tamaño cómodo permite adaptarlo fácilmente a diferentes estilos y grosores de cadena. Una joya versátil y atemporal, ideal como regalo especial o para añadir un toque de distinción a tu colección personal.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata ley 925'], ['Piedra', 'Esmeralda natural colombiana, corte rectangular (talla esmeralda), con marco de microcircones'], ['Engaste', 'Cuatro garras'], ['Dimensiones', '15 x 6,0 mm']] },
-  { id: 'divina-dije', slug: 'divina', name: 'Divina', category: 'Joyería en Plata', price: '$1.000.000',
-    shots: ['portada', 'angulo-1', 'angulo-2'],
-    desc: 'Luce la belleza auténtica de la naturaleza con este sofisticado dije protagonizado por una esmeralda 100% natural de origen colombiano. Seleccionada por su intenso color verde vibrante y su brillo excepcional, su talla ovalada resalta la pureza y profundidad de la gema. La piedra está asegurada en un delicado engaste de cuatro uñas fabricado en plata de ley 925 con un fino baño de rodio, lo que le otorga el brillo espejo, la durabilidad y la apariencia lujosa del oro blanco. Cada detalle de su estructura y su pasa-cadena ha sido trabajado por manos joyeras expertas, garantizando un acabado impecable y una pieza atemporal.',
-    availability: 'Disponible en inventario',
-    specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Esmeralda 100% natural colombiana, talla ovalada'], ['Engaste', 'Cuatro uñas']] },
 
   /* ---------- Hilera 4 (5 dijes) ---------- */
   { id: 'tortuga-encanto-dije', slug: 'tortuga-encanto', name: 'Tortuga Encanto', category: 'Joyería en Plata', price: '$110.000',
@@ -185,7 +180,7 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Aretes en plata de ley 925 con halo de circonitas y piedra central en forma de lágrima. Destacan por su estilo elegante y sofisticado.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata de ley 925'], ['Piedra', 'Piedra central en forma de lágrima, con halo de circonitas']] },
-  { id: 'eterna-belleza-aretes', slug: 'eterna-belleza-aretes', name: 'Destello Celeste', category: 'Joyería en Plata', price: '$2.600.000',
+  { id: 'eterna-belleza-aretes', slug: 'eterna-belleza-aretes', name: 'Destello Verde', category: 'Joyería en Plata', price: '$2.600.000',
     shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Exclusivos y finos aretes en plata de ley con esmeraldas naturales colombianas de gran tamaño en forma de lágrima, acompañadas en su parte inferior por un triángulo de esmeraldas de adorno. Piedras de buen color y brillo, elaboradas por manos de joyeros expertos que se lucieron en la creación de esta fina joya.',
     availability: 'Disponible en inventario',
@@ -316,15 +311,6 @@ function dijeGallery(slug, label, shots, kind) {
     img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
     gallery: dijeGallery(d.slug, d.name, d.shots, 'Topos'), availability: d.availability, specs: d.specs
   });
-});
-
-/* ---------- Aretes en plata, hilera 3 (pieza 16). Ficha provisional: nombre, precio y textos por confirmar con el cliente. ---------- */
-PRODUCTS.push({
-  id: 'pendientes-halo-ovalado-aretes', name: 'Pendientes Halo Ovalado con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
-  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
-  img: 'assets/images/products/pendientes-halo-ovalado-aretes/pendientes-halo-ovalado-aretes-portada.png',
-  gallery: dijeGallery('pendientes-halo-ovalado-aretes', 'Pendientes Halo Ovalado con Esmeralda', ['portada', 'modelo'], 'Aretes'),
-  specs: [['Material', 'Plata']]
 });
 
 /* ---------- Aretes en plata, hilera 4 (3 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
@@ -580,17 +566,18 @@ tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09',
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
+tagProducts(['trebol-de-amor-dije'], 'dijes-y-cadenas', 'oro');  /* oro blanco 18k (antes estaba en Plata) */
 tagProducts(['cadena-oro-01', 'cadena-oro-02', 'cadena-oro-03', 'cadena-oro-04', 'cadena-oro-05', 'cadena-oro-06'], 'dijes-y-cadenas', 'oro');
 tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro'], 'dijes-y-cadenas', 'oro');
 tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
   'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
-  'elegancia-dije', 'cruz-de-amor-dije', 'serena-dije', 'divina-dije', 'trebol-de-amor-dije',
+  'elegancia-dije', 'cruz-de-amor-dije', 'serena-dije',
   'tortuga-encanto-dije', 'destello-filigrana-dije', 'blue-amore-dije', 'princesa-dije', 'aurora-dije',
   'alegria-dije', 'redencion-dije', 'amor-azul-dije'], 'dijes-y-cadenas', 'plata');
 tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'eterna-belleza-aretes',
   'sofia-aretes', 'victoria-aretes',
   'primavera-aretes', 'glamour-aretes', 'angel-aretes', 'brisa-aretes', 'delicadeza-aretes', 'silver-glow-aretes',
-  'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes', 'pendientes-halo-ovalado-aretes'], 'aretes-y-aros', 'plata');
+  'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-05', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
 tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes'], 'aretes-y-aros', 'oro');
@@ -599,7 +586,7 @@ tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'bri
 tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
-var COLLECTION_IDS = { 'oro-blanco': ['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
+var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
 var COLLECTION_HERO = {
   'oro-blanco': {
     material: 'oro',
