@@ -822,7 +822,7 @@ function renderCatalogGroups(container, items) {
       var vf = document.createElement('div');
       vf.className = 'home-video-frame section-video';
       vf.innerHTML = '<img class="home-video-poster" src="assets/images/home-propuesta/argollas-video-poster.jpg" alt="Argollas matrimoniales de oro de Joyería Los Andes" width="1280" height="720" loading="lazy" decoding="async">' +
-        '<button class="home-video-play" type="button" data-src="assets/videos/argollas-los-andes.mp4" data-poster="assets/images/home-propuesta/argollas-video-poster.jpg" aria-label="Reproducir el video de argollas matrimoniales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Ver video</span></button>';
+        '<button class="home-video-play" type="button" data-src="assets/videos/argollas-los-andes-v2.mp4" data-poster="assets/images/home-propuesta/argollas-video-poster.jpg" aria-label="Reproducir el video de argollas matrimoniales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Ver video</span></button>';
       section.insertBefore(vf, grid);
     }
     container.appendChild(section);
@@ -1586,7 +1586,7 @@ var LA_CART = (function () {
 
 
 /* ---------- Video de marca del Home ----------
-   El archivo (assets/videos/home-los-andes.mp4, ~15 MB) NO se descarga con la página: solo cuando la persona
+   El archivo (assets/videos/home-los-andes-v2.mp4, ~15 MB) NO se descarga con la página: solo cuando la persona
    pulsa "Ver video" (preload none + clic). Así el Home sigue siendo liviano. */
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('.home-video-play');
@@ -1595,7 +1595,7 @@ document.addEventListener('click', function (e) {
   if (!frame || frame.querySelector('video')) return;
   var v = document.createElement('video');
   v.className = 'home-video-player';
-  v.src = btn.dataset.src || 'assets/videos/home-los-andes.mp4';
+  v.src = btn.dataset.src || 'assets/videos/home-los-andes-v2.mp4';
   v.poster = btn.dataset.poster || 'assets/images/home-propuesta/home-video-poster.jpg';
   v.controls = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('aria-label', 'Video de Joyería Los Andes');
