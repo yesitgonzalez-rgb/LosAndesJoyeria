@@ -639,6 +639,27 @@ PRODUCTS.forEach(function (p) {
   p.esmeralda = hasEmerald(p);
 });
 
+/* Fotos de VICTORIA (primer y segundo ángulo) actualizadas. Solo en la propuesta: index.html sigue usando los archivos
+   viejos desde js/app.js, por eso las nuevas van en archivos aparte (-v2). */
+(function () {
+  /* La ficha de Victoria dibuja su galería desde VICTORIA_GALLERY (js/app.js); aquí, solo en esta página, se cambian las dos rutas. */
+  if (typeof VICTORIA_GALLERY === 'undefined') return;
+  VICTORIA_GALLERY.forEach(function (g) {
+    g.src = g.src.replace(/victoria-(angulo-[12])\.png$/, 'victoria-$1-v2.png');
+  });
+})();
+
+/* Foto de modelo de MAGNIFIQUE actualizada (la anterior mostraba otro anillo). Solo en la propuesta: el archivo viejo
+   lo sigue usando index.html (js/app.js), por eso la foto nueva va en un archivo aparte (-v2). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'magnifique'; });
+  if (!p) return;
+  /* Fotos nuevas, con el oro más intenso: portada, primer y segundo ángulo y modelo (archivos -v2). */
+  var fix = function (s) { return s.replace(/magnifique-(portada|angulo-1|angulo-2)\.png$/, 'magnifique-$1-v2.png').replace(/magnifique-modelo\.png$/, 'magnifique-modelo-v2.png'); };
+  if (p.gallery) p.gallery = p.gallery.map(function (g) { return { src: fix(g.src), alt: g.alt }; });
+  p.img = fix(p.img);
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
