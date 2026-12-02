@@ -328,7 +328,7 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Dijes en oro (8 piezas). Hilera 1 (4 primeras) con textos del cliente; las demás siguen provisionales. ---------- */
+/* ---------- Dijes en oro (9 piezas). Hileras 1 a 3 con textos del cliente; Amatista Lavanda sigue provisional. ---------- */
 [
   { id: 'cruz-esmeraldas-dije-oro', slug: 'cruz-esmeraldas-dije-oro', name: 'Símbolo de Amor', price: '$4.500.000',
     shots: ['portada', 'angulo-1', 'modelo'],
@@ -341,18 +341,37 @@ function dijeGallery(slug, label, shots, kind) {
     specs: [['Material', 'Oro amarillo de 18k'], ['Acabado', 'Liso, pulido espejo de alto brillo'], ['Diseño', 'Silueta clásica con bordes suaves y relieve central'], ['Tamaño', 'Pequeño y discreto (ideal para uso diario o infantil/juvenil)'], ['Dimensiones', '1,7 x 0,9 cm']] },
   { id: 'estrella-david-dije-oro', slug: 'estrella-david-dije-oro', name: 'Nobleza Dorada', price: '$1.100.000',
     shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
-    desc: 'Lleva contigo un símbolo clásico de identidad y protección con este delicado dije de Estrella de David, elaborado en auténtico oro amarillo de 18 quilates. Su diseño calado destaca por un fino acabado con superficie grafilada, un detalle artesanal que captura y refleja la luz en cada movimiento y aporta un brillo y una luminosidad únicos al metal. Incorpora un pasacadena amplio y resistente, pensado para deslizarse con facilidad en cadenas de distintos grosores.',
+    desc: 'Lleva contigo un símbolo clásico de identidad y protección con este delicado dije de Estrella de David, elaborado en auténtico oro amarillo de 18 quilates. Su diseño calado destaca por un fino acabado de superficie lisa, pulida y brillante, un detalle artesanal que captura y refleja la luz en cada movimiento y aporta un brillo y una luminosidad únicos al metal. Incorpora un pasacadena amplio y resistente, pensado para deslizarse con facilidad en cadenas de distintos grosores.',
     availability: 'Disponible en inventario',
-    specs: [['Material', 'Oro amarillo de 18k'], ['Acabado', 'Calado con superficie grafilada'], ['Dimensiones', '2,5 x 1,5 cm']] },
+    specs: [['Material', 'Oro amarillo de 18k'], ['Acabado', 'Calado, superficie lisa pulida y brillante'], ['Dimensiones', '2,5 x 1,5 cm']] },
   { id: 'amatista-ovalada-dije-oro', slug: 'amatista-ovalada-dije-oro', name: 'Estrella Imperial', price: '$2.200.000',
     shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
     desc: 'Con un diseño simple y atemporal, este dije destaca por el intenso color y brillo de su amatista natural certificada de corte ovalado, la verdadera protagonista de la pieza. Su delicada montura en oro de 18k aporta un toque de minimalismo y sofisticación, y lo convierte en una joya versátil, ideal para cualquier ocasión.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Oro de 18k'], ['Piedra', 'Amatista natural certificada, corte ovalado'], ['Dimensiones', '2,2 x 1,0 cm']] },
-  { id: 'rubi-ovalado-dije-oro', slug: 'rubi-ovalado-dije-oro', name: 'Dije Rubí Ovalado (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'amatista-lavanda-dije-oro', slug: 'amatista-lavanda-dije-oro', name: 'Dije Amatista Lavanda (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'zafiro-azul-dije-oro', slug: 'zafiro-azul-dije-oro', name: 'Dije Zafiro Azul (provisional)', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'corazon-dije-oro', slug: 'corazon-dije-oro', name: 'Dije Corazón (provisional)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
+  /* Hilera 2 (3 dijes) */
+  { id: 'zafiro-ovalado-dije-oro', slug: 'zafiro-ovalado-dije-oro', name: 'Ángel de Amor', price: '$1.800.000',
+    shots: ['portada', 'modelo'],
+    desc: 'Una pieza esencial de alta joyería, diseñada para destacar sin esfuerzo. Este mini dije tiene como protagonista un zafiro natural certificado de corte ovalado y tono azul profundo, asegurado en una montura minimalista de cuatro uñas en oro amarillo de 18k. Su estructura limpia maximiza el paso de la luz y logra un brillo intenso en un formato sutil y atemporal, perfecto para llevar a diario o combinar en capas.',
+    specs: [['Gema', 'Zafiro natural certificado, talla ovalada'], ['Material', 'Oro amarillo sólido de 18k (ley 750)'], ['Acabado', 'Pulido espejo con reasa clásica'], ['Dimensiones', '1,0 x 0,4 cm']] },
+  { id: 'zafiro-azul-dije-oro', slug: 'zafiro-azul-dije-oro', name: 'Perla Solar', price: '$1.100.000',
+    shots: ['portada', 'modelo'],
+    desc: 'Un clásico atemporal indispensable en cualquier joyero. Esta pieza destaca por su zafiro natural de corte redondo y tono azul profundo lleno de brillo, cuidadosamente montado en oro amarillo de 18 quilates. Su estructura compacta y sólida de cuatro uñas protege la gema y realza su luz. Minimalista, contundente y con mucha personalidad, es perfecto para llevar a diario o combinar con otras cadenas.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Gema', 'Zafiro natural, corte redondo'], ['Diseño', 'Montura compacta de cuatro uñas'], ['Dimensiones', '0,9 x 0,4 cm']] },
+  { id: 'corazon-dije-oro', slug: 'corazon-dije-oro', name: 'Elegancia Real', price: '$490.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Dije de corazón calado de diseño minimalista, elaborado en oro amarillo de 18k, que le aporta distinción y un tono cálido inconfundible. Su perfil en media caña con acabado pulido espejo realza su brillo y suavidad, y crea una pieza armoniosa y atemporal para llevar todos los días.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Diseño', 'Corazón calado, perfil en media caña'], ['Acabado', 'Pulido espejo'], ['Dimensiones', '12 x 10 mm']] },
+  /* Hilera 3 */
+  { id: 'rubi-ovalado-dije-oro', slug: 'rubi-ovalado-dije-oro', name: 'Magia Eterna', price: '$1.450.000',
+    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    desc: 'Un toque de color vibrante y elegancia atemporal. Este dije minimalista destaca por su hermoso rubí natural de talla ovalada, cuyo tono rojo intenso y brillante captura la luz desde cualquier ángulo. Engastado de forma segura en una clásica montura de cuatro garras en oro amarillo de 18 quilates, su diseño limpio y audaz demuestra que las piezas delicadas tienen el mayor impacto. Aunque es de dimensiones discretas, la fuerza y pureza del color de la piedra lo convierten en el protagonista absoluto de cualquier look, ya sea solo o combinado con otras cadenas.',
+    availability: 'Disponible en inventario',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Gema', 'Rubí natural, talla ovalada'], ['Engaste', 'Montura clásica de 4 garras con asa superior amplia para cadena'], ['Estilo', 'Minimalista, versátil y sofisticado'], ['Dimensiones', '0,9 x 0,35 cm']] },
+  /* Sigue provisional */
+  { id: 'amatista-lavanda-dije-oro', slug: 'amatista-lavanda-dije-oro', name: 'Dije Amatista Lavanda (provisional)', shots: ['portada', 'angulo-1', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Oro', price: d.price || 'Consultar precio',
@@ -584,7 +603,7 @@ tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
 tagProducts(['trebol-de-amor-dije'], 'dijes-y-cadenas', 'oro');  /* oro blanco 18k (antes estaba en Plata) */
 tagProducts(['cadena-oro-01', 'cadena-oro-02', 'cadena-oro-03', 'cadena-oro-04', 'cadena-oro-05', 'cadena-oro-06'], 'dijes-y-cadenas', 'oro');
-tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro'], 'dijes-y-cadenas', 'oro');
+tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro', 'zafiro-ovalado-dije-oro'], 'dijes-y-cadenas', 'oro');
 tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
   'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
   'elegancia-dije', 'cruz-de-amor-dije', 'serena-dije',
