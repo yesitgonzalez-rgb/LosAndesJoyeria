@@ -11,7 +11,7 @@ var HOME_CATEGORIES = [
   { name: 'Anillos de hombre', slug: 'anillos-de-hombre', img: 'assets/images/home-propuesta/anillos-hombre.png' },
   { name: 'Argollas', slug: 'argollas', img: 'assets/images/home-propuesta/argollas.png' },
   { name: 'Topos', slug: 'topos', img: 'assets/images/home-propuesta/aretes-topos.png' },
-  { name: 'Aretes y Argollas', slug: 'aretes-y-aros', img: 'assets/images/home-propuesta/aretes-aros.png' },
+  { name: 'Aretes y Candongas', slug: 'aretes-y-aros', img: 'assets/images/home-propuesta/aretes-aros.png' },
   { name: 'Dijes y cadenas', slug: 'dijes-y-cadenas', img: 'assets/images/home-propuesta/cadenas-dijes.png' },
   { name: 'Pulseras', slug: 'pulseras', img: 'assets/images/home-propuesta/pulseras.png' }
 ];
