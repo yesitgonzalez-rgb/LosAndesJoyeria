@@ -25,7 +25,7 @@ var GOLD_SHOWCASE_IDS = ['victoria', 'magnifique', 'signature', 'anillo-oro-18']
 /* ---------- Dijes (primera tanda de 6). Textos del cliente con ortografía corregida.
    Precios PENDIENTES ('Consultar precio'); a "infinito" y "mariposa-encanto" les falta confirmar disponibilidad. ---------- */
 function dijeGallery(slug, label, shots, kind) {
-  var alts = { 'portada': 'vista frontal', 'angulo-1': 'primer ángulo', 'angulo-2': 'segundo ángulo', 'modelo': 'lucido por una modelo', 'set': 'set completo con aretes' };
+  var alts = { 'portada': 'vista frontal', 'angulo-1': 'primer ángulo', 'angulo-2': 'segundo ángulo', 'angulo-3': 'tercer ángulo', 'modelo': 'lucido por una modelo', 'set': 'set completo con aretes' };
   return shots.map(function (s) {
     return { src: 'assets/images/products/' + slug + '/' + slug + '-' + s + '.png', alt: (kind || 'Dije') + ' ' + label + ', ' + alts[s] };
   });
@@ -445,7 +445,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-25', slug: 'topos-oro-25', name: 'Mariposa Real', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-26', slug: 'topos-oro-26', name: 'Rayo de Sol', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-27', slug: 'topos-oro-27', name: 'Flor Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
   { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Flor de Luz', material: 'Oro amarillo de 18k', shots: ['portada'] },
   { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Prisma Dorado', material: 'Oro amarillo de 18k', shots: ['portada'] }
 ].forEach(function (d) {
@@ -622,6 +622,30 @@ tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
 var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
+
+/* Material unificado: toda pieza de plata muestra "Plata 925". Lo que acompañaba al material
+   (baño de rodio, acabado, técnica) pasa a su propia línea. Excepciones: Cristal de Luna (oro blanco 18k)
+   y Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
+(function () {
+  var SKIP = { 'cristal-aretes': 1, 'amoria-plata': 1 };
+  function cap(t) { t = t.trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
+  PRODUCTS.forEach(function (p) {
+    var meta = CATALOG_META[p.id];
+    if (!meta || meta.material !== 'plata' || SKIP[p.id] || !p.specs) return;
+    var i = -1;
+    p.specs.forEach(function (s, k) { if (s[0] === 'Material') i = k; });
+    if (i < 0) return;
+    var v = p.specs[i][1], extra = [];
+    var has = function (key) { return p.specs.some(function (s) { return s[0] === key; }); };
+    if (/ba[ñn]o de rodio/i.test(v) && !has('Baño')) extra.push(['Baño', 'Rodio (efecto oro blanco)']);
+    var m = v.match(/acabado ([^,]+)/i) || v.match(/de (alto brillo)/i);
+    if (m && !has('Acabado')) extra.push(['Acabado', cap(m[1])]);
+    m = v.match(/técnica de ([^,]+)/i);
+    if (m && !has('Técnica')) extra.push(['Técnica', cap(m[1])]);
+    if (/elaboraci[óo]n artesanal|manos de expertos joyeros/i.test(v) && !has('Elaboración')) extra.push(['Elaboración', 'Artesanal, por expertos joyeros']);
+    p.specs = p.specs.slice(0, i).concat([['Material', 'Plata 925']], extra, p.specs.slice(i + 1));
+  });
+})();
 var COLLECTION_HERO = {
   'oro-blanco': {
     material: 'oro',
