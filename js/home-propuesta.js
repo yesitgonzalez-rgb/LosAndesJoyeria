@@ -282,9 +282,9 @@ function dijeGallery(slug, label, shots, kind) {
 [
   { id: 'cristal-aretes', slug: 'cristal-aretes', name: 'Cristal de Luna', category: 'Joyería en Plata', price: '$3.460.000',
     shots: ['portada', 'angulo-1', 'modelo'],
-    desc: 'Aretes cortos tipo topo en oro blanco de 18k. Sus piedras son topacios naturales de color azul vivo, intenso y brillante. Su tamaño es medio: no pasarán desapercibidos y darán fuerza a tus outfits. Esta fina y exclusiva joya te hará ver fenomenal en un ambiente de fiesta o cóctel. Certificado de originalidad respaldado con el nombre del almacén.',
+    desc: 'Aretes cortos tipo topo en plata 925. Sus piedras son topacios naturales de color azul vivo, intenso y brillante. Su tamaño es medio: no pasarán desapercibidos y darán fuerza a tus outfits. Esta fina y exclusiva joya te hará ver fenomenal en un ambiente de fiesta o cóctel. Certificado de originalidad respaldado con el nombre del almacén.',
     availability: 'Disponible en inventario',
-    specs: [['Material', 'Oro blanco de 18k'], ['Piedras', 'Topacios naturales azules'], ['Dimensiones', '13 x 10 mm']] }
+    specs: [['Material', 'Plata 925'], ['Piedras', 'Topacios naturales azules'], ['Dimensiones', '13 x 10 mm']] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: d.category, price: d.price, desc: d.desc,
@@ -624,10 +624,9 @@ tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval
 var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
 
 /* Material unificado: toda pieza de plata muestra "Plata 925". Lo que acompañaba al material
-   (baño de rodio, acabado, técnica) pasa a su propia línea. Excepciones: Cristal de Luna (oro blanco 18k)
-   y Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
+   (baño de rodio, acabado, técnica) pasa a su propia línea. Excepción: Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
 (function () {
-  var SKIP = { 'cristal-aretes': 1, 'amoria-plata': 1 };
+  var SKIP = { 'amoria-plata': 1 };
   function cap(t) { t = t.trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
   PRODUCTS.forEach(function (p) {
     var meta = CATALOG_META[p.id];
