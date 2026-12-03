@@ -176,7 +176,7 @@ function dijeGallery(slug, label, shots, kind) {
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata de ley 925 con baño de rodio'], ['Piedra', 'Ágata verde natural, corte lágrima, con halo de microcirconitas blancas'], ['Dimensiones', '2,0 x 1,0 cm']] },
   { id: 'luz-de-luna-aretes', slug: 'luz-de-luna-aretes', name: 'Encanto Lunar', category: 'Joyería en Plata', price: '$120.000',
-    shots: ['portada', 'angulo-1', 'modelo'],
+    shots: ['portada', 'modelo'],
     desc: 'Aretes en plata de ley 925 con halo de circonitas y piedra central en forma de lágrima. Destacan por su estilo elegante y sofisticado.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata de ley 925'], ['Piedra', 'Piedra central en forma de lágrima, con halo de circonitas']] },
