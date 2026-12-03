@@ -166,7 +166,7 @@ function dijeGallery(slug, label, shots, kind) {
 /* ---------- Aretes en plata, tramo 1 (6 piezas). Textos del cliente con ortografía corregida. ---------- */
 [
   { id: 'ilusion-aretes', slug: 'ilusion-aretes', name: 'Brisa Plateada', category: 'Joyería en Plata', price: '$650.000',
-    shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Aretes colgantes de halo en plata 925, con gancho de hilera de brillos y un dije móvil en forma de gota. En su centro lucen una esmeralda natural colombiana rodeada de microcirconitas blancas. Cierre de bisagra seguro.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Plata 925'], ['Piedra', 'Esmeralda natural colombiana de 4,0 x 5,5 mm, con microcirconitas blancas'], ['Largo', '2,8 cm'], ['Ancho', '0,8 cm']] },
