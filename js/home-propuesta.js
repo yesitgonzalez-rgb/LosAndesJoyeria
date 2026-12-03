@@ -445,7 +445,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-25', slug: 'topos-oro-25', name: 'Mariposa Real', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-26', slug: 'topos-oro-26', name: 'Rayo de Sol', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-27', slug: 'topos-oro-27', name: 'Flor Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
+  { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Flor de Luz', material: 'Oro amarillo de 18k', shots: ['portada'] },
   { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Prisma Dorado', material: 'Oro amarillo de 18k', shots: ['portada'] }
 ].forEach(function (d) {
@@ -511,14 +511,9 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Cadenas de oro 18k (6 modelos). Fichas provisionales: nombre, precio, largo y textos por confirmar con el cliente. ---------- */
+/* ---------- Cadenas de oro 18k. Las 6 fichas provisionales se quitaron (2026-12-03); aquí van las nuevas tarjetas.
+   Usar ids que empiecen por 'cadena-oro-' para que caigan en la sección Cadenas. ---------- */
 [
-  { id: 'cadena-oro-01', slug: 'cadena-oro-01', name: 'Cadena de Oro Modelo 1 (provisional)', shots: ['portada', 'angulo-1'] },
-  { id: 'cadena-oro-02', slug: 'cadena-oro-02', name: 'Cadena de Oro Modelo 2 (provisional)', shots: ['portada', 'angulo-1'] },
-  { id: 'cadena-oro-03', slug: 'cadena-oro-03', name: 'Cadena de Oro Modelo 3 (provisional)', shots: ['portada', 'angulo-1'] },
-  { id: 'cadena-oro-04', slug: 'cadena-oro-04', name: 'Cadena de Oro Modelo 4 (provisional)', shots: ['portada', 'angulo-1'] },
-  { id: 'cadena-oro-05', slug: 'cadena-oro-05', name: 'Cadena de Oro Modelo 5 (provisional)', shots: ['portada', 'angulo-1'] },
-  { id: 'cadena-oro-06', slug: 'cadena-oro-06', name: 'Cadena de Oro Modelo 6 (provisional)', shots: ['portada', 'angulo-1'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
@@ -602,7 +597,6 @@ tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
 tagProducts(['trebol-de-amor-dije'], 'dijes-y-cadenas', 'oro');  /* oro blanco 18k (antes estaba en Plata) */
-tagProducts(['cadena-oro-01', 'cadena-oro-02', 'cadena-oro-03', 'cadena-oro-04', 'cadena-oro-05', 'cadena-oro-06'], 'dijes-y-cadenas', 'oro');
 tagProducts(['cruz-esmeraldas-dije-oro', 'cruz-lisa-dije-oro', 'estrella-david-dije-oro', 'amatista-ovalada-dije-oro', 'rubi-ovalado-dije-oro', 'amatista-lavanda-dije-oro', 'zafiro-azul-dije-oro', 'corazon-dije-oro', 'zafiro-ovalado-dije-oro'], 'dijes-y-cadenas', 'oro');
 tagProducts(['infinito-dije', 'mariposa-encanto-dije', 'destello-de-amor-dije', 'arbol-de-la-vida-dije',
   'dije-esmeralda-rectangular', 'dije-filigrana', 'dije-geometrico', 'dije-cruz', 'dije-triangulo',
