@@ -432,7 +432,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-13', slug: 'topos-oro-13', name: 'Tesoro Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-14', slug: 'topos-oro-14', name: 'Brillo Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-15', slug: 'topos-oro-15', name: 'Encanto Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'topos-oro-16', slug: 'topos-oro-16', name: 'Sol Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-16', slug: 'topos-oro-16', name: 'Sol Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'topos-oro-17', slug: 'topos-oro-17', name: 'Aurora Mini', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-18', slug: 'topos-oro-18', name: 'Luna Brillante', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-19', slug: 'topos-oro-19', name: 'Dulce Esencia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
