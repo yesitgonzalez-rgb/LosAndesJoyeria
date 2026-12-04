@@ -424,7 +424,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-05', slug: 'topos-oro-05', name: 'Mini Elegance', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
   { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Bella Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
   { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
+  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Nube Dorada', material: 'Material por confirmar (oro blanco)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Diamante Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-11', slug: 'topos-oro-11', name: 'Estrella de Luz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
