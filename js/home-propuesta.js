@@ -398,12 +398,11 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Oro Blanco 18k, segunda tanda (6 piezas). Fichas provisionales: nombre, precio y textos por confirmar. ---------- */
+/* ---------- Oro Blanco 18k, segunda tanda (5 piezas; Huggie de Diamantes se quitó por repetida, 2026-12-03). Fichas provisionales: nombre, precio y textos por confirmar. ---------- */
 [
   { id: 'topos-lagrima-oro-blanco', slug: 'topos-lagrima-oro-blanco', name: 'Topos Lágrima con Esmeralda y Halo (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1'] },
   { id: 'aros-esmeralda-central-aretes', slug: 'aros-esmeralda-central-aretes', name: 'Aros con Esmeralda Central (provisional)', kind: 'Aretes', shots: ['portada'] },
   { id: 'aros-zafiros-corazon-aretes', slug: 'aros-zafiros-corazon-aretes', name: 'Aros con Zafiros en Corazón (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1'] },
-  { id: 'huggie-diamantes-aretes', slug: 'huggie-diamantes-aretes', name: 'Huggie de Diamantes (provisional)', kind: 'Aretes', shots: ['portada'] },
   { id: 'dije-flor-esmeralda-oro-blanco', slug: 'dije-flor-esmeralda-oro-blanco', name: 'Dije Flor con Esmeralda (provisional)', kind: 'Dije', shots: ['portada', 'modelo'] },
   { id: 'dije-halo-esmeralda-oro-blanco', slug: 'dije-halo-esmeralda-oro-blanco', name: 'Dije Halo con Esmeralda Ovalada (provisional)', kind: 'Dije', shots: ['portada', 'modelo'] }
 ].forEach(function (d) {
@@ -614,14 +613,14 @@ tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'et
   'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-04', 'topos-oro-05', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
-tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes'], 'aretes-y-aros', 'oro');
+tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
 tagProducts(['cadena-oro-rombos-borla', 'cadena-oro-flores'], 'dijes-y-cadenas', 'oro');
 tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
-var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
+var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'] };
 
 /* Material unificado: toda pieza de plata muestra "Plata 925". Lo que acompañaba al material
    (baño de rodio, acabado, técnica) pasa a su propia línea. Excepción: Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
