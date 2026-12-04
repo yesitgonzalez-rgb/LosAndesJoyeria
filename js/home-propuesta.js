@@ -510,9 +510,11 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
-/* ---------- Cadenas de oro 18k. Las 6 fichas provisionales se quitaron (2026-12-03); aquí van las nuevas tarjetas.
+/* ---------- Cadenas de oro 18k (2 piezas nuevas, 2026-12-03; nombres y textos provisionales hasta recibir los del cliente).
    Usar ids que empiecen por 'cadena-oro-' para que caigan en la sección Cadenas. ---------- */
 [
+  { id: 'cadena-oro-rombos-borla', slug: 'cadena-oro-rombos-borla', name: 'Cadena Rombos con Borla (provisional)', shots: ['portada', 'angulo-1'] },
+  { id: 'cadena-oro-flores', slug: 'cadena-oro-flores', name: 'Cadena de Flores (provisional)', shots: ['portada', 'angulo-1', 'angulo-2'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
@@ -611,6 +613,7 @@ tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-04', 'topos-oro-05', 'to
 tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes', 'huggie-diamantes-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
+tagProducts(['cadena-oro-rombos-borla', 'cadena-oro-flores'], 'dijes-y-cadenas', 'oro');
 tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
