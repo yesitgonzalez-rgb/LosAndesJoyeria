@@ -421,7 +421,6 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-02', slug: 'topos-oro-02', name: 'Armonía', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Gatito Dorado (provisional)', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-05', slug: 'topos-oro-05', name: 'Mini Elegance', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1'] },
   { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Bella Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
   { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
@@ -613,7 +612,7 @@ tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'et
   'primavera-aretes', 'glamour-aretes', 'angel-aretes', 'brisa-aretes', 'delicadeza-aretes', 'silver-glow-aretes',
   'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
-tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-05', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
+tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-11', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
 tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
