@@ -1,10 +1,9 @@
-/* Animación navideña del Home · Joyería Los Andes
+/* Animación navideña (todas las páginas) · Joyería Los Andes
    Trineo dorado tirado por cuatro renos. Archivo independiente: para quitar el efecto basta con
    borrar las dos líneas "navidad-trineo" de home-propuesta.html. */
 (function () {
   'use strict';
-  var home = document.getElementById('view-home');
-  if (!home || home.querySelector('.la-xmas')) return;
+  if (document.querySelector('.la-xmas')) return;
 
   var GOLD = 'url(#laGold)';
 
@@ -98,7 +97,7 @@
   layer.className = 'la-xmas';
   layer.setAttribute('aria-hidden', 'true');
   layer.innerHTML = '<div class="la-xmas-flight">' + svg + '</div>';
-  home.appendChild(layer);
+  document.body.appendChild(layer); // fuera de las vistas: se ve en todas las páginas
 
   // Rendimiento: se detiene cuando la franja no está a la vista.
   if ('IntersectionObserver' in window) {
