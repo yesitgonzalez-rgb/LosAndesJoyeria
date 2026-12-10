@@ -1123,6 +1123,7 @@ function initGoldSlider(root, own) {
 
 /* Carrusel de banners del Home (reemplaza el banner único). Mismas medidas que los demás: 1920 × 640 px. */
 var HOME_BANNERS = [
+  { pc: 'assets/images/home-propuesta/home-slider-navidad', movil: '', href: '#/coleccion', alt: 'Navidad en Joyería Los Andes: joyas que celebran tus momentos' },
   { pc: 'assets/images/home-propuesta/home-slider-v2-1', movil: '', href: '#/coleccion', alt: 'Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar.' },
   { pc: 'assets/images/home-propuesta/home-slider-v2-2', movil: '', href: '#/coleccion/oro', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' },
   { pc: 'assets/images/home-propuesta/home-slider-v2-3', movil: '', href: '#/coleccion/plata', alt: 'Colecciones en Plata de Joyería Los Andes: diseños elegantes y atemporales que realzan tu estilo' },
