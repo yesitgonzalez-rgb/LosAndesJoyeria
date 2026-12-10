@@ -1,0 +1,61 @@
+/* Animación navideña del Home · Joyería Los Andes (js/navidad-trineo.js)
+   Ciclo de 25 s: 20 s de recorrido + 5 s de pausa. */
+#view-home { position: relative; }
+
+/* Franja superior del Home, a todo el ancho. No recibe clics y queda por debajo del encabezado (z-index 100). */
+.la-xmas {
+  position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 150px;
+  overflow: hidden; pointer-events: none; z-index: 20;
+}
+.la-xmas-flight {
+  position: absolute; top: 6px; left: 0; width: clamp(300px, 46vw, 620px);
+  transform: translate3d(-100%, 0, 0); will-change: transform;
+  animation: la-fly 25s linear infinite;
+}
+.la-xmas-art { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 700px) {
+  .la-xmas-art { filter: drop-shadow(0 0 5px rgba(255, 214, 120, .55)) drop-shadow(0 2px 3px rgba(20, 14, 2, .35)); }
+}
+
+@keyframes la-fly {
+  0%   { transform: translate3d(-100%, 0, 0); }
+  80%  { transform: translate3d(100vw, 0, 0); }
+  100% { transform: translate3d(100vw, 0, 0); }
+}
+
+.la-deer { animation: la-bob 1.2s ease-in-out infinite alternate; }
+@keyframes la-bob { from { transform: translateY(2px); } to { transform: translateY(-3px); } }
+
+.la-leg { animation: la-gallop .6s ease-in-out infinite alternate; }
+.la-leg-ff { transform-origin: 77px 66px; }
+.la-leg-fb { transform-origin: 70px 68px; animation-name: la-gallop-back; }
+.la-leg-hf { transform-origin: 29px 65px; animation-name: la-gallop-back; }
+.la-leg-hb { transform-origin: 40px 68px; }
+@keyframes la-gallop      { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+@keyframes la-gallop-back { from { transform: rotate(10deg); } to { transform: rotate(-10deg); } }
+
+.la-sled { transform-origin: 200px 120px; animation: la-sway 2.8s ease-in-out infinite alternate; }
+@keyframes la-sway { from { transform: rotate(-1.3deg) translateY(1px); } to { transform: rotate(1.1deg) translateY(-2px); } }
+
+.la-spark { transform-box: fill-box; transform-origin: center; opacity: .2; animation: la-twinkle 2.2s ease-in-out infinite; }
+@keyframes la-twinkle {
+  0%, 100% { opacity: .15; transform: scale(.55); }
+  50%      { opacity: .95; transform: scale(1); }
+}
+
+.la-xmas.is-paused * { animation-play-state: paused; }
+
+@media (max-width: 640px) {
+  .la-xmas { height: 70px; }
+  .la-xmas-flight { top: 3px; width: 250px; }
+}
+
+/* Movimiento reducido: una sola imagen quieta y pequeña en la esquina superior derecha. */
+@media (prefers-reduced-motion: reduce) {
+  .la-xmas-flight { animation: none; transform: none; left: auto; right: 14px; width: 280px; }
+  .la-xmas * { animation: none !important; }
+  .la-spark { opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .la-xmas-flight { right: 6px; width: 160px; }
+}
