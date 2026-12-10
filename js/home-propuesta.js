@@ -417,18 +417,41 @@ function dijeGallery(slug, label, shots, kind) {
 
 /* ---------- Topos en oro (30 piezas). Nombres del cliente (asignados al azar); precio y textos por confirmar con el cliente. ---------- */
 [
-  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Corazón Radiante', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
-  { id: 'topos-oro-02', slug: 'topos-oro-02', name: 'Armonía', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Gatito Dorado (provisional)', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Valentina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+    price: '$540.000', availability: 'Disponible en inventario',
+    desc: 'Un clásico minimalista que nunca falla. Descubre nuestros delicados topos en forma de trébol elaborados en oro de 18k. Su diseño de tres esferas con volumen y superficie lisa, pulida y ultrabrillante aporta un toque de luz sutil y sofisticado para usar todos los días.',
+    specs: [['Material', 'Oro amarillo de 18k'], ['Medidas', '5 x 5 mm (el tamaño perfecto para el lóbulo o segundo hueco)'], ['Seguridad', 'Cierre con sistema de rosca, cómodo incluso para dormir con ellos']] },
+  { id: 'topos-oro-02', slug: 'topos-oro-02', name: 'Arabella', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    price: '$1.600.000', availability: 'Disponible en inventario',
+    desc: 'Descubre nuestros nuevos topos de rubí natural, seleccionados por su color rojo intenso y brillo incomparable. Una pieza clásica y atemporal diseñada para iluminar tu rostro todos los días. El detalle perfecto para regalar o darte un gusto que durará para toda la vida.',
+    specs: [['Piedra', 'Rubí natural (3 mm) de tonalidad vibrante'], ['Material', 'Oro amarillo de 18k'], ['Diseño', 'Montura minimalista de 4 garras que deja entrar la luz por completo'], ['Comodidad', 'Sistema de seguridad para llevarlos con total confianza']] },
+  { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Amatista', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+    price: '$540.000', availability: 'Disponible en inventario',
+    desc: 'Topos de gato minimalistas en oro amarillo de 18k. Lleva un detalle tierno y sofisticado a tu día a día con estos delicados topos en forma de silueta de gatito. Su diseño calado y minimalista captura la esencia felina con líneas limpias y un acabado pulido brillante que resalta en cualquier ocasión. Una joya versátil, ligera y llena de encanto, perfecta para regalar a los amantes de los gatos o para sumar un toque sutil a tu colección personal.',
+    specs: [['Material', 'Oro amarillo macizo de 18 quilates, hipoalergénico y resistente al uso diario'], ['Diseño', 'Silueta minimalista de gato sentado, bordes suaves y tamaño discreto; ideal para adultos, niñas o segundos agujeros'], ['Cierre', 'De rosca (tuerca trasera enroscable), para evitar que se enganchen, lastimen al dormir o se pierdan'], ['Dimensiones', '5,0 x 3,5 mm']] },
   { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Bella Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'] },
+  { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Doralia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'],
+    price: '$630.000', availability: 'Disponible en inventario',
+    desc: 'Un detalle sutil que guarda un gran significado. Estos delicados topos en forma de trébol están elaborados en oro amarillo de 18k y cuentan con una hermosa ágata natural verde en el centro. Con su tamaño compacto de 5x5 mm, son la pieza perfecta para darle un toque de color, elegancia y buena suerte a tu día a día sin perder la discreción. Ideales para usar solos, combinar con otros aretes o regalar a alguien especial.',
+    specs: [['Medida', '5 x 5 mm'], ['Material', 'Oro amarillo de 18k y ágata natural'], ['Estilo', 'Discreto, ligero y súper versátil']] },
   { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Gota de Oro', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Nube Dorada', material: 'Material por confirmar (oro blanco)', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Celeste', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    price: '$570.000', availability: 'Disponible en inventario',
+    desc: 'Descubre la elegancia atemporal de nuestros topos en forma de lágrima. Elaborados en oro de 18k mediante técnica de electroformado, combinan un diseño voluminoso con una ligereza increíble que los hace súper cómodos para llevar todo el día. Su acabado pulido y minimalista los convierte en ese básico imprescindible: lo suficientemente delicados para tu rutina diaria y con el brillo perfecto para destacar en una ocasión especial.',
+    specs: [['Material', 'Oro de 18 quilates'], ['Técnica', 'Electroformado (mayor volumen y ligereza)'], ['Estilo', 'Minimalista, versátil y elegante'], ['Dimensiones', '8 x 4 mm']] },
+  { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Alessia', material: 'Oro blanco de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    price: '$3.300.000', availability: 'Disponible en inventario',
+    desc: 'El brillo eterno de los diamantes naturales. Los diamantes siempre te harán quedar bien en cualquier ocasión. Su discreción y serenidad aportan carácter y sofisticación instantánea a todos tus outfits, convirtiéndolos en la pieza definitiva para elevar tu estilo diario o complementar un look de gala. Un clásico infaltable, versátil y hecho para durar toda la vida.',
+    specs: [['Gemas', 'Diamantes naturales de mina'], ['Peso y medida', '0,36 ct en total en el par (4 mm cada topo)'], ['Montura', 'Oro blanco macizo de 18 quilates (100% garantizado), diseñada para resaltar al máximo la luz de cada piedra']] },
   { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Diamante Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Cristal Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Isadora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+    desc: 'Un clásico que nunca falla: topos minimalistas en oro amarillo de 18k con esmeraldas naturales colombianas de 4 mm. Su color verde intenso y brillo inigualable resaltan en una montura atemporal, ideal para darle un toque de elegancia sutil a tu día a día o complementar un look especial.',
+    specs: [['Piedra', 'Esmeraldas naturales colombianas (4 mm)'], ['Material', 'Oro amarillo de 18k'], ['Estilo', 'Clásico, minimalista y versátil']] },
   { id: 'topos-oro-13', slug: 'topos-oro-13', name: 'Tesoro Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-14', slug: 'topos-oro-14', name: 'Brillo Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'] },
+  { id: 'topos-oro-14', slug: 'topos-oro-14', name: 'Aurora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'],
+    price: '$1.900.000', availability: 'Disponible en inventario',
+    desc: 'Nuestros topos de rubí natural destacan por su tono intenso y brillo cautivador. Su delicado corte ovalado está montado en un diseño clásico de oro amarillo de 18k con engaste de cuatro garras, logrando el equilibrio perfecto entre sofisticación y comodidad. Una joya atemporal que nunca pasa de moda.',
+    specs: [['Piedra', 'Rubí natural (corte oval)'], ['Material', 'Oro amarillo de 18k'], ['Engaste', 'Clásico en cuatro garras'], ['Dimensiones', '4,0 x 3,0 mm']] },
   { id: 'topos-oro-15', slug: 'topos-oro-15', name: 'Encanto Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'topos-oro-16', slug: 'topos-oro-16', name: 'Sol Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'topos-oro-17', slug: 'topos-oro-17', name: 'Aurora Mini', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
@@ -443,15 +466,21 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-26', slug: 'topos-oro-26', name: 'Rayo de Sol', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-27', slug: 'topos-oro-27', name: 'Flor Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Flor de Luz', material: 'Oro amarillo de 18k', shots: ['portada'] },
-  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Prisma Dorado', material: 'Oro amarillo de 18k', shots: ['portada'] }
+  { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Zafira', material: 'Oro amarillo de 18k', shots: ['portada'],
+    price: '$2.100.000', availability: 'Disponible en inventario',
+    desc: 'Descubre estos hermosos topos con esmeraldas colombianas naturales de 2,5 mm, destacadas por su profundo color verde y un brillo excepcional. Su diseño atemporal y sobrio en chatón de 4 garras resalta la belleza de la piedra, mientras que su sistema de rosca te brinda total seguridad y comodidad para usarlos todos los días. El toque de lujo sutil que tu joyero necesita o el regalo perfecto para alguien muy especial.',
+    specs: [['Piedra', 'Esmeraldas colombianas naturales (2,5 mm)'], ['Material', 'Oro de 18k certificado'], ['Engaste', 'Chatón de 4 garras'], ['Cierre', 'Sistema de rosca']] },
+  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada'],
+    price: '$450.000', availability: 'Disponible en inventario',
+    desc: 'Delicados, atemporales y hechos para durar toda la vida. Estos topos de botón ovalados son el básico imprescindible para tu joyero. Ideales para usar todos los días, llevar en un segundo orificio o dar un toque sutil de elegancia a cualquier look. Una joya real que conserva su valor y brillo con el paso del tiempo.',
+    specs: [['Material', 'Oro amarillo macizo de 18 quilates (100% garantizado)'], ['Diseño', 'Botón ovalado calado, ultra ligero y cómodo para usar a diario'], ['Estilo', 'Sencillo, versátil y fácil de combinar con tus candongas favoritas'], ['Dimensiones', '5 x 4 mm']] }
 ].forEach(function (d) {
   PRODUCTS.push({
-    id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
-    desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+    id: d.id, name: d.name, category: 'Joyería en Oro', price: d.price || 'Consultar precio', availability: d.availability,
+    desc: d.desc || 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
     img: 'assets/images/products/' + d.slug + '/' + d.slug + '-portada.png',
     gallery: dijeGallery(d.slug, d.name, d.shots, 'Topos'),
-    specs: [['Material', d.material]]
+    specs: d.specs || [['Material', d.material]]
   });
 });
 
@@ -658,7 +687,7 @@ var COLLECTION_HERO = {
 var EMERALD_EXTRA_IDS = ['oval-halo-topos',
   'anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11',
   'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18',
-  'topos-oro-06', 'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-16',
+  'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-16',
   'topos-oro-17', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-29'];
 function hasEmerald(p) {
   if (EMERALD_EXTRA_IDS.indexOf(p.id) !== -1) return true;
