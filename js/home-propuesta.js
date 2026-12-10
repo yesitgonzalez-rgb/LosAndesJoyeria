@@ -1391,6 +1391,11 @@ function buildMaterialDropdown(ddId, material) {
     var showEmpty = c.slug === 'pulseras' && material === 'plata' && CATEGORY_HERO[c.slug] && CATEGORY_HERO[c.slug].bannerAny;
     return { slug: c.slug, name: c.name, has: showEmpty || PRODUCTS.some(function (p) { return p.tipo === c.slug && productHasMaterial(p, material) && !inCollection(p); }) };
   });
+  /* Cadenas: tiene sección propia en la página (grupo-cadenas); se lista después de "Dijes y cadenas" si hay piezas. */
+  if (PRODUCTS.some(function (p) { return p.subtipo === 'cadena' && productHasMaterial(p, material); })) {
+    var after = items.map(function (it) { return it.slug; }).indexOf('dijes-y-cadenas');
+    items.splice(after + 1, 0, { slug: 'cadenas', name: 'Cadenas', has: true });
+  }
   Object.keys(COLLECTION_HERO).forEach(function (k) {
     var cfg = COLLECTION_HERO[k];
     if (cfg.material !== material) return;
