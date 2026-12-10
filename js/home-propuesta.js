@@ -443,7 +443,10 @@ function dijeGallery(slug, label, shots, kind) {
     price: '$3.300.000', availability: 'Disponible en inventario',
     desc: 'El brillo eterno de los diamantes naturales. Los diamantes siempre te harán quedar bien en cualquier ocasión. Su discreción y serenidad aportan carácter y sofisticación instantánea a todos tus outfits, convirtiéndolos en la pieza definitiva para elevar tu estilo diario o complementar un look de gala. Un clásico infaltable, versátil y hecho para durar toda la vida.',
     specs: [['Gemas', 'Diamantes naturales de mina'], ['Peso y medida', '0,36 ct en total en el par (4 mm cada topo)'], ['Montura', 'Oro blanco macizo de 18 quilates (100% garantizado), diseñada para resaltar al máximo la luz de cada piedra']] },
-  { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Diamante Celestial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Zafira', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'],
+    price: '$1.800.000', availability: 'Disponible en inventario',
+    desc: 'Estos delicados topos de esmeraldas naturales colombianas cautivan con su intenso color verde brillante, símbolo de belleza y distinción. Cada piedra está cuidadosamente engastada en un elegante chatón de oro amarillo de 18k con cuatro garras, que realza su luminosidad y resalta su encanto natural. Su sistema de cierre de rosca brinda mayor seguridad y comodidad, convirtiéndolos en una joya perfecta para lucir todos los días con un toque de sofisticación y exclusividad.',
+    specs: [['Piedra', 'Esmeraldas naturales colombianas'], ['Tamaño de las piedras', '2,0 mm'], ['Material', 'Oro de 18k'], ['Engaste', 'Chatón de cuatro garras'], ['Cierre', 'Sistema de seguridad en rosca']] },
   { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Isadora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Un clásico que nunca falla: topos minimalistas en oro amarillo de 18k con esmeraldas naturales colombianas de 4 mm. Su color verde intenso y brillo inigualable resaltan en una montura atemporal, ideal para darle un toque de elegancia sutil a tu día a día o complementar un look especial.',
     specs: [['Piedra', 'Esmeraldas naturales colombianas (4 mm)'], ['Material', 'Oro amarillo de 18k'], ['Estilo', 'Clásico, minimalista y versátil']] },
@@ -469,10 +472,6 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Estos elegantes aretes de amatista natural cautivan con su intenso tono violeta y su belleza llena de personalidad. Su tamaño de 14 x 12 mm realza la presencia de la piedra, mientras que el delicado montaje en oro amarillo de 18k aporta un toque de distinción y sofisticación. Una joya que refleja elegancia, carácter y encanto atemporal, ideal para quienes desean destacar con un estilo único.',
     specs: [['Piedra', 'Amatista natural'], ['Material', 'Oro amarillo de 18k'], ['Dimensiones', '14 x 12 mm'], ['Incluye', 'Certificado de autenticidad']] },
   { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-29', slug: 'topos-oro-29', name: 'Zafira', material: 'Oro amarillo de 18k', shots: ['portada'],
-    price: '$1.800.000', availability: 'Disponible en inventario',
-    desc: 'Estos delicados topos de esmeraldas naturales colombianas cautivan con su intenso color verde brillante, símbolo de belleza y distinción. Cada piedra está cuidadosamente engastada en un elegante chatón de oro amarillo de 18k con cuatro garras, que realza su luminosidad y resalta su encanto natural. Su sistema de cierre de rosca brinda mayor seguridad y comodidad, convirtiéndolos en una joya perfecta para lucir todos los días con un toque de sofisticación y exclusividad.',
-    specs: [['Piedra', 'Esmeraldas naturales colombianas'], ['Tamaño de las piedras', '2,0 mm'], ['Material', 'Oro de 18k'], ['Engaste', 'Chatón de cuatro garras'], ['Cierre', 'Sistema de seguridad en rosca']] },
   { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada'],
     price: '$560.000', availability: 'Disponible en inventario',
     desc: 'Estos delicados topos tipo botón destacan por su diseño clásico y elegante, elaborado en oro amarillo de 18k. Su estilo minimalista aporta un brillo sutil y sofisticado que ilumina el rostro con naturalidad. Una joya versátil y atemporal, perfecta para complementar cualquier ocasión y acompañarte con elegancia en cada momento.',
@@ -643,7 +642,7 @@ tagProducts(['ilusion-aretes', 'dulce-encanto-aretes', 'luz-de-luna-aretes', 'et
   'primavera-aretes', 'glamour-aretes', 'angel-aretes', 'brisa-aretes', 'delicadeza-aretes', 'silver-glow-aretes',
   'perla-de-luz-aretes', 'lluvia-de-estrellas-aretes', 'encanto-imperial-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes'], 'aretes-y-aros', 'oro');
-tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-29', 'topos-oro-30'], 'topos', 'oro');
+tagProducts(['topos-oro-01', 'topos-oro-02', 'topos-oro-03', 'topos-oro-04', 'topos-oro-06', 'topos-oro-07', 'topos-oro-08', 'topos-oro-09', 'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-14', 'topos-oro-15', 'topos-oro-16', 'topos-oro-17', 'topos-oro-18', 'topos-oro-19', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-24', 'topos-oro-25', 'topos-oro-26', 'topos-oro-27', 'topos-oro-28', 'topos-oro-30'], 'topos', 'oro');
 tagProducts(['topos-lagrima-oro-blanco', 'aros-esmeralda-central-aretes', 'aros-zafiros-corazon-aretes'], 'aretes-y-aros', 'oro');
 tagProducts(['dije-flor-esmeralda-oro-blanco', 'dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
@@ -691,7 +690,7 @@ var EMERALD_EXTRA_IDS = ['oval-halo-topos',
   'anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11',
   'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18',
   'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-16',
-  'topos-oro-17', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23', 'topos-oro-29'];
+  'topos-oro-17', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23'];
 function hasEmerald(p) {
   if (EMERALD_EXTRA_IDS.indexOf(p.id) !== -1) return true;
   var text = [p.name, p.desc].concat((p.specs || []).map(function (s) { return s.join(' '); })).join(' ');
