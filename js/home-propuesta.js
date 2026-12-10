@@ -472,9 +472,9 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Estos elegantes aretes de amatista natural cautivan con su intenso tono violeta y su belleza llena de personalidad. Su tamaño de 14 x 12 mm realza la presencia de la piedra, mientras que el delicado montaje en oro amarillo de 18k aporta un toque de distinción y sofisticación. Una joya que refleja elegancia, carácter y encanto atemporal, ideal para quienes desean destacar con un estilo único.',
     specs: [['Piedra', 'Amatista natural'], ['Material', 'Oro amarillo de 18k'], ['Dimensiones', '14 x 12 mm'], ['Incluye', 'Certificado de autenticidad']] },
   { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada'],
+  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'],
     price: '$560.000', availability: 'Disponible en inventario',
-    desc: 'Estos delicados topos tipo botón destacan por su diseño clásico y elegante, elaborado en oro amarillo de 18k. Su estilo minimalista aporta un brillo sutil y sofisticado que ilumina el rostro con naturalidad. Una joya versátil y atemporal, perfecta para complementar cualquier ocasión y acompañarte con elegancia en cada momento.',
+    desc: 'La elegancia también se encuentra en la sencillez. Estos delicados topos tipo botón, elaborados en oro amarillo de 18k, destacan por su diseño clásico y atemporal, que aporta un brillo cálido y discreto. Su estilo versátil los convierte en el complemento perfecto para cualquier ocasión, desde los momentos cotidianos hasta los más especiales. Una joya esencial que refleja buen gusto y sofisticación sin esfuerzo.',
     specs: [['Diseño', 'Topos tipo botón'], ['Material', 'Oro amarillo de 18k']] }
 ].forEach(function (d) {
   PRODUCTS.push({
