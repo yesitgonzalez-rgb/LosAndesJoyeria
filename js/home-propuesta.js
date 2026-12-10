@@ -105,7 +105,7 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Delicado dije de diseño orgánico inspirado en tres pétalos estilizados, elaborado en oro blanco de 18 quilates con acabado brillante. En su centro destaca una vibrante esmeralda natural de corte redondo de 2 mm, engastada con cuatro garras que maximizan su luminosidad y color. Una pieza sutil, atemporal y versátil, perfecta para llevar a diario o como un regalo significativo.',
     availability: 'Disponible en inventario',
     specs: [['Material', 'Oro blanco de 18k, acabado brillante'], ['Piedra', 'Esmeralda natural, corte redondo de 2 mm'], ['Engaste', 'Cuatro garras']] },
-  { id: 'serena-dije', slug: 'serena', name: 'Serena', category: 'Joyería en Plata', price: '$650.000',
+  { id: 'serena-dije', slug: 'serena', name: 'Dalia', category: 'Joyería en Plata', price: '$650.000',
     shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Descubre la sofisticación clásica con este exclusivo dije elaborado en plata de ley 925, protagonizado por una auténtica esmeralda natural colombiana. Su intensa tonalidad verde, característica de las mejores gemas de Colombia, resalta gracias a su corte rectangular (talla esmeralda) y un delicado marco exterior de microcircones que aportan un brillo sutil y elegante. El engaste de cuatro garras garantiza la máxima seguridad de la piedra, mientras que su pasacadenas pulido de tamaño cómodo permite adaptarlo fácilmente a diferentes estilos y grosores de cadena. Una joya versátil y atemporal, ideal como regalo especial o para añadir un toque de distinción a tu colección personal.',
     availability: 'Disponible en inventario',
@@ -445,8 +445,8 @@ function dijeGallery(slug, label, shots, kind) {
     specs: [['Gemas', 'Diamantes naturales de mina'], ['Peso y medida', '0,36 ct en total en el par (4 mm cada topo)'], ['Montura', 'Oro blanco macizo de 18 quilates (100% garantizado), diseñada para resaltar al máximo la luz de cada piedra']] },
   { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Zafira', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'],
     price: '$1.800.000', availability: 'Disponible en inventario',
-    desc: 'Estos delicados topos de esmeraldas naturales colombianas cautivan con su intenso color verde brillante, símbolo de belleza y distinción. Cada piedra está cuidadosamente engastada en un elegante chatón de oro amarillo de 18k con cuatro garras, que realza su luminosidad y resalta su encanto natural. Su sistema de cierre de rosca brinda mayor seguridad y comodidad, convirtiéndolos en una joya perfecta para lucir todos los días con un toque de sofisticación y exclusividad.',
-    specs: [['Piedra', 'Esmeraldas naturales colombianas'], ['Tamaño de las piedras', '2,0 mm'], ['Material', 'Oro de 18k'], ['Engaste', 'Chatón de cuatro garras'], ['Cierre', 'Sistema de seguridad en rosca']] },
+    desc: 'La belleza de las esmeraldas colombianas se expresa en estos delicados topos solitarios, protagonistas de un diseño clásico y lleno de distinción. Sus esmeraldas naturales de 2.0 mm cautivan con su hermoso tono verde brillante, realzado por un engaste tipo chatón de cuatro garras en oro de 18k. Su sistema de cierre de seguridad en rosca ofrece mayor tranquilidad y comodidad. Una joya sutil y refinada que aporta un destello de elegancia en cada ocasión.',
+    specs: [['Piedra', 'Esmeraldas naturales colombianas'], ['Dimensiones', '2,0 mm cada una'], ['Material', 'Oro de 18k'], ['Engaste', 'Chatón de cuatro garras'], ['Cierre', 'Sistema de seguridad en rosca']] },
   { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Isadora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
     desc: 'Un clásico que nunca falla: topos minimalistas en oro amarillo de 18k con esmeraldas naturales colombianas de 4 mm. Su color verde intenso y brillo inigualable resaltan en una montura atemporal, ideal para darle un toque de elegancia sutil a tu día a día o complementar un look especial.',
     specs: [['Piedra', 'Esmeraldas naturales colombianas (4 mm)'], ['Material', 'Oro amarillo de 18k'], ['Estilo', 'Clásico, minimalista y versátil']] },
@@ -600,6 +600,92 @@ function dijeGallery(slug, label, shots, kind) {
   });
 });
 
+/* Anillos de mujer en plata 925. Elara: por ahora solo hay foto con modelo. */
+PRODUCTS.push({
+  id: 'elara-plata', name: 'Elara', category: 'Anillos de Mujer en Plata', price: '$550.000',
+  desc: 'Un diseño que celebra la belleza de la sencillez y la elegancia. Este anillo solitario luce una hermosa esmeralda de 5 x 5 mm, protagonista de una composición delicada y sofisticada. Su engaste tipo bisel enmarca la piedra y realza su atractivo color verde, creando una joya de estilo contemporáneo y encanto atemporal. Una pieza ideal para quienes encuentran en los detalles sutiles una forma de expresar su personalidad.',
+  img: 'assets/images/products/elara-plata/elara-plata-modelo.png',
+  gallery: dijeGallery('elara-plata', 'Elara', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda'], ['Dimensiones de la piedra', '5 x 5 mm'], ['Material', 'Plata ley 925'], ['Engaste', 'Tipo bisel']]
+});
+PRODUCTS.push({
+  id: 'dafne-plata', name: 'Dafne', category: 'Anillos de Mujer en Plata', price: '$550.000',
+  desc: 'Una joya delicada que destaca por la belleza y luminosidad de siete esmeraldas naturales, cuidadosamente dispuestas en una elegante silueta tipo churumbela. Sus pequeños destellos verdes crean una composición armoniosa y llena de encanto, ideal para quienes aprecian los diseños sutiles con un significado especial. Una pieza versátil que aporta un toque de distinción y elegancia a cualquier momento.',
+  img: 'assets/images/products/dafne-plata/dafne-plata-modelo.png',
+  gallery: dijeGallery('dafne-plata', 'Dafne', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeraldas naturales'], ['Cantidad', 'Siete esmeraldas'], ['Tamaño de cada piedra', '1,1 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Tipo churumbela']]
+});
+PRODUCTS.push({
+  id: 'siena-plata', name: 'Siena', category: 'Anillos de Mujer en Plata', price: '$250.000',
+  desc: 'Un diseño que combina el encanto de las piedras preciosas con el brillo delicado de los detalles. Este anillo presenta una esmeralda natural de 2.0 mm, acompañada de circonitas que aportan destellos de luz y realzan la belleza de su composición. Su diseño armonioso transmite elegancia y feminidad, convirtiéndolo en una joya especial para quienes disfrutan de los detalles que hacen la diferencia.',
+  img: 'assets/images/products/siena-plata/siena-plata-modelo.png',
+  gallery: dijeGallery('siena-plata', 'Siena', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra central', 'Esmeralda natural'], ['Tamaño de la esmeralda', '2,0 mm'], ['Acompañamiento', 'Circonitas'], ['Material', 'Plata ley 925']]
+});
+PRODUCTS.push({
+  id: 'aurel-plata', name: 'Aurel', category: 'Anillos de Mujer en Plata', price: '$290.000',
+  desc: 'Una joya de diseño contemporáneo que destaca por su delicadeza y originalidad. Este anillo abierto incorpora una hermosa esmeralda natural de 4 mm, cuyo cautivador tono verde aporta un toque de frescura y distinción. Su diseño abierto crea una silueta moderna y ligera, ideal para quienes buscan expresar su estilo con elegancia y personalidad. Una pieza versátil que convierte cada detalle en un motivo para brillar.',
+  img: 'assets/images/products/aurel-plata/aurel-plata-modelo.png',
+  gallery: dijeGallery('aurel-plata', 'Aurel', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda natural'], ['Dimensiones de la piedra', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Anillo abierto']]
+});
+PRODUCTS.push({
+  id: 'fiorella-plata', name: 'Fiorella', category: 'Anillos de Mujer en Plata', price: '$270.000',
+  desc: 'La delicadeza de la naturaleza se convierte en joya en este encantador anillo inspirado en la belleza de una flor. Su diseño incorpora una esmeralda natural de 2 mm, acompañada de circonitas que aportan destellos luminosos y realzan los detalles de su composición floral. Una pieza romántica y femenina que transmite frescura, encanto y elegancia, perfecta para quienes encuentran en las pequeñas cosas la belleza más especial.',
+  img: 'assets/images/products/fiorella-plata/fiorella-plata-modelo.png',
+  gallery: dijeGallery('fiorella-plata', 'Fiorella', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra central', 'Esmeralda natural'], ['Dimensiones de la esmeralda', '2 mm'], ['Adornos', 'Circonitas'], ['Material', 'Plata ley 925'], ['Diseño', 'Inspiración floral']]
+});
+PRODUCTS.push({
+  id: 'nacar-plata', name: 'Nácar', category: 'Anillos de Mujer en Plata', price: '$320.000',
+  desc: 'La elegancia de las formas clásicas se encuentra con la belleza natural de esta delicada esmeralda rectangular. Su corte de 5 x 3.5 mm permite apreciar la profundidad de su cautivador tono verde, convirtiéndola en el centro de atención de un diseño sobrio y sofisticado. Montada en plata ley 925, esta pieza refleja distinción y buen gusto. Una joya especial para quienes prefieren la elegancia que perdura más allá de las tendencias.',
+  img: 'assets/images/products/nacar-plata/nacar-plata-modelo.png',
+  gallery: dijeGallery('nacar-plata', 'Nácar', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda natural'], ['Corte', 'Rectangular'], ['Dimensiones', '5 x 3,5 mm'], ['Material', 'Plata ley 925']]
+});
+PRODUCTS.push({
+  id: 'azahara-plata', name: 'Azahara', category: 'Anillos de Mujer en Plata', price: '$330.000',
+  desc: 'Un símbolo de amor y conexión que cobra vida en una joya llena de significado. Este delicado anillo presenta una esmeralda natural colombiana de forma ovalada, de 4 mm, integrada en un diseño infinito que representa los vínculos eternos y los momentos que permanecen en el corazón. Elaborado en plata ley 925, combina simbolismo, belleza y elegancia en una pieza especial para llevar siempre cerca.',
+  img: 'assets/images/products/azahara-plata/azahara-plata-modelo.png',
+  gallery: dijeGallery('azahara-plata', 'Azahara', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda natural colombiana'], ['Forma', 'Ovalada'], ['Dimensiones de la piedra', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Símbolo de infinito']]
+});
+PRODUCTS.push({
+  id: 'liora-plata', name: 'Liora', category: 'Anillos de Mujer en Plata', price: '$580.000',
+  desc: 'Una composición delicada donde el color y la luz se unen en perfecta armonía. Este anillo tipo churumbela combina tres esmeraldas naturales de 1.8 mm con circonitas blancas intercaladas, creando un juego de destellos que realza la belleza de cada piedra. Su acabado con baño de rodio en efecto oro blanco aporta una apariencia refinada y luminosa. Una joya elegante y versátil, ideal para celebrar momentos especiales o añadir un toque de distinción a cada día.',
+  img: 'assets/images/products/liora-plata/liora-plata-modelo.png',
+  gallery: dijeGallery('liora-plata', 'Liora', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedras principales', 'Tres esmeraldas naturales'], ['Dimensiones', '1,8 mm cada una'], ['Piedras complementarias', 'Circonitas blancas'], ['Material', 'Plata ley 925'], ['Acabado', 'Baño de rodio, efecto oro blanco'], ['Diseño', 'Tipo churumbela']]
+});
+PRODUCTS.push({
+  id: 'calista-plata', name: 'Calista', category: 'Anillos de Mujer en Plata', price: '$290.000',
+  desc: 'Tres momentos, un solo sentimiento. Este elegante anillo de tres piedras tiene como protagonista una hermosa esmeralda natural de corte redondo de 4.5 mm, acompañada por un diseño que aporta equilibrio y armonía a la pieza. Su composición evoca la conexión entre pasado, presente y futuro, convirtiéndolo en una joya cargada de simbolismo y belleza. Elaborado en plata ley 925, es una expresión delicada de elegancia y distinción.',
+  img: 'assets/images/products/calista-plata/calista-plata-modelo.png',
+  gallery: dijeGallery('calista-plata', 'Calista', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda natural'], ['Forma', 'Redonda'], ['Dimensiones', '4,5 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Tres piedras']]
+});
+PRODUCTS.push({
+  id: 'serena-plata', name: 'Serena', category: 'Anillos de Mujer en Plata', price: 'Consultar precio',
+  desc: 'Una joya que expresa la belleza de los sentimientos a través de un diseño lleno de encanto. Este delicado anillo en forma de corazón incorpora una esmeralda natural colombiana de corte redondo de 4 mm, cuyo cautivador tono verde aporta frescura y luminosidad a la pieza. Elaborado en plata ley 925, combina romanticismo y sofisticación en un diseño especial que simboliza el amor, la conexión y los recuerdos que perduran.',
+  img: 'assets/images/products/serena-plata/serena-plata-modelo.png',
+  gallery: dijeGallery('serena-plata', 'Serena', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra', 'Esmeralda natural colombiana'], ['Forma', 'Redonda'], ['Dimensiones', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Corazón']]
+});
+PRODUCTS.push({
+  id: 'nerea-plata', name: 'Nerea', category: 'Anillos de Mujer en Plata', price: '$190.000',
+  desc: 'Anillo doble halo con esmeralda central de 3 mm, en plata ley 925.',
+  img: 'assets/images/products/nerea-plata/nerea-plata-modelo.png',
+  gallery: dijeGallery('nerea-plata', 'Nerea', ['modelo'], 'Anillo'),
+  specs: [['Diseño', 'Doble halo'], ['Esmeralda central', '3 mm'], ['Material', 'Plata ley 925']]
+});
+PRODUCTS.push({
+  id: 'kiara-plata', name: 'Kiara', category: 'Anillos de Mujer en Plata', price: '$250.000',
+  desc: 'La delicadeza de una flor y el brillo de las piedras se unen en este encantador diseño de cuatro pétalos. Su composición está adornada con circonitas que aportan luminosidad, mientras que una esmeralda central de 1.5 mm añade un delicado toque de color y distinción. Elaborado en plata ley 925, es una joya de inspiración floral que transmite feminidad, frescura y elegancia. Un pequeño detalle capaz de hacer especial cualquier ocasión.',
+  img: 'assets/images/products/kiara-plata/kiara-plata-modelo.png',
+  gallery: dijeGallery('kiara-plata', 'Kiara', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  specs: [['Piedra central', 'Esmeralda'], ['Dimensiones de la esmeralda', '1,5 mm'], ['Adornos', 'Circonitas'], ['Diseño', 'Flor de cuatro pétalos'], ['Material', 'Plata ley 925']]
+});
+
 /* Piezas sin precio publicado: el botón de WhatsApp de la ficha pide el precio en vez de citar "Consultar precio". */
 (function () {
   var originalPopulate = populateProduct;
@@ -623,6 +709,7 @@ function tagProducts(ids, tipo, material) {
 tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata', 'armonia-plata',
   'ondina-plata', 'velisse-plata', 'solenne-plata', 'prestige-plata', 'amoria-plata', 'promesa-plata'],
   'anillos-de-mujer', 'plata');
+tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
 tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata'], 'anillos-de-hombre', 'plata');
