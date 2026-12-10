@@ -448,6 +448,7 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'La belleza de las esmeraldas colombianas se expresa en estos delicados topos solitarios, protagonistas de un diseño clásico y lleno de distinción. Sus esmeraldas naturales de 2.0 mm cautivan con su hermoso tono verde brillante, realzado por un engaste tipo chatón de cuatro garras en oro de 18k. Su sistema de cierre de seguridad en rosca ofrece mayor tranquilidad y comodidad. Una joya sutil y refinada que aporta un destello de elegancia en cada ocasión.',
     specs: [['Piedra', 'Esmeraldas naturales colombianas'], ['Dimensiones', '2,0 mm cada una'], ['Material', 'Oro de 18k'], ['Engaste', 'Chatón de cuatro garras'], ['Cierre', 'Sistema de seguridad en rosca']] },
   { id: 'topos-oro-12', slug: 'topos-oro-12', name: 'Isadora', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+    price: '$2.450.000',
     desc: 'Un clásico que nunca falla: topos minimalistas en oro amarillo de 18k con esmeraldas naturales colombianas de 4 mm. Su color verde intenso y brillo inigualable resaltan en una montura atemporal, ideal para darle un toque de elegancia sutil a tu día a día o complementar un look especial.',
     specs: [['Piedra', 'Esmeraldas naturales colombianas (4 mm)'], ['Material', 'Oro amarillo de 18k'], ['Estilo', 'Clásico, minimalista y versátil']] },
   { id: 'topos-oro-13', slug: 'topos-oro-13', name: 'Tesoro Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
