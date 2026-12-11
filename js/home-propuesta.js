@@ -854,6 +854,15 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['topos-triple-esmeralda-plata'], 'topos', 'plata');
+/* Anillo halo con esmeralda: sin datos comerciales, nombre PROVISIONAL. */
+PRODUCTS.push({
+  id: 'anillo-halo-esmeralda-plata', name: 'Anillo Halo con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/anillo-halo-esmeralda-plata/anillo-halo-esmeralda-plata-portada.png',
+  gallery: dijeGallery('anillo-halo-esmeralda-plata', 'Halo con Esmeralda', ['portada'], 'Anillo'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['anillo-halo-esmeralda-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
