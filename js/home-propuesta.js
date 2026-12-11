@@ -820,6 +820,40 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['dije-barra-curva-plata', 'dije-angel-esmeralda-plata', 'dije-gota-flor-plata'], 'dijes-y-cadenas', 'plata');
+/* Topos delfín: sin datos comerciales, nombre PROVISIONAL. */
+PRODUCTS.push({
+  id: 'topos-delfin-plata', name: 'Topos Delfín con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-delfin-plata/topos-delfin-plata-portada.png',
+  gallery: dijeGallery('topos-delfin-plata', 'Delfín', ['portada', 'modelo'], 'Topos'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['topos-delfin-plata'], 'topos', 'plata');
+/* Aretes en plata sin datos comerciales: nombres PROVISIONALES. */
+PRODUCTS.push({
+  id: 'aretes-argolla-esmeralda-central-plata', name: 'Aretes Argolla con Esmeralda Central (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/aretes-argolla-esmeralda-central-plata/aretes-argolla-esmeralda-central-plata-portada.png',
+  gallery: dijeGallery('aretes-argolla-esmeralda-central-plata', 'Argolla Esmeralda Central', ['portada', 'angulo-1', 'angulo-2', 'modelo'], 'Aretes'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['aretes-argolla-esmeralda-central-plata'], 'aretes-y-aros', 'plata');
+PRODUCTS.push({
+  id: 'aretes-barras-esmeraldas-plata', name: 'Aretes Colgantes de Barras con Esmeraldas (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/aretes-barras-esmeraldas-plata/aretes-barras-esmeraldas-plata-portada.png',
+  gallery: dijeGallery('aretes-barras-esmeraldas-plata', 'Barras con Esmeraldas', ['portada', 'angulo-1', 'angulo-2', 'modelo'], 'Aretes'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['aretes-barras-esmeraldas-plata'], 'aretes-y-aros', 'plata');
+PRODUCTS.push({
+  id: 'topos-triple-esmeralda-plata', name: 'Topos Triple Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-triple-esmeralda-plata/topos-triple-esmeralda-plata-portada.png',
+  gallery: dijeGallery('topos-triple-esmeralda-plata', 'Triple Esmeralda', ['portada', 'angulo-1', 'angulo-2', 'modelo'], 'Topos'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['topos-triple-esmeralda-plata'], 'topos', 'plata');
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
