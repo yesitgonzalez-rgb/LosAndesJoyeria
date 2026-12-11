@@ -797,6 +797,29 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   p.availability = 'Disponible en inventario';
   p.specs = [['Piedra central', 'Esmeralda natural colombiana'], ['Forma', 'Ovalada'], ['Dimensiones', '7,0 × 6,0 mm'], ['Material', 'Estructura en metal de plata-paladio'], ['Acabado', 'Rodio para realzar el brillo del metal'], ['Diseño', 'Exclusivo estilo ondulado']];
 })();
+/* Dijes en plata sin datos comerciales: nombres PROVISIONALES. */
+PRODUCTS.push({
+  id: 'dije-barra-curva-plata', name: 'Dije Barra Curva con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/dije-barra-curva-plata/dije-barra-curva-plata-portada.png',
+  gallery: dijeGallery('dije-barra-curva-plata', 'Dije Barra Curva con Esmeralda (provisional)', ['portada', 'angulo-1', 'angulo-2', 'modelo']),
+  specs: [['Material', 'Plata']]
+});
+PRODUCTS.push({
+  id: 'dije-angel-esmeralda-plata', name: 'Dije Ángel con Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/dije-angel-esmeralda-plata/dije-angel-esmeralda-plata-portada.png',
+  gallery: dijeGallery('dije-angel-esmeralda-plata', 'Dije Ángel con Esmeralda (provisional)', ['portada', 'angulo-1']),
+  specs: [['Material', 'Plata']]
+});
+PRODUCTS.push({
+  id: 'dije-gota-flor-plata', name: 'Dije Gota con Flor y Esmeralda (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/dije-gota-flor-plata/dije-gota-flor-plata-portada.png',
+  gallery: dijeGallery('dije-gota-flor-plata', 'Dije Gota con Flor y Esmeralda (provisional)', ['portada', 'angulo-1', 'modelo']),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['dije-barra-curva-plata', 'dije-angel-esmeralda-plata', 'dije-gota-flor-plata'], 'dijes-y-cadenas', 'plata');
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
