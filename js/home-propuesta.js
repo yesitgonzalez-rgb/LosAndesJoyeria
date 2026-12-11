@@ -863,6 +863,103 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['anillo-halo-esmeralda-plata'], 'anillos-de-mujer', 'plata');
+/* Piezas de DICIEMBRE 2 y Anillos de Mujer 5: sin datos comerciales, nombres PROVISIONALES. */
+PRODUCTS.push({
+  id: 'topos-cruzados-esmeralda-oro', name: 'Topos Cruzados con Esmeralda (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-cruzados-esmeralda-oro/topos-cruzados-esmeralda-oro-portada.png',
+  gallery: dijeGallery('topos-cruzados-esmeralda-oro', 'Cruzados con Esmeralda', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-cruzados-esmeralda-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-corona-esmeralda-oro', name: 'Topos Esmeralda en Engaste Corona (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-corona-esmeralda-oro/topos-corona-esmeralda-oro-portada.png',
+  gallery: dijeGallery('topos-corona-esmeralda-oro', 'Engaste Corona', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-corona-esmeralda-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-trio-diamantes-oro', name: 'Topos Esmeralda con Trío de Brillantes (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-trio-diamantes-oro/topos-trio-diamantes-oro-portada.png',
+  gallery: dijeGallery('topos-trio-diamantes-oro', 'Esmeralda con Trío', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-trio-diamantes-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-brillante-bisel', name: 'Topos Brillante en Bisel (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-brillante-bisel/topos-brillante-bisel-portada.png',
+  gallery: dijeGallery('topos-brillante-bisel', 'Brillante en Bisel', ['portada'], 'Topos'),
+  specs: [['Material', 'Por confirmar']]
+});
+tagProducts(['topos-brillante-bisel'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-esmeralda-cuadrada-mini-oro', name: 'Topos Esmeralda Cuadrada Mini (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-esmeralda-cuadrada-mini-oro/topos-esmeralda-cuadrada-mini-oro-portada.png',
+  gallery: dijeGallery('topos-esmeralda-cuadrada-mini-oro', 'Esmeralda Cuadrada Mini', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-esmeralda-cuadrada-mini-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-esmeralda-oval-bisel-oro', name: 'Topos Esmeralda Ovalada en Bisel (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-esmeralda-oval-bisel-oro/topos-esmeralda-oval-bisel-oro-portada.png',
+  gallery: dijeGallery('topos-esmeralda-oval-bisel-oro', 'Esmeralda Ovalada', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-esmeralda-oval-bisel-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-esmeralda-cuadrada-oro', name: 'Topos Esmeralda Cuadrada (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-esmeralda-cuadrada-oro/topos-esmeralda-cuadrada-oro-portada.png',
+  gallery: dijeGallery('topos-esmeralda-cuadrada-oro', 'Esmeralda Cuadrada', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-esmeralda-cuadrada-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'topos-disco-tallado-oro', name: 'Topos Disco Tallado (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/topos-disco-tallado-oro/topos-disco-tallado-oro-portada.png',
+  gallery: dijeGallery('topos-disco-tallado-oro', 'Disco Tallado', ['portada'], 'Topos'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['topos-disco-tallado-oro'], 'topos', 'oro');
+PRODUCTS.push({
+  id: 'aretes-cuatro-aros-oro', name: 'Aretes Cuatro Aros (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/aretes-cuatro-aros-oro/aretes-cuatro-aros-oro-portada.png',
+  gallery: dijeGallery('aretes-cuatro-aros-oro', 'Cuatro Aros', ['portada'], 'Aretes'),
+  specs: [['Material', 'Oro amarillo']]
+});
+tagProducts(['aretes-cuatro-aros-oro'], 'aretes-y-aros', 'oro');
+PRODUCTS.push({
+  id: 'anillo-solitario-esmeralda-oval-plata', name: 'Anillo Solitario Esmeralda Ovalada (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/anillo-solitario-esmeralda-oval-plata/anillo-solitario-esmeralda-oval-plata-portada.png',
+  gallery: dijeGallery('anillo-solitario-esmeralda-oval-plata', 'Solitario Ovalado', ['portada', 'modelo'], 'Anillo'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['anillo-solitario-esmeralda-oval-plata'], 'anillos-de-mujer', 'plata');
+PRODUCTS.push({
+  id: 'anillo-solitario-esmeralda-gota-plata', name: 'Anillo Solitario Esmeralda en Gota (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/anillo-solitario-esmeralda-gota-plata/anillo-solitario-esmeralda-gota-plata-portada.png',
+  gallery: dijeGallery('anillo-solitario-esmeralda-gota-plata', 'Solitario en Gota', ['portada', 'modelo'], 'Anillo'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['anillo-solitario-esmeralda-gota-plata'], 'anillos-de-mujer', 'plata');
+PRODUCTS.push({
+  id: 'anillo-esmeralda-rectangular-pave-plata', name: 'Anillo Esmeralda Rectangular con Pavé (provisional)', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
+  img: 'assets/images/products/anillo-esmeralda-rectangular-pave-plata/anillo-esmeralda-rectangular-pave-plata-portada.png',
+  gallery: dijeGallery('anillo-esmeralda-rectangular-pave-plata', 'Esmeralda Rectangular con Pavé', ['portada'], 'Anillo'),
+  specs: [['Material', 'Plata']]
+});
+tagProducts(['anillo-esmeralda-rectangular-pave-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
