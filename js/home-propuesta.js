@@ -960,6 +960,16 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['anillo-esmeralda-rectangular-pave-plata'], 'anillos-de-mujer', 'plata');
+/* Majestic: la portada es la vista de frente (app.js no se toca, la comparte index.html). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
+  var src = 'assets/images/products/majestic/majestic-portada.png';
+  if (!p) return;
+  p.img = src;
+  p.cardImg = src;
+  MAJESTIC_GALLERY[0].alt = 'Anillo Majestic, tercer ángulo';
+  MAJESTIC_GALLERY.unshift({ src: src, alt: 'Anillo Majestic, vista frontal' });
+})();
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
