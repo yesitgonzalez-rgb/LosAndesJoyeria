@@ -416,7 +416,7 @@ function dijeGallery(slug, label, shots, kind) {
 
 /* ---------- Topos en oro (30 piezas). Nombres del cliente (asignados al azar); precio y textos por confirmar con el cliente. ---------- */
 [
-  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Valentina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Valentina', material: 'Oro amarillo de 18k', shots: ['portada', 'modelo'],
     price: '$540.000', availability: 'Disponible en inventario',
     desc: 'Un clásico minimalista que nunca falla. Descubre nuestros delicados topos en forma de trébol elaborados en oro de 18k. Su diseño de tres esferas con volumen y superficie lisa, pulida y ultrabrillante aporta un toque de luz sutil y sofisticado para usar todos los días.',
     specs: [['Material', 'Oro amarillo de 18k'], ['Medidas', '5 x 5 mm (el tamaño perfecto para el lóbulo o segundo hueco)'], ['Seguridad', 'Cierre con sistema de rosca, cómodo incluso para dormir con ellos']] },
