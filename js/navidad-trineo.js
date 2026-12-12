@@ -93,8 +93,9 @@
     [295, 410, 525, 640].map(reindeer).join('') +
   '</svg>';
 
-  // Modo del adorno: 'banderin' (banderín blanco "Feliz Navidad") o 'trineo' (trineo con renos, el diseño anterior).
-  var MODO = 'banderin';
+  // Modo del adorno: 'trineo-banderin' (renos y trineo al frente, banderín "Feliz Navidad" detrás), 'banderin' (solo el banderín)
+  // o 'trineo' (solo trineo con renos, el diseño anterior).
+  var MODO = 'trineo-banderin';
 
   // Banderín blanco semitransparente con el texto horizontal; vuela de izquierda a derecha con la punta al frente.
   var banderin =
@@ -108,10 +109,21 @@
     '</svg>';
   if (MODO === 'banderin') svg = banderin;
 
+  // Renos y trineo al frente; el banderín va detrás, sujeto al trineo con una cuerda. Lleva los destellos de siempre en la cola.
+  if (MODO === 'trineo-banderin') {
+    var cola = '<g fill="#E9CF85">' + [[-304, 70, 5, 0], [-320, 104, 3.5, .8], [-290, 118, 3, 1.4], [-312, 52, 2.5, .4]].map(sparkle).join('') + '</g>';
+    var cuerda = '<path d="M134 80C126 82 118 86 110 82" fill="none" stroke="' + GOLD + '" stroke-width="2.4" stroke-linecap="round"/>' +
+                 '<circle cx="110" cy="82" r="2.6" fill="' + GOLD + '" stroke="#6d4f17" stroke-width=".6"/>';
+    var bandera = '<g transform="translate(-316,40)">' + banderin.replace(/<svg[^>]*>/, '').replace('</svg>', '').replace(/<g fill="#E9CF85">.*?<\/g>/, '') + '</g>';
+    svg = svg.replace('viewBox="0 0 766 140"', 'viewBox="-340 0 1106 140"')
+             .replace('<g fill="#F6DC8E">' + sparks.map(sparkle).join('') + '</g>', cola)
+             .replace('<g class="la-sled">', bandera + cuerda + '<g class="la-sled">');
+  }
+
   var layer = document.createElement('div');
   layer.className = 'la-xmas';
   layer.setAttribute('aria-hidden', 'true');
-  layer.innerHTML = '<div class="la-xmas-flight' + (MODO === 'banderin' ? ' is-banderin' : '') + '">' + svg + '</div>';
+  layer.innerHTML = '<div class="la-xmas-flight' + (MODO === 'banderin' ? ' is-banderin' : MODO === 'trineo-banderin' ? ' is-combo' : '') + '">' + svg + '</div>';
   document.body.appendChild(layer); // fuera de las vistas: se ve en todas las páginas
 
   // Rendimiento: se detiene cuando la franja no está a la vista.

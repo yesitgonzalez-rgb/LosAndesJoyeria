@@ -70,3 +70,15 @@
 @media (prefers-reduced-motion: reduce) {
   .la-xmas-flight.is-banderin { width: 220px; }
 }
+
+/* Modo 'trineo-banderin': renos y trineo al frente con el banderín detrás (el dibujo es 1106/766 más ancho). */
+.la-xmas-flight.is-combo { width: clamp(430px, 64vw, 880px); }
+@media (max-width: 640px) {
+  .la-xmas-flight.is-combo { width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .la-xmas-flight.is-combo { width: 380px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .la-xmas-flight.is-combo { width: 250px; }
+}
