@@ -731,6 +731,7 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   var p = PRODUCTS.find(function (x) { return x.id === 'armonia-plata'; });
   if (!p) return;
   p.desc = 'El romanticismo y la belleza natural se encuentran en este encantador anillo tipo clúster, protagonizado por una esmeralda natural colombiana en forma de corazón. Su profundo tono verde transmite elegancia y personalidad, mientras que su diseño crea una composición delicada que resalta la presencia y el encanto de la piedra central. Una joya que simboliza el amor, la autenticidad y la belleza de los detalles, ideal para quienes desean llevar una pieza con significado propio.';
+  p.price = '$500.000';
   p.availability = 'Disponible en inventario';
   p.specs = [['Piedra central', 'Esmeralda natural colombiana'], ['Forma', 'Corazón'], ['Color', 'Verde profundo'], ['Dimensiones', '5,31 × 7,51 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Anillo tipo clúster']];
 })();
@@ -1400,7 +1401,7 @@ function currentHero() {
    Cada diapositiva es un banner terminado (texto incluido en la imagen). Medidas: 1920 × 640 px (computador) y
    1920 × 1920 px (celular). 'movil' = ruta de la versión de celular; mientras no exista, el celular usa la de computador. */
 var GOLD_BANNERS = [
-  { pc: 'assets/images/home-propuesta/slider-oro-1-pc', movil: '', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento' }
+  { pc: 'assets/images/home-propuesta/slider-oro-2-pc', movil: '', alt: 'Colección de Oro de Joyería Los Andes: elegancia que ilumina cada momento, con joyas en oro de 18k y esmeraldas' }
 ];
 
 var GOLD_TRUST = [
