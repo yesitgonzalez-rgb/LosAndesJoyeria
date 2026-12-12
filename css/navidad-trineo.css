@@ -58,3 +58,15 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 640px) {
   .la-xmas-flight { right: 6px; width: 160px; }
 }
+
+
+/* Modo banderín (MODO = 'banderin' en js/navidad-trineo.js): banderín blanco con el texto "Feliz Navidad". */
+.la-xmas-flight.is-banderin { width: clamp(230px, 27vw, 340px); top: 10px; }
+.la-banderin-wave { transform-box: fill-box; transform-origin: 100% 50%; animation: la-banderin-wave 1.8s ease-in-out infinite alternate; }
+@keyframes la-banderin-wave { from { transform: rotate(-1.6deg) translateY(1px); } to { transform: rotate(1.4deg) translateY(-2px); } }
+@media (max-width: 640px) {
+  .la-xmas-flight.is-banderin { top: 6px; width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .la-xmas-flight.is-banderin { width: 220px; }
+}

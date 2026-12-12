@@ -93,10 +93,25 @@
     [295, 410, 525, 640].map(reindeer).join('') +
   '</svg>';
 
+  // Modo del adorno: 'banderin' (banderín blanco "Feliz Navidad") o 'trineo' (trineo con renos, el diseño anterior).
+  var MODO = 'banderin';
+
+  // Banderín blanco semitransparente con el texto horizontal; vuela de izquierda a derecha con la punta al frente.
+  var banderin =
+    '<svg class="la-xmas-art la-banderin-art" viewBox="0 0 440 84" focusable="false">' +
+      '<g fill="#E9CF85">' + [[2, 22, 5, 0], [-16, 56, 3.5, .8], [-34, 30, 3, 1.4], [-10, 74, 2.5, .4]].map(sparkle).join('') + '</g>' +
+      '<g class="la-banderin-wave">' +
+        '<path d="M22 6H398L426 42L398 78H22L60 42Z" fill="#FFFFFF" fill-opacity=".86" stroke="#C29E4C" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M34 13H392L414 42L392 71H34L68 42Z" fill="none" stroke="#C29E4C" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>' +
+        '<text x="232" y="55" text-anchor="middle" font-family="\'Playfair Display\', Georgia, serif" font-size="35" font-weight="700" fill="#08412C">Feliz Navidad</text>' +
+      '</g>' +
+    '</svg>';
+  if (MODO === 'banderin') svg = banderin;
+
   var layer = document.createElement('div');
   layer.className = 'la-xmas';
   layer.setAttribute('aria-hidden', 'true');
-  layer.innerHTML = '<div class="la-xmas-flight">' + svg + '</div>';
+  layer.innerHTML = '<div class="la-xmas-flight' + (MODO === 'banderin' ? ' is-banderin' : '') + '">' + svg + '</div>';
   document.body.appendChild(layer); // fuera de las vistas: se ve en todas las páginas
 
   // Rendimiento: se detiene cuando la franja no está a la vista.
