@@ -1343,6 +1343,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-11'; });
   if (!p) return;
+  p.price = '$3.400.000';
   p.desc = [
     'Anillo Tricolor con Esmeralda Colombiana en Oro Amarillo, Blanco y Rosado 18K',
     'La elegancia del diseño contemporáneo se encuentra con la belleza natural de la esmeralda colombiana.',
@@ -1365,6 +1366,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-12'; });
   if (!p) return;
+  p.price = '$3.360.000';
   p.desc = [
     'Anillo Esmeralda Colombiana con Diseño Entrelazado en Oro Amarillo 18K',
     'Una expresión de elegancia y carácter, donde la belleza natural de la esmeralda se une a un diseño de inspiración artesanal.',
