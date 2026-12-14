@@ -1082,6 +1082,15 @@ PRODUCTS.forEach(function (p) {
   var fix = function (s) { return s.replace(/magnifique-(portada|angulo-1|angulo-2)\.png$/, 'magnifique-$1-v2.png').replace(/magnifique-modelo\.png$/, 'magnifique-modelo-v2.png'); };
   if (p.gallery) p.gallery = p.gallery.map(function (g) { return { src: fix(g.src), alt: g.alt }; });
   p.img = fix(p.img);
+  /* Portada nueva (anillo de pie). La vista frontal pasa a segunda y se retira el ángulo que el cliente quitó de la carpeta. */
+  var dir = 'assets/images/products/magnifique/magnifique-';
+  p.img = dir + 'portada-v3.png';
+  if (p.gallery) p.gallery = [
+    { src: p.img, alt: 'Anillo MAGNIFIQUE, portada' },
+    { src: dir + 'portada-v2.png', alt: 'Anillo MAGNIFIQUE, vista frontal' },
+    { src: dir + 'angulo-2-v2.png', alt: 'Anillo MAGNIFIQUE, vista lateral' },
+    { src: dir + 'modelo-v2.png', alt: 'Anillo MAGNIFIQUE en la mano de una modelo' }
+  ];
 })();
 
 /* Descripción y datos de VICTORIA actualizados con el texto del cliente. Solo en la propuesta (js/app.js no se toca). */
