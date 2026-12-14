@@ -490,7 +490,7 @@ function dijeGallery(slug, label, shots, kind) {
 [
   { id: 'anillo-oro-05', slug: 'anillo-oro-05', name: 'Monaco', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-07', slug: 'anillo-oro-07', name: 'Gabrielle', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-oro-08', slug: 'anillo-oro-08', name: 'Toscana Elite', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-08', slug: 'anillo-oro-08', name: 'Toscana Elite', material: 'Oro blanco de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-09', slug: 'anillo-oro-09', name: 'Emperatriz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-10', slug: 'anillo-oro-10', name: 'Cleopatra', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro bicolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
@@ -1255,6 +1255,30 @@ PRODUCTS.forEach(function (p) {
     ['Tonalidad', 'Verde profundo'],
     ['Piedras laterales', 'Dos diamantes naturales talla baguette (uno a cada lado)'],
     ['Diseño', 'Montura de elaboración artesanal por expertos joyeros']
+  ];
+})();
+
+/* Descripción, datos y precio de TOSCANA ELITE (anillo-oro-08), en oro blanco, con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-08'; });
+  if (!p) return;
+  p.price = '$4.200.000';
+  p.desc = [
+    'Anillo Solitario con Esmeralda Colombiana en Oro Blanco 18K',
+    'La belleza de lo esencial, expresada en una joya de elegancia atemporal.',
+    'Este delicado anillo tipo solitario luce una esmeralda natural colombiana de 5 mm, seleccionada por su hermoso color verde y su atractivo brillo natural. La piedra central se convierte en la protagonista absoluta de la pieza, destacando sobre la pureza y luminosidad del oro blanco.',
+    'Elaborado en oro blanco de 18 quilates, su diseño se distingue por la sencillez de sus líneas y la sobriedad de su montura. El tono frío y refinado del metal crea un contraste armonioso que permite apreciar aún más la intensidad del verde de la esmeralda.',
+    'Una joya de estilo minimalista y sofisticado, ideal para quienes encuentran en la elegancia discreta la máxima expresión del buen gusto.',
+    'LOS ANDES JOYERÍA | La belleza de una esmeralda, la elegancia de lo esencial.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo solitario'],
+    ['Material', 'Oro blanco de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Dimensiones', '5 mm'],
+    ['Color', 'Verde natural'],
+    ['Estilo', 'Minimalista, sobrio y atemporal'],
+    ['Especial para', 'Pedida de mano, boda o aniversario']
   ];
 })();
 
