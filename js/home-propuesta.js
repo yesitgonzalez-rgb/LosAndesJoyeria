@@ -1132,6 +1132,32 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* Descripción y datos de SIGNATURE actualizados con el texto del cliente. Solo en la propuesta. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'signature'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Halo de Esmeralda Colombiana y Diamantes en Oro Amarillo 18K',
+    'Una joya donde el brillo y la elegancia se encuentran en perfecta armonía.',
+    'Este sofisticado anillo luce una hermosa esmeralda natural colombiana de forma cuadrada, de 5,5 mm, seleccionada por la excelente calidad de su brillo y su cautivadora tonalidad verde. La piedra central está rodeada por un delicado halo de diamantes de adorno, que realzan su luminosidad y aportan un resplandor adicional al diseño.',
+    'Su montura en oro amarillo de 18 quilates, con superficie lisa, pulida y de acabado brillante, refleja la elegancia de la joyería fina.',
+    'Cada detalle de esta pieza evidencia la destreza y maestría de nuestros expertos joyeros, quienes combinan precisión, dedicación y tradición artesanal para crear una joya de distinción.',
+    'Una pieza especial para quienes aprecian la belleza auténtica de las piedras preciosas y el arte de la alta joyería.',
+    'LOS ANDES JOYERÍA | El arte de crear joyas extraordinarias.'
+  ].join('\n\n');
+  p.availability = 'Pieza disponible en inventario';
+  p.specs = [
+    ['Tipo', 'Anillo con halo de diamantes'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Cuadrada'],
+    ['Dimensiones de la piedra central', '5,5 mm'],
+    ['Halo', 'Diamantes de adorno'],
+    ['Acabado', 'Superficie lisa, pulida y brillante'],
+    ['Garantía', 'Garantía de la joya']
+  ];
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
