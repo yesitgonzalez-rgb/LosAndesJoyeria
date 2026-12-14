@@ -1486,20 +1486,20 @@ PRODUCTS.forEach(function (p) {
   if (!p) return;
   p.price = '$4.990.000';
   p.desc = [
-    'Anillo Esmeralda y Diamante – Diseño Geométrico en Oro Amarillo 18K',
+    'Anillo Esmeralda y Diamante – Diseño de Líneas Curvas en Oro Amarillo 18K',
     'Una joya de diseño contemporáneo que rompe con las formas tradicionales y convierte la elegancia en una expresión de originalidad.',
-    'Este exclusivo anillo presenta una esmeralda central de forma cuadrada, cuidadosamente enmarcada en una montura de oro amarillo que realza su intenso color verde y su belleza natural. Como detalle complementario, incorpora un diamante natural en uno de sus extremos, aportando un delicado punto de luz y sofisticación.',
-    'Su diseño se distingue por una estructura geométrica asimétrica, con líneas angulares y espacios abiertos que generan un interesante juego visual de formas y volúmenes.',
+    'Este exclusivo anillo presenta una esmeralda central de forma octogonal, cuidadosamente enmarcada en una montura de oro amarillo que realza su intenso color verde y su belleza natural. Como detalle complementario, incorpora un diamante natural en uno de sus extremos, aportando un delicado punto de luz y sofisticación.',
+    'Su diseño se distingue por una estructura asimétrica, con líneas curvas y espacios abiertos que generan un interesante juego visual de formas y volúmenes.',
     'Elaborado en oro amarillo de 18 quilates, es una pieza que refleja creatividad, precisión y maestría joyera. Una propuesta diferente para quienes aprecian la joyería contemporánea y buscan diseños con personalidad propia.',
     'LOS ANDES JOYERÍA | Diseños extraordinarios para personalidades únicas.'
   ].join('\n\n');
   p.specs = [
-    ['Tipo', 'Anillo de diseño geométrico'],
+    ['Tipo', 'Anillo de diseño de líneas curvas'],
     ['Material', 'Oro amarillo de 18 quilates (18K)'],
     ['Piedra central', 'Esmeralda'],
-    ['Forma', 'Cuadrada'],
+    ['Forma', 'Octogonal'],
     ['Piedra complementaria', 'Diamante'],
-    ['Diseño', 'Montura geométrica asimétrica con espacios abiertos'],
+    ['Diseño', 'Montura asimétrica de líneas curvas con espacios abiertos'],
     ['Estilo', 'Contemporáneo, arquitectónico y sofisticado']
   ];
 })();
