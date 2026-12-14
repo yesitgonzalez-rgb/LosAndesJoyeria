@@ -1291,6 +1291,186 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* Descripción y datos de EMPERATRIZ (anillo-oro-09) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-09'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Solitario con Diamantes Laterales en Oro Amarillo 18K',
+    'La elegancia de la sencillez y el encanto de las piedras preciosas se unen en esta distinguida pieza de joyería fina.',
+    'Este anillo tipo solitario destaca por su diseño sobrio y armonioso, protagonizado por una hermosa esmeralda natural colombiana, cuyo intenso color verde y atractivo brillo capturan todas las miradas.',
+    'A ambos lados de la piedra central, una delicada hilera de diamantes naturales aporta destellos de luz y sofisticación, realzando la belleza de la esmeralda sin restarle protagonismo.',
+    'Su montura en oro amarillo de 18 quilates aporta calidez y luminosidad al conjunto, creando un contraste elegante con el verde de la piedra central y el brillo de los diamantes.',
+    'Una joya de diseño atemporal, ideal para quienes aprecian la sofisticación discreta y la belleza de los detalles.',
+    'LOS ANDES JOYERÍA | El arte de convertir la belleza natural en joyas extraordinarias.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo solitario con diamantes laterales'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Piedras complementarias', 'Diamantes naturales laterales'],
+    ['Estilo', 'Elegante, sobrio y atemporal']
+  ];
+})();
+
+/* Descripción y datos de CLEOPATRA (anillo-oro-10) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-10'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda Colombiana con Halo de Diamantes en Oro Amarillo 18K',
+    'Una joya que combina la intensidad del verde colombiano con el brillo y la sofisticación de los diamantes.',
+    'Este elegante anillo luce una hermosa esmeralda natural colombiana de forma rectangular, protagonista de una montura diseñada para destacar su color, luminosidad y belleza natural.',
+    'Alrededor de la piedra central, un delicado halo de diamantes naturales enmarca la esmeralda, creando un contraste luminoso que realza su presencia y aporta un brillo extraordinario al conjunto.',
+    'Su montura en oro amarillo de 18 quilates complementa la intensidad del verde, aportando calidez y distinción. Cada detalle de su diseño busca una composición equilibrada, donde la piedra central y el resplandor de los diamantes se integran en perfecta armonía.',
+    'Una pieza de joyería fina para quienes aprecian la elegancia clásica, la belleza de las gemas naturales y los diseños que trascienden las tendencias.',
+    'LOS ANDES JOYERÍA | El esplendor de las piedras preciosas, convertido en arte.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo con halo de diamantes'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Rectangular'],
+    ['Piedras complementarias', 'Diamantes naturales'],
+    ['Diseño', 'Halo de diamantes alrededor de la esmeralda'],
+    ['Estilo', 'Clásico, elegante y sofisticado']
+  ];
+})();
+
+/* Descripción y datos de ARABELLA (anillo-oro-11) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-11'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Bicolor con Esmeralda Colombiana en Oro Amarillo y Oro Blanco 18K',
+    'La elegancia del diseño contemporáneo se encuentra con la belleza natural de la esmeralda colombiana.',
+    'Este exclusivo anillo destaca por su hermosa esmeralda natural colombiana, protagonista de una montura que combina armoniosamente oro amarillo y oro blanco de 18 quilates.',
+    'Su diseño se distingue por el entrecruzamiento de sus bandas, que generan un atractivo juego de líneas y volúmenes. La combinación de ambos tonos de oro aporta contraste, dinamismo y sofisticación, mientras que la esmeralda central añade un intenso acento de color y luminosidad.',
+    'Una pieza de diseño distintivo, elaborada para quienes aprecian la creatividad en la joyería fina y buscan una joya diferente, elegante y con personalidad.',
+    'LOS ANDES JOYERÍA | Dos tonalidades de oro, una sola expresión de elegancia.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo bicolor con esmeralda'],
+    ['Material', 'Oro amarillo y oro blanco de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Engaste', 'Montura de uñas'],
+    ['Diseño', 'Bandas entrecruzadas en dos tonos de oro'],
+    ['Estilo', 'Contemporáneo, elegante y sofisticado']
+  ];
+})();
+
+/* Descripción y datos de CATALINA (anillo-oro-12) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-12'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda Colombiana con Diseño Entrelazado en Oro Amarillo 18K',
+    'Una expresión de elegancia y carácter, donde la belleza natural de la esmeralda se une a un diseño de inspiración artesanal.',
+    'Este distinguido anillo luce una esmeralda natural colombiana de forma ovalada, cuya tonalidad verde aporta profundidad, luminosidad y un atractivo especial a la pieza.',
+    'Su montura en oro amarillo de 18 quilates presenta un diseño de hombros entrelazados, con volúmenes suaves y formas orgánicas que enmarcan delicadamente la piedra central. Los detalles de su estructura aportan movimiento y personalidad, creando una composición equilibrada y sofisticada.',
+    'Una joya que combina la riqueza de las piedras preciosas con la calidez del oro y la creatividad de la alta joyería. Ideal para quienes buscan un diseño diferente, elegante y con identidad propia.',
+    'LOS ANDES JOYERÍA | La belleza natural de las gemas, convertida en arte.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo con esmeralda'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma de la piedra', 'Ovalada'],
+    ['Diseño de montura', 'Hombros entrelazados con volúmenes orgánicos'],
+    ['Estilo', 'Contemporáneo, ornamental y sofisticado']
+  ];
+})();
+
+/* Descripción y datos de PERLA IMPERIAL (anillo-oro-13) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-13'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda y Diamante – Diseño Geométrico en Oro Amarillo 18K',
+    'Una joya de diseño contemporáneo que rompe con las formas tradicionales y convierte la elegancia en una expresión de originalidad.',
+    'Este exclusivo anillo presenta una esmeralda central de forma cuadrada, cuidadosamente enmarcada en una montura de oro amarillo que realza su intenso color verde y su belleza natural. Como detalle complementario, incorpora un diamante natural en uno de sus extremos, aportando un delicado punto de luz y sofisticación.',
+    'Su diseño se distingue por una estructura geométrica asimétrica, con líneas angulares y espacios abiertos que generan un interesante juego visual de formas y volúmenes.',
+    'Elaborado en oro amarillo de 18 quilates, es una pieza que refleja creatividad, precisión y maestría joyera. Una propuesta diferente para quienes aprecian la joyería contemporánea y buscan diseños con personalidad propia.',
+    'LOS ANDES JOYERÍA | Diseños extraordinarios para personalidades únicas.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo de diseño geométrico'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda'],
+    ['Forma', 'Cuadrada'],
+    ['Piedra complementaria', 'Diamante'],
+    ['Diseño', 'Montura geométrica asimétrica con espacios abiertos'],
+    ['Estilo', 'Contemporáneo, arquitectónico y sofisticado']
+  ];
+})();
+
+/* Descripción y datos de FIRENZE ROYAL (anillo-oro-14) con el texto del cliente. "Estilo" llegó cortado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-14'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda con Doble Hilera de Diamantes en Oro Amarillo 18K',
+    'Una joya de extraordinaria elegancia, donde el intenso verde de la esmeralda se encuentra con el brillo luminoso de los diamantes.',
+    'Este sofisticado anillo tiene como protagonista una hermosa esmeralda central de forma redonda, sostenida por una delicada montura de cuatro uñas que permite apreciar su color y luminosidad.',
+    'A ambos lados de la piedra central, dos hileras paralelas de diamantes naturales recorren los hombros del anillo, creando un efecto de brillo continuo que realza la presencia de la esmeralda y aporta una exquisita riqueza visual al diseño.',
+    'Su montura en oro amarillo de 18 quilates aporta calidez y distinción, logrando una combinación armoniosa entre el verde de la piedra preciosa y el resplandor de los diamantes.',
+    'Una pieza de joyería fina que representa sofisticación, delicadeza y elegancia atemporal, ideal para celebrar momentos especiales o convertirse en una joya protagonista de cualquier colección.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo solitario con diamantes laterales'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda'],
+    ['Forma', 'Redonda'],
+    ['Piedras complementarias', 'Diamantes naturales'],
+    ['Diseño', 'Doble hilera de diamantes en ambos hombros'],
+    ['Engaste central', 'Cuatro uñas']
+  ];
+})();
+
+/* Descripción y datos de AMALIA (anillo-oro-15) con el texto del cliente. La frase de cierre llegó cortada. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-15'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda con Halo de Diamantes en Oro Amarillo 18K',
+    'La elegancia clásica y el encanto de las piedras preciosas se encuentran en esta delicada creación de joyería fina.',
+    'Este hermoso anillo tiene como protagonista una esmeralda central de forma redonda, cuyo intenso tono verde aporta profundidad, color y personalidad a la pieza.',
+    'Alrededor de la piedra central, un delicado halo de diamantes naturales crea un marco luminoso que realza la belleza de la esmeralda y multiplica sus destellos. La disposición circular de los diamantes aporta equilibrio, delicadeza y una apariencia refinada.',
+    'Su montura en oro amarillo de 18 quilates complementa armoniosamente el verde de la piedra central y el brillo de los diamantes, dando como resultado una joya de estética femenina, sofisticada y atemporal.',
+    'Una pieza ideal para quienes aprecian los diseños clásicos de alta joyería y buscan una joya especial para celebrar momentos inolvidables.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo con halo de diamantes'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda'],
+    ['Forma', 'Redonda'],
+    ['Piedras complementarias', 'Diamantes naturales'],
+    ['Diseño', 'Halo circular de diamantes alrededor de la esmeralda'],
+    ['Estilo', 'Clásico, delicado y sofisticado']
+  ];
+})();
+
+/* Descripción y datos de CAPRI (anillo-oro-16) con el texto del cliente. "Acabado" llegó cortado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-16'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Entrelazado con Esmeraldas en Oro Amarillo 18K',
+    'Una joya de diseño contemporáneo donde las formas orgánicas del oro abrazan la belleza natural de las esmeraldas.',
+    'Este elegante anillo destaca por su composición de esmeraldas naturales de tonalidad verde, dispuestas en el centro de la pieza y enmarcadas por una montura de líneas envolventes que generan un atractivo juego de volúmenes y movimiento.',
+    'Elaborado en oro amarillo de 18 quilates, su diseño presenta bandas curvas que se entrelazan delicadamente alrededor de las piedras, creando una estructura fluida y armoniosa. El acabado pulido y brillante del oro aporta luminosidad y resalta el contraste con el intenso verde de las esmeraldas.',
+    'Una pieza de personalidad propia, que combina creatividad, elegancia y sofisticación, ideal para quienes buscan una joya diferente, con un diseño que se aleja de las formas tradicionales.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo de diseño entrelazado'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedras', 'Esmeraldas'],
+    ['Color', 'Verde'],
+    ['Diseño', 'Bandas envolventes y líneas orgánicas'],
+    ['Acabado', 'Oro pulido']
+  ];
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
