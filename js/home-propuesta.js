@@ -1190,11 +1190,21 @@ PRODUCTS.forEach(function (p) {
   var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
   if (!p) return;
   p.category = 'Joyería en Oro';
-  p.desc = 'Anillo Churumbela en oro blanco de 18 k, con hilera de diamantes de punto. Destaca su diseño la sencillez y el minimalismo.';
+  p.desc = [
+    'Anillo Churumbela de Diamantes en Oro Blanco 18K',
+    'La elegancia de la sencillez hecha joya.',
+    'Este delicado anillo tipo churumbela destaca por su diseño minimalista y atemporal, compuesto por una hilera continua de 16 diamantes naturales, cuidadosamente dispuestos para aportar destellos de luz y brillo en perfecta armonía.',
+    'Elaborado en oro blanco de 18 quilates, su diseño de líneas limpias realza la luminosidad de cada diamante y ofrece una estética refinada, ideal para quienes prefieren la belleza discreta y la sofisticación sin excesos.',
+    'Una joya versátil y llena de significado, perfecta para celebrar un compromiso, acompañar una alianza de matrimonio o conmemorar un aniversario especial.',
+    'LOS ANDES JOYERÍA | La belleza de los detalles que acompañan toda una vida.'
+  ].join('\n\n');
   p.specs = [
-    ['Material', 'Oro blanco de 18k'],
+    ['Tipo', 'Anillo churumbela'],
+    ['Material', 'Oro blanco de 18 quilates (18K)'],
     ['Piedras', '16 diamantes naturales'],
-    ['Tamaño de cada piedra', '1,43 mm'],
+    ['Tamaño de cada diamante', '1,43 mm'],
+    ['Diseño', 'Hilera de diamantes de estilo minimalista'],
+    ['Acabado', 'Elegante y refinado'],
     ['Ideal para', 'Compromiso, boda o aniversario']
   ];
 })();
