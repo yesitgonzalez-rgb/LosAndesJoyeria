@@ -1158,6 +1158,47 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* Descripción, datos y precio de PARÍS DORADO (anillo-oro-18) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-18'; });
+  if (!p) return;
+  p.price = '$5.800.000';
+  p.desc = [
+    'Anillo Esmeralda Colombiana con Diamantes Laterales en Oro Amarillo 18K',
+    'La belleza de una esmeralda excepcional, protagonista de un diseño elegante y armonioso.',
+    'Este refinado anillo luce una esmeralda natural colombiana de forma rectangular, de 5 × 6 mm, que destaca por su presencia y belleza en el centro de la composición. A cada lado, dos diamantes naturales de 5 puntos cada uno aportan destellos de luz y sofisticación, complementando delicadamente la piedra central sin restarle protagonismo.',
+    'Su montura en oro amarillo de 18 quilates presenta líneas limpias y equilibradas, logradas mediante un proceso de diseño 3D que permitió desarrollar una estructura precisa, sencilla y armónica.',
+    'Una pieza que combina tecnología, creatividad y maestría joyera, demostrando que la verdadera elegancia está en la belleza de los detalles.',
+    'LOS ANDES JOYERÍA | La belleza de lo excepcional, creada con maestría.'
+  ].join('\n\n');
+  p.availability = 'Pieza disponible en inventario';
+  p.specs = [
+    ['Tipo', 'Anillo con esmeralda y diamantes laterales'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Rectangular'],
+    ['Dimensiones de la esmeralda', '5 × 6 mm'],
+    ['Piedras laterales', 'Diamantes naturales'],
+    ['Peso de los diamantes', '5 puntos cada uno'],
+    ['Diseño', 'Desarrollo mediante tecnología 3D'],
+    ['Estilo', 'Elegante, minimalista y armónico']
+  ];
+})();
+
+/* Descripción de MAJESTIC (id 'queen') con el texto del cliente. Solo en la propuesta. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
+  if (!p) return;
+  p.category = 'Joyería en Oro';
+  p.desc = 'Anillo Churumbela en oro blanco de 18 k, con hilera de diamantes de punto. Destaca su diseño la sencillez y el minimalismo.';
+  p.specs = [
+    ['Material', 'Oro blanco de 18k'],
+    ['Piedras', '16 diamantes naturales'],
+    ['Tamaño de cada piedra', '1,43 mm'],
+    ['Ideal para', 'Compromiso, boda o aniversario']
+  ];
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
