@@ -82,3 +82,16 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 640px) {
   .la-xmas-flight.is-combo { width: 250px; }
 }
+
+/* Botón de música navideña, justo encima del botón de WhatsApp. */
+.la-xmas-music {
+  position: fixed; right: 22px; bottom: calc(var(--nav-h, 0px) + 82px); z-index: 120;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: #08412C; border: 1.5px solid rgba(207, 174, 104, .9);
+  box-shadow: 0 8px 20px rgba(8, 65, 44, .25);
+}
+.la-xmas-music svg { width: 22px; height: 22px; }
+.la-xmas-music[aria-pressed="true"] { background: #08412C; color: #F0D89F; }
+.la-xmas-music:focus-visible { outline: 3px solid #CFAE68; outline-offset: 3px; }
+@media (min-width: 768px) { .la-xmas-music { right: 32px; bottom: 96px; } }

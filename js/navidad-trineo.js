@@ -133,3 +133,80 @@
     }).observe(layer);
   }
 })();
+
+// Música navideña: "Jingle Bells" (J. Pierpont, 1857, dominio público) tocada con campanitas por Web Audio, sin archivos.
+// Solo suena cuando el visitante toca el botón (los navegadores no permiten sonido automático).
+(function () {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || document.querySelector('.la-xmas-music')) return;
+
+  var F = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+  // Notas y duración en tiempos.
+  var SONG = ('E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 ' +
+              'F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 ' +
+              'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 ' +
+              'F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4').split(' ');
+  var BEAT = 0.29;
+  var ctx = null, master = null, timer = null, playing = false;
+
+  function bell(freq, t, dur, vol) {
+    [[1, 1], [2, .35], [3, .12]].forEach(function (h) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq * h[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol * h[1], t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  function playSong() {
+    var t = ctx.currentTime + 0.08, start = t;
+    SONG.forEach(function (n) {
+      var len = parseFloat(n.slice(1)) * BEAT;
+      bell(F[n.charAt(0)], t, Math.max(len * 1.6, 0.35), 0.5);
+      bell(F[n.charAt(0)] / 2, t, len, 0.12);
+      t += len;
+    });
+    timer = setTimeout(playSong, (t - start + 1.2) * 1000);
+  }
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'la-xmas-music';
+
+  function paint() {
+    var label = playing ? 'Apagar la música navideña' : 'Escuchar música navideña';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.title = label;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>' +
+      (playing ? '' : '<path d="M3 3l18 18"/>') + '</svg>';
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+    if (ctx) { ctx.close(); ctx = null; }
+    paint();
+  }
+
+  btn.addEventListener('click', function () {
+    if (playing) { stop(); return; }
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0.22;
+    master.connect(ctx.destination);
+    playing = true;
+    paint();
+    playSong();
+  });
+  // Si el visitante cambia de pestaña, la música se apaga.
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) stop(); });
+
+  paint();
+  document.body.appendChild(btn);
+})();
