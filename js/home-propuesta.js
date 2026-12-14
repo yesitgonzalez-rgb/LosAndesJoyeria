@@ -495,7 +495,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'anillo-oro-10', slug: 'anillo-oro-10', name: 'Cleopatra', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-12', slug: 'anillo-oro-12', name: 'Catalina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Perla Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Perla Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-14', slug: 'anillo-oro-14', name: 'Firenze Royal', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-15', slug: 'anillo-oro-15', name: 'Amalia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-16', slug: 'anillo-oro-16', name: 'Capri', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
