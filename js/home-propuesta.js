@@ -495,11 +495,12 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'anillo-oro-10', slug: 'anillo-oro-10', name: 'Cleopatra', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-12', slug: 'anillo-oro-12', name: 'Catalina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Perla Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Brillo Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-14', slug: 'anillo-oro-14', name: 'Firenze Royal', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-15', slug: 'anillo-oro-15', name: 'Amalia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-16', slug: 'anillo-oro-16', name: 'Capri', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-oro-18', slug: 'anillo-oro-18', name: 'París Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
+  { id: 'anillo-oro-18', slug: 'anillo-oro-18', name: 'París Dorado', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-19', slug: 'anillo-oro-19', name: 'Anillo Esmeralda y Diamante', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Oro', price: 'Consultar precio',
@@ -976,7 +977,7 @@ tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorel
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
 tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata', 'anillo-hombre-rectangular-plata'], 'anillos-de-hombre', 'plata');
-tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18'], 'anillos-de-mujer', 'oro');
+tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18', 'anillo-oro-19'], 'anillos-de-mujer', 'oro');
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
 tagProducts(['latido-dije'], 'dijes-y-cadenas', 'oro');
@@ -1038,7 +1039,7 @@ var COLLECTION_HERO = {
    aún sin texto se listan aquí según la foto (esmeralda visible). Al completar una ficha con "esmeralda" ya no hace falta listarla. */
 var EMERALD_EXTRA_IDS = ['oval-halo-topos',
   'anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11',
-  'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18',
+  'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18', 'anillo-oro-19',
   'topos-oro-10', 'topos-oro-12', 'topos-oro-13', 'topos-oro-16',
   'topos-oro-17', 'topos-oro-20', 'topos-oro-21', 'topos-oro-22', 'topos-oro-23'];
 function hasEmerald(p) {
@@ -1385,7 +1386,7 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
-/* Descripción y datos de PERLA IMPERIAL (anillo-oro-13) con el texto del cliente. */
+/* Descripción y datos de BRILLO IMPERIAL (anillo-oro-13) con el texto del cliente. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-13'; });
   if (!p) return;
@@ -1476,6 +1477,30 @@ PRODUCTS.forEach(function (p) {
     ['Color', 'Verde'],
     ['Diseño', 'Bandas envolventes y líneas orgánicas'],
     ['Acabado', 'Oro pulido']
+  ];
+})();
+
+/* Descripción, datos y precio del anillo de la COLECCIÓN 19 (anillo-oro-19), con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-19'; });
+  if (!p) return;
+  p.price = '$4.990.000';
+  p.desc = [
+    'Anillo Esmeralda y Diamante – Diseño Geométrico en Oro Amarillo 18K',
+    'Una joya de diseño contemporáneo que rompe con las formas tradicionales y convierte la elegancia en una expresión de originalidad.',
+    'Este exclusivo anillo presenta una esmeralda central de forma cuadrada, cuidadosamente enmarcada en una montura de oro amarillo que realza su intenso color verde y su belleza natural. Como detalle complementario, incorpora un diamante natural en uno de sus extremos, aportando un delicado punto de luz y sofisticación.',
+    'Su diseño se distingue por una estructura geométrica asimétrica, con líneas angulares y espacios abiertos que generan un interesante juego visual de formas y volúmenes.',
+    'Elaborado en oro amarillo de 18 quilates, es una pieza que refleja creatividad, precisión y maestría joyera. Una propuesta diferente para quienes aprecian la joyería contemporánea y buscan diseños con personalidad propia.',
+    'LOS ANDES JOYERÍA | Diseños extraordinarios para personalidades únicas.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo de diseño geométrico'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda'],
+    ['Forma', 'Cuadrada'],
+    ['Piedra complementaria', 'Diamante'],
+    ['Diseño', 'Montura geométrica asimétrica con espacios abiertos'],
+    ['Estilo', 'Contemporáneo, arquitectónico y sofisticado']
   ];
 })();
 
