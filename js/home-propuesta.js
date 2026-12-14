@@ -1209,6 +1209,55 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* Descripción y datos de MONACO (anillo-oro-05) con el texto del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-05'; });
+  if (!p) return;
+  p.price = '$2.500.000';
+  p.desc = [
+    'Anillo Esmeralda Colombiana en Oro Amarillo 18K – Diseño de Pipos',
+    'La elegancia de la sencillez se convierte en una joya de sofisticación y distinción.',
+    'Este delicado anillo está elaborado en oro amarillo de 18 quilates y luce una hermosa esmeralda natural colombiana de forma redonda, protagonista de un diseño de pipos que aporta carácter, delicadeza y personalidad a la pieza.',
+    'Su estética limpia y equilibrada resalta la belleza natural de la esmeralda y la calidez del oro amarillo, creando una combinación atemporal para quienes aprecian la joyería fina y los diseños sutiles, sin excesos.',
+    'Una joya que demuestra que la verdadera sofisticación está en la sencillez de cada detalle.',
+    'LOS ANDES JOYERÍA | Elegancia auténtica en cada detalle.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo de esmeralda'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Redonda'],
+    ['Diseño', 'Montura tipo pipos'],
+    ['Estilo', 'Minimalista, elegante y sofisticado']
+  ];
+})();
+
+/* Descripción, datos y precio de GABRIELLE (anillo-oro-07). El cliente confirmó: un diamante baguette a cada lado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-07'; });
+  if (!p) return;
+  p.price = '$10.500.000';
+  p.desc = [
+    'Anillo Esmeralda Colombiana con Diamantes Baguette en Oro Amarillo 18K',
+    'El encanto del verde colombiano convertido en una joya de distinción.',
+    'Este elegante anillo luce una hermosa esmeralda natural colombiana de 5,5 × 5,5 mm, cuyo profundo tono verde evoca la riqueza y exuberancia de la naturaleza colombiana. Su belleza y presencia hacen de esta piedra el centro absoluto de atención.',
+    'A cada lado de la esmeralda se dispone un diamante natural talla baguette, que aporta destellos de luz y sofisticación, creando un equilibrio perfecto entre las piedras preciosas.',
+    'Su montura en oro amarillo de 18 quilates, elaborada por expertos joyeros, refleja la destreza artesanal y la precisión necesarias para lograr un diseño armonioso que realza la belleza de su piedra central.',
+    'Una pieza de joyería fina donde la elegancia, la tradición y la belleza natural se unen en perfecta armonía.',
+    'Este anillo está disponible para fabricación por encargo y podemos fabricarlo en la tonalidad que prefieras: oro rosado, amarillo o blanco.',
+    'LOS ANDES JOYERÍA | La esencia de Colombia, plasmada en joyas extraordinarias.'
+  ].join('\n\n');
+  p.specs = [
+    ['Tipo', 'Anillo con esmeralda y diamantes laterales'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Dimensiones', '5,5 × 5,5 mm'],
+    ['Tonalidad', 'Verde profundo'],
+    ['Piedras laterales', 'Dos diamantes naturales talla baguette (uno a cada lado)'],
+    ['Diseño', 'Montura de elaboración artesanal por expertos joyeros']
+  ];
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
