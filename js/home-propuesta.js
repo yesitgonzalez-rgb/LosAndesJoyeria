@@ -788,6 +788,9 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'prestige-plata'; });
   if (!p) return;
+  p.gallery = p.gallery.map(function (g) {
+    return /prestige-modelo/.test(g.src) ? { src: 'assets/images/products/prestige/prestige-modelo-v2.png', alt: g.alt } : g;
+  });
   p.desc = 'Un diseño que combina la belleza de las piedras naturales con el encanto de una composición inspirada en las estrellas. Este elegante anillo presenta una esmeralda natural colombiana en forma de lágrima, de 7,0 × 5,5 mm, cuyo tono verde oscuro aporta profundidad y personalidad. Su delicado halo en forma de estrella realza la presencia de la piedra central, creando una joya de carácter distintivo y brillo cautivador. Una pieza especial para quienes buscan elegancia con un toque de originalidad.';
   p.availability = 'Disponible en inventario';
   p.specs = [['Piedra central', 'Esmeralda natural colombiana'], ['Forma', 'Lágrima'], ['Color', 'Verde oscuro'], ['Dimensiones', '7,0 × 5,5 mm'], ['Diseño', 'Halo en estrella'], ['Material', 'Plata ley 925']];
