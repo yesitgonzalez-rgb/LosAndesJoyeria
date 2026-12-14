@@ -1389,6 +1389,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-13'; });
   if (!p) return;
+  p.price = '$5.280.000';
   p.desc = [
     'Anillo Esmeralda y Diamante – Diseño Geométrico en Oro Amarillo 18K',
     'Una joya de diseño contemporáneo que rompe con las formas tradicionales y convierte la elegancia en una expresión de originalidad.',
@@ -1412,6 +1413,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-14'; });
   if (!p) return;
+  p.price = '$6.000.000';
   p.desc = [
     'Anillo Esmeralda con Doble Hilera de Diamantes en Oro Amarillo 18K',
     'Una joya de extraordinaria elegancia, donde el intenso verde de la esmeralda se encuentra con el brillo luminoso de los diamantes.',
@@ -1435,6 +1437,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-15'; });
   if (!p) return;
+  p.price = '$2.600.000';
   p.desc = [
     'Anillo Esmeralda con Halo de Diamantes en Oro Amarillo 18K',
     'La elegancia clásica y el encanto de las piedras preciosas se encuentran en esta delicada creación de joyería fina.',
@@ -1458,6 +1461,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-16'; });
   if (!p) return;
+  p.price = '$3.390.000';
   p.desc = [
     'Anillo Entrelazado con Esmeraldas en Oro Amarillo 18K',
     'Una joya de diseño contemporáneo donde las formas orgánicas del oro abrazan la belleza natural de las esmeraldas.',
