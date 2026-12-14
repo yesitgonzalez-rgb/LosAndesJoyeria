@@ -493,7 +493,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'anillo-oro-08', slug: 'anillo-oro-08', name: 'Toscana Elite', material: 'Oro blanco de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-09', slug: 'anillo-oro-09', name: 'Emperatriz', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-10', slug: 'anillo-oro-10', name: 'Cleopatra', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro bicolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-oro-11', slug: 'anillo-oro-11', name: 'Arabella', material: 'Oro tricolor de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-12', slug: 'anillo-oro-12', name: 'Catalina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-13', slug: 'anillo-oro-13', name: 'Perla Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-oro-14', slug: 'anillo-oro-14', name: 'Firenze Royal', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
@@ -1344,19 +1344,19 @@ PRODUCTS.forEach(function (p) {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-11'; });
   if (!p) return;
   p.desc = [
-    'Anillo Bicolor con Esmeralda Colombiana en Oro Amarillo y Oro Blanco 18K',
+    'Anillo Tricolor con Esmeralda Colombiana en Oro Amarillo, Blanco y Rosado 18K',
     'La elegancia del diseño contemporáneo se encuentra con la belleza natural de la esmeralda colombiana.',
-    'Este exclusivo anillo destaca por su hermosa esmeralda natural colombiana, protagonista de una montura que combina armoniosamente oro amarillo y oro blanco de 18 quilates.',
-    'Su diseño se distingue por el entrecruzamiento de sus bandas, que generan un atractivo juego de líneas y volúmenes. La combinación de ambos tonos de oro aporta contraste, dinamismo y sofisticación, mientras que la esmeralda central añade un intenso acento de color y luminosidad.',
+    'Este exclusivo anillo destaca por su hermosa esmeralda natural colombiana, protagonista de una montura que combina armoniosamente oro amarillo, oro blanco y oro rosado de 18 quilates.',
+    'Su diseño se distingue por el entrecruzamiento de sus bandas, que generan un atractivo juego de líneas y volúmenes. La combinación de los tres tonos de oro aporta contraste, dinamismo y sofisticación, mientras que la esmeralda central añade un intenso acento de color y luminosidad.',
     'Una pieza de diseño distintivo, elaborada para quienes aprecian la creatividad en la joyería fina y buscan una joya diferente, elegante y con personalidad.',
-    'LOS ANDES JOYERÍA | Dos tonalidades de oro, una sola expresión de elegancia.'
+    'LOS ANDES JOYERÍA | Tres tonalidades de oro, una sola expresión de elegancia.'
   ].join('\n\n');
   p.specs = [
-    ['Tipo', 'Anillo bicolor con esmeralda'],
-    ['Material', 'Oro amarillo y oro blanco de 18 quilates (18K)'],
+    ['Tipo', 'Anillo tricolor con esmeralda'],
+    ['Material', 'Oro amarillo, blanco y rosado de 18 quilates (18K)'],
     ['Piedra central', 'Esmeralda natural colombiana'],
     ['Engaste', 'Montura de uñas'],
-    ['Diseño', 'Bandas entrecruzadas en dos tonos de oro'],
+    ['Diseño', 'Bandas entrecruzadas en tres tonos de oro'],
     ['Estilo', 'Contemporáneo, elegante y sofisticado']
   ];
 })();
