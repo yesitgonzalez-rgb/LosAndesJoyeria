@@ -441,7 +441,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'topos-oro-09', slug: 'topos-oro-09', name: 'Oriana', material: 'Oro blanco de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
     price: '$3.300.000', availability: 'Disponible en inventario',
     desc: 'El brillo eterno de los diamantes naturales. Los diamantes siempre te harán quedar bien en cualquier ocasión. Su discreción y serenidad aportan carácter y sofisticación instantánea a todos tus outfits, convirtiéndolos en la pieza definitiva para elevar tu estilo diario o complementar un look de gala. Un clásico infaltable, versátil y hecho para durar toda la vida.',
-    specs: [['Gemas', 'Diamantes naturales de mina'], ['Peso y medida', '0,36 ct en total en el par (4 mm cada topo)'], ['Montura', 'Oro blanco macizo de 18 quilates (100% garantizado), diseñada para resaltar al máximo la luz de cada piedra']] },
+    specs: [['Gemas', 'Diamantes de mina'], ['Peso y medida', '0,36 ct en total en el par (4 mm cada topo)'], ['Montura', 'Oro blanco macizo de 18 quilates (100% garantizado), diseñada para resaltar al máximo la luz de cada piedra']] },
   { id: 'topos-oro-10', slug: 'topos-oro-10', name: 'Zafira', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'],
     price: '$1.800.000', availability: 'Disponible en inventario',
     desc: 'La belleza de las esmeraldas colombianas se expresa en estos delicados topos solitarios, protagonistas de un diseño clásico y lleno de distinción. Sus esmeraldas naturales de 2.0 mm cautivan con su hermoso tono verde brillante, realzado por un engaste tipo chatón de cuatro garras en oro de 18k. Su sistema de cierre de seguridad en rosca ofrece mayor tranquilidad y comodidad. Una joya sutil y refinada que aporta un destello de elegancia en cada ocasión.',
@@ -1295,6 +1295,7 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-09'; });
   if (!p) return;
+  p.price = '$4.780.000';
   p.desc = [
     'Anillo Solitario con Diamantes Laterales en Oro Amarillo 18K',
     'La elegancia de la sencillez y el encanto de las piedras preciosas se unen en esta distinguida pieza de joyería fina.',
@@ -1313,26 +1314,27 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
-/* Descripción y datos de CLEOPATRA (anillo-oro-10) con el texto del cliente. */
+/* Descripción, datos y precio de CLEOPATRA (anillo-oro-10). El cliente corrigió: las piedras del halo son circonitas. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-10'; });
   if (!p) return;
+  p.price = '$4.500.000';
   p.desc = [
-    'Anillo Esmeralda Colombiana con Halo de Diamantes en Oro Amarillo 18K',
-    'Una joya que combina la intensidad del verde colombiano con el brillo y la sofisticación de los diamantes.',
+    'Anillo de Oro con Esmeralda Colombiana y Halo de Circonitas en Oro Amarillo 18K',
+    'Una joya que combina la intensidad del verde colombiano con el brillo y la sofisticación de las circonitas.',
     'Este elegante anillo luce una hermosa esmeralda natural colombiana de forma rectangular, protagonista de una montura diseñada para destacar su color, luminosidad y belleza natural.',
-    'Alrededor de la piedra central, un delicado halo de diamantes naturales enmarca la esmeralda, creando un contraste luminoso que realza su presencia y aporta un brillo extraordinario al conjunto.',
-    'Su montura en oro amarillo de 18 quilates complementa la intensidad del verde, aportando calidez y distinción. Cada detalle de su diseño busca una composición equilibrada, donde la piedra central y el resplandor de los diamantes se integran en perfecta armonía.',
+    'Alrededor de la piedra central, un delicado halo de circonitas enmarca la esmeralda, creando un contraste luminoso que realza su presencia y aporta un brillo extraordinario al conjunto.',
+    'Su montura en oro amarillo de 18 quilates complementa la intensidad del verde, aportando calidez y distinción. Cada detalle de su diseño busca una composición equilibrada, donde la piedra central y el resplandor de las circonitas se integran en perfecta armonía.',
     'Una pieza de joyería fina para quienes aprecian la elegancia clásica, la belleza de las gemas naturales y los diseños que trascienden las tendencias.',
     'LOS ANDES JOYERÍA | El esplendor de las piedras preciosas, convertido en arte.'
   ].join('\n\n');
   p.specs = [
-    ['Tipo', 'Anillo con halo de diamantes'],
+    ['Tipo', 'Anillo con halo de circonitas'],
     ['Material', 'Oro amarillo de 18 quilates (18K)'],
     ['Piedra central', 'Esmeralda natural colombiana'],
     ['Forma', 'Rectangular'],
-    ['Piedras complementarias', 'Diamantes naturales'],
-    ['Diseño', 'Halo de diamantes alrededor de la esmeralda'],
+    ['Piedras complementarias', 'Circonitas'],
+    ['Diseño', 'Halo de circonitas alrededor de la esmeralda'],
     ['Estilo', 'Clásico, elegante y sofisticado']
   ];
 })();
