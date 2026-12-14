@@ -383,3 +383,5 @@ body.cart-open { overflow: hidden; }
 .gold-slider.is-home .gs-arrow { top: calc(50% - 14px); }
 
 .home-video-frame.section-video { width: min(100%, 860px); margin: 8px auto 26px; }
+/* Descripciones con párrafos separados en la ficha. */
+#pd-desc { white-space: pre-line; }

@@ -1084,6 +1084,54 @@ PRODUCTS.forEach(function (p) {
   p.img = fix(p.img);
 })();
 
+/* Descripción y datos de VICTORIA actualizados con el texto del cliente. Solo en la propuesta (js/app.js no se toca). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'victoria'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Esmeralda Colombiana 5 × 5 mm en Oro Amarillo 18K',
+    'Una joya que celebra la belleza y el carácter incomparable de la esmeralda colombiana. Su piedra central natural, de talla cuadrada de 5 × 5 mm, destaca por su excelente brillo y tonalidad verde, convirtiéndose en el centro de todas las miradas.',
+    'Su diseño se complementa con diamantes naturales de talla baguette, dispuestos lateralmente en elegante degradé, creando una composición armoniosa que realza la luminosidad de la esmeralda.',
+    'Elaborado en oro amarillo de 18 quilates, este anillo combina sofisticación, distinción y una estética atemporal. Una pieza especial para quienes aprecian la autenticidad de las piedras preciosas y la excelencia en la joyería fina.'
+  ].join('\n\n');
+  p.availability = 'Disponible en inventario';
+  p.specs = [
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Cuadrada'],
+    ['Dimensiones de la esmeralda', '5 × 5 mm'],
+    ['Piedras laterales', 'Diamantes naturales talla baguette'],
+    ['Engaste', 'Diseño con composición lateral en degradé'],
+    ['Garantía', 'Garantía de la joya']
+  ];
+})();
+
+/* Descripción y datos de MAGNIFIQUE actualizados con el texto del cliente. Solo en la propuesta. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'magnifique'; });
+  if (!p) return;
+  p.desc = [
+    'Anillo Solitario Esmeralda Colombiana en Oro Amarillo 18K',
+    'Una joya que simboliza el amor, el compromiso y las promesas para toda la vida.',
+    'Este elegante anillo tipo solitario luce una hermosa esmeralda natural colombiana de forma redonda, con un tamaño de 5,5 mm, reconocida por su excelente brillo y su profundo e intenso tono verde. Su diseño permite que la piedra central sea la protagonista, resaltando su belleza natural y su luminosidad.',
+    'Elaborado en oro amarillo de 18 quilates, presenta una montura especial de estilo solitario, ideal para quienes buscan una pieza sofisticada, delicada y llena de significado.',
+    'Una elección especial para una pedida de mano, compromiso o aniversario, donde cada detalle representa un sentimiento que perdura en el tiempo.',
+    'Los Andes Joyería | El comienzo de una historia merece una joya extraordinaria.'
+  ].join('\n\n');
+  p.availability = 'Pieza disponible en inventario';
+  p.specs = [
+    ['Tipo', 'Anillo solitario'],
+    ['Material', 'Oro amarillo de 18 quilates (18K)'],
+    ['Piedra central', 'Esmeralda natural colombiana'],
+    ['Forma', 'Redonda'],
+    ['Dimensiones de la piedra', '5,5 mm'],
+    ['Tonalidad', 'Verde profundo'],
+    ['Brillo', 'Excelente brillo y luminosidad'],
+    ['Garantía', 'Garantía de la joya'],
+    ['Especial para', 'Pedida de mano, compromiso o aniversario']
+  ];
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
