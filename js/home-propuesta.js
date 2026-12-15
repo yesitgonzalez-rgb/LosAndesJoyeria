@@ -614,7 +614,11 @@ PRODUCTS.push({
   id: 'dafne-plata', name: 'Dafne', category: 'Anillos de Mujer en Plata', price: '$550.000',
   desc: 'Una joya delicada que destaca por la belleza y luminosidad de siete esmeraldas naturales, cuidadosamente dispuestas en una elegante silueta tipo churumbela. Sus pequeños destellos verdes crean una composición armoniosa y llena de encanto, ideal para quienes aprecian los diseños sutiles con un significado especial. Una pieza versátil que aporta un toque de distinción y elegancia a cualquier momento.',
   img: 'assets/images/products/dafne-plata/dafne-plata-portada.png',
-  gallery: dijeGallery('dafne-plata', 'Dafne', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/dafne-plata/dafne-plata-portada.png', alt: 'Anillo Dafne, vista frontal' },
+    { src: 'assets/images/products/dafne-plata/dafne-plata-angulo.png', alt: 'Anillo Dafne, vista en ángulo' },
+    { src: 'assets/images/products/dafne-plata/dafne-plata-modelo.png', alt: 'Anillo Dafne lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeraldas naturales'], ['Cantidad', 'Siete esmeraldas'], ['Tamaño de cada piedra', '1,1 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Tipo churumbela']]
 });
 PRODUCTS.push({
@@ -628,56 +632,88 @@ PRODUCTS.push({
   id: 'aurel-plata', name: 'Aurel', category: 'Anillos de Mujer en Plata', price: '$290.000',
   desc: 'Una joya de diseño contemporáneo que destaca por su delicadeza y originalidad. Este anillo abierto incorpora una hermosa esmeralda natural de 4 mm, cuyo cautivador tono verde aporta un toque de frescura y distinción. Su diseño abierto crea una silueta moderna y ligera, ideal para quienes buscan expresar su estilo con elegancia y personalidad. Una pieza versátil que convierte cada detalle en un motivo para brillar.',
   img: 'assets/images/products/aurel-plata/aurel-plata-portada.png',
-  gallery: dijeGallery('aurel-plata', 'Aurel', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/aurel-plata/aurel-plata-portada.png', alt: 'Anillo Aurel, vista frontal' },
+    { src: 'assets/images/products/aurel-plata/aurel-plata-angulo.png', alt: 'Anillo Aurel, vista en ángulo' },
+    { src: 'assets/images/products/aurel-plata/aurel-plata-modelo.png', alt: 'Anillo Aurel lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeralda natural'], ['Dimensiones de la piedra', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Anillo abierto']]
 });
 PRODUCTS.push({
   id: 'fiorella-plata', name: 'Fiorella', category: 'Anillos de Mujer en Plata', price: '$270.000',
   desc: 'La delicadeza de la naturaleza se convierte en joya en este encantador anillo inspirado en la belleza de una flor. Su diseño incorpora una esmeralda natural de 2 mm, acompañada de circonitas que aportan destellos luminosos y realzan los detalles de su composición floral. Una pieza romántica y femenina que transmite frescura, encanto y elegancia, perfecta para quienes encuentran en las pequeñas cosas la belleza más especial.',
   img: 'assets/images/products/fiorella-plata/fiorella-plata-portada.png',
-  gallery: dijeGallery('fiorella-plata', 'Fiorella', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/fiorella-plata/fiorella-plata-portada.png', alt: 'Anillo Fiorella, vista frontal' },
+    { src: 'assets/images/products/fiorella-plata/fiorella-plata-angulo.png', alt: 'Anillo Fiorella, vista en ángulo' },
+    { src: 'assets/images/products/fiorella-plata/fiorella-plata-modelo.png', alt: 'Anillo Fiorella lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra central', 'Esmeralda natural'], ['Dimensiones de la esmeralda', '2 mm'], ['Adornos', 'Circonitas'], ['Material', 'Plata ley 925'], ['Diseño', 'Inspiración floral']]
 });
 PRODUCTS.push({
   id: 'nacar-plata', name: 'Nácar', category: 'Anillos de Mujer en Plata', price: '$320.000',
   desc: 'La elegancia de las formas clásicas se encuentra con la belleza natural de esta delicada esmeralda rectangular. Su corte de 5 x 3.5 mm permite apreciar la profundidad de su cautivador tono verde, convirtiéndola en el centro de atención de un diseño sobrio y sofisticado. Montada en plata ley 925, esta pieza refleja distinción y buen gusto. Una joya especial para quienes prefieren la elegancia que perdura más allá de las tendencias.',
   img: 'assets/images/products/nacar-plata/nacar-plata-portada.png',
-  gallery: dijeGallery('nacar-plata', 'Nácar', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/nacar-plata/nacar-plata-portada.png', alt: 'Anillo Nácar, vista frontal' },
+    { src: 'assets/images/products/nacar-plata/nacar-plata-angulo.png', alt: 'Anillo Nácar, vista en ángulo' },
+    { src: 'assets/images/products/nacar-plata/nacar-plata-modelo.png', alt: 'Anillo Nácar lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeralda natural'], ['Corte', 'Rectangular'], ['Dimensiones', '5 x 3,5 mm'], ['Material', 'Plata ley 925']]
 });
 PRODUCTS.push({
   id: 'azahara-plata', name: 'Azahara', category: 'Anillos de Mujer en Plata', price: '$330.000',
   desc: 'Un símbolo de amor y conexión que cobra vida en una joya llena de significado. Este delicado anillo presenta una esmeralda natural colombiana de forma ovalada, de 4 mm, integrada en un diseño infinito que representa los vínculos eternos y los momentos que permanecen en el corazón. Elaborado en plata ley 925, combina simbolismo, belleza y elegancia en una pieza especial para llevar siempre cerca.',
-  img: 'assets/images/products/azahara-plata/azahara-plata-portada.png',
-  gallery: dijeGallery('azahara-plata', 'Azahara', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  img: 'assets/images/products/azahara-plata/azahara-plata-portada-v2.png',
+  gallery: [
+    { src: 'assets/images/products/azahara-plata/azahara-plata-portada-v2.png', alt: 'Anillo Azahara' },
+    { src: 'assets/images/products/azahara-plata/azahara-plata-frontal.png', alt: 'Anillo Azahara, vista frontal' },
+    { src: 'assets/images/products/azahara-plata/azahara-plata-modelo-v2.png', alt: 'Anillo Azahara lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeralda natural colombiana'], ['Forma', 'Ovalada'], ['Dimensiones de la piedra', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Símbolo de infinito']]
 });
 PRODUCTS.push({
   id: 'liora-plata', name: 'Liora', category: 'Anillos de Mujer en Plata', price: '$580.000',
   desc: 'Una composición delicada donde el color y la luz se unen en perfecta armonía. Este anillo tipo churumbela combina tres esmeraldas naturales de 1.8 mm con circonitas blancas intercaladas, creando un juego de destellos que realza la belleza de cada piedra. Su acabado con baño de rodio en efecto oro blanco aporta una apariencia refinada y luminosa. Una joya elegante y versátil, ideal para celebrar momentos especiales o añadir un toque de distinción a cada día.',
   img: 'assets/images/products/liora-plata/liora-plata-portada.png',
-  gallery: dijeGallery('liora-plata', 'Liora', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/liora-plata/liora-plata-portada.png', alt: 'Anillo Liora, vista frontal' },
+    { src: 'assets/images/products/liora-plata/liora-plata-angulo.png', alt: 'Anillo Liora, vista en ángulo' },
+    { src: 'assets/images/products/liora-plata/liora-plata-modelo.png', alt: 'Anillo Liora lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedras principales', 'Tres esmeraldas naturales'], ['Dimensiones', '1,8 mm cada una'], ['Piedras complementarias', 'Circonitas blancas'], ['Material', 'Plata ley 925'], ['Acabado', 'Baño de rodio, efecto oro blanco'], ['Diseño', 'Tipo churumbela']]
 });
 PRODUCTS.push({
   id: 'calista-plata', name: 'Calista', category: 'Anillos de Mujer en Plata', price: '$290.000',
   desc: 'Tres momentos, un solo sentimiento. Este elegante anillo de tres piedras tiene como protagonista una hermosa esmeralda natural de corte redondo de 4.5 mm, acompañada por un diseño que aporta equilibrio y armonía a la pieza. Su composición evoca la conexión entre pasado, presente y futuro, convirtiéndolo en una joya cargada de simbolismo y belleza. Elaborado en plata ley 925, es una expresión delicada de elegancia y distinción.',
   img: 'assets/images/products/calista-plata/calista-plata-portada.png',
-  gallery: dijeGallery('calista-plata', 'Calista', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/calista-plata/calista-plata-portada.png', alt: 'Anillo Calista, vista frontal' },
+    { src: 'assets/images/products/calista-plata/calista-plata-angulo.png', alt: 'Anillo Calista, vista en ángulo' },
+    { src: 'assets/images/products/calista-plata/calista-plata-modelo.png', alt: 'Anillo Calista lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeralda natural'], ['Forma', 'Redonda'], ['Dimensiones', '4,5 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Tres piedras']]
 });
 PRODUCTS.push({
   id: 'serena-plata', name: 'Serena', category: 'Anillos de Mujer en Plata', price: 'Consultar precio',
   desc: 'Una joya que expresa la belleza de los sentimientos a través de un diseño lleno de encanto. Este delicado anillo en forma de corazón incorpora una esmeralda natural colombiana de corte redondo de 4 mm, cuyo cautivador tono verde aporta frescura y luminosidad a la pieza. Elaborado en plata ley 925, combina romanticismo y sofisticación en un diseño especial que simboliza el amor, la conexión y los recuerdos que perduran.',
   img: 'assets/images/products/serena-plata/serena-plata-portada.png',
-  gallery: dijeGallery('serena-plata', 'Serena', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/serena-plata/serena-plata-portada.png', alt: 'Anillo Serena, vista frontal' },
+    { src: 'assets/images/products/serena-plata/serena-plata-angulo.png', alt: 'Anillo Serena, vista en ángulo' },
+    { src: 'assets/images/products/serena-plata/serena-plata-modelo.png', alt: 'Anillo Serena lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra', 'Esmeralda natural colombiana'], ['Forma', 'Redonda'], ['Dimensiones', '4 mm'], ['Material', 'Plata ley 925'], ['Diseño', 'Corazón']]
 });
 PRODUCTS.push({
   id: 'nerea-plata', name: 'Nerea', category: 'Anillos de Mujer en Plata', price: '$190.000',
   desc: 'Anillo doble halo con esmeralda central de 3 mm, en plata ley 925.',
   img: 'assets/images/products/nerea-plata/nerea-plata-portada.png',
-  gallery: dijeGallery('nerea-plata', 'Nerea', ['portada', 'modelo'], 'Anillo'),
+  gallery: [
+    { src: 'assets/images/products/nerea-plata/nerea-plata-portada.png', alt: 'Anillo Nerea, vista frontal' },
+    { src: 'assets/images/products/nerea-plata/nerea-plata-angulo.png', alt: 'Anillo Nerea, vista en ángulo' },
+    { src: 'assets/images/products/nerea-plata/nerea-plata-modelo.png', alt: 'Anillo Nerea lucido por la modelo' }
+  ],
   specs: [['Diseño', 'Doble halo'], ['Esmeralda central', '3 mm'], ['Material', 'Plata ley 925']]
 });
 PRODUCTS.push({
@@ -869,6 +905,8 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['anillo-halo-esmeralda-plata'], 'anillos-de-mujer', 'plata');
+/* El cliente indica que el anillo de halo no aplica: se retira de la propuesta. Para recuperarlo, borrar esta línea. */
+PRODUCTS.splice(PRODUCTS.findIndex(function (x) { return x.id === 'anillo-halo-esmeralda-plata'; }), 1);
 /* Piezas de DICIEMBRE 2 y Anillos de Mujer 5: sin datos comerciales, nombres PROVISIONALES. */
 PRODUCTS.push({
   id: 'topos-cruzados-esmeralda-oro', name: 'Topos Cruzados con Esmeralda (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
@@ -1507,12 +1545,22 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* PROMESA: nueva toma frontal del cliente para la portada (archivo nuevo; index conserva la suya). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'promesa-plata'; });
+  if (!p || !p.gallery) return;
+  var base = 'assets/images/products/promesa/';
+  p.gallery = p.gallery.map(function (g) {
+    return g.src === base + 'promesa-angulo-1.png' ? Object.assign({}, g, { src: base + 'promesa-frontal.png' }) : g;
+  });
+})();
+
 /* Portada de frente. Estas piezas también aparecen en index.html (con las mismas fotos), así que sus archivos
    no se tocan: aquí, solo en la propuesta, la tarjeta y la primera foto de la ficha pasan a la toma frontal. */
 [['victoria', 'victoria-gallery/victoria-principal.png'],
  ['destello-plata', 'destello/destello-angulo-1.png'],
  ['eternidad-plata', 'eternidad/eternidad-angulo-2.png'],
- ['promesa-plata', 'promesa/promesa-angulo-1.png'],
+ ['promesa-plata', 'promesa/promesa-frontal.png'],
  ['silueta-plata', 'silueta/silueta-angulo-1.png']
 ].forEach(function (f) {
   var p = PRODUCTS.find(function (x) { return x.id === f[0]; });
@@ -1532,14 +1580,26 @@ PRODUCTS.forEach(function (p) {
   p.img = src;
 });
 
+/* MAJESTIC: primera foto = majestic-1 con 18K grabado por dentro (pedido del cliente); las demás le siguen.
+   La ficha usa MAJESTIC_GALLERY (app.js), así que se reordena esa lista, solo en la propuesta. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
+  var base = 'assets/images/products/majestic/';
+  var i = MAJESTIC_GALLERY.findIndex(function (x) { return x.src === base + 'majestic-1.png'; });
+  if (!p || i < 0) return;
+  MAJESTIC_GALLERY.splice(i, 1);
+  MAJESTIC_GALLERY.unshift({ src: base + 'majestic-1-marca.png', alt: 'Anillo Majestic, vista lateral con marca 18K' });
+  p.img = base + 'majestic-1-marca.png';
+})();
+
 /* Marca 18K / S925 (pedido del cliente): en un solo foto por anillo se usa la copia "-marca".
    Las fotos originales y app.js (compartido con index) no se tocan. Para quitar una marca, borrar su línea. */
 (function () {
   var base = 'assets/images/products/';
   var marcadas = [
+    'anillo-oro-08/anillo-oro-08-portada.png',
     'victoria-gallery/victoria-principal.png',
-    'signature/signature-angulo-1.png',
-    'majestic/majestic-portada.png',
+    'signature/signature-angulo-2.png',
     'isabella/isabella-angulo-2.png',
     'destello/destello-portada.png',
     'silueta/silueta-portada.png',
@@ -1548,7 +1608,7 @@ PRODUCTS.forEach(function (p) {
     'ondina/ondina-portada.png',
     'solenne/solenne-portada.png',
     'amoria/amoria-portada.png',
-    'promesa/promesa-angulo-1.png',
+    'promesa/promesa-frontal.png',
     'anillo-hombre-zafiro-plata/anillo-hombre-zafiro-plata-angulo-1.png',
     'anillo-hombre-rectangular-plata/anillo-hombre-rectangular-plata-portada.png',
     'elara-plata/elara-plata-portada.png',
