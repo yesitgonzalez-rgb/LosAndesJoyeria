@@ -1611,12 +1611,12 @@ PRODUCTS.forEach(function (p) {
   p.img = src;
 })();
 
-/* Frase de firma del cliente en todos los anillos de plata: cierra la descripción, justo antes de "Disponible en inventario". */
+/* Frase de firma del cliente en todas las piezas de oro y plata: cierra la descripción, justo antes de "Disponible en inventario". */
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
-  if (!m || m.material !== 'plata' || !/^anillos-de-/.test(m.tipo)) return;
+  if (!m || !/oro|plata/.test(String(m.material))) return;
   var firma = 'LOS ANDES JOYERÍA | Elegancia auténtica en cada detalle.';
-  p.desc = p.desc ? p.desc + '\n\n' + firma : firma;
+  if (String(p.desc || '').indexOf(firma) < 0) p.desc = p.desc ? p.desc + '\n\n' + firma : firma;
 });
 
 /* Marca 18K / S925 (pedido del cliente): en un solo foto por anillo se usa la copia "-marca".
