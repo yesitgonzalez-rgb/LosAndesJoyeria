@@ -513,9 +513,11 @@ function dijeGallery(slug, label, shots, kind) {
 
 /* ---------- Anillos de hombre en plata (2 piezas). Fichas provisionales: nombre, precio y textos por confirmar con el cliente. ---------- */
 [
-  { id: 'anillo-hombre-esmeralda-plata', slug: 'anillo-hombre-esmeralda-plata', name: 'Anillo Hombre con Esmeralda (provisional)', material: 'Plata 925', shots: ['portada'] },
-  { id: 'anillo-hombre-zafiro-plata', slug: 'anillo-hombre-zafiro-plata', name: 'Anillo Hombre con Zafiro Azul (provisional)', material: 'Plata', shots: ['portada', 'angulo-1', 'angulo-2'] },
-  { id: 'anillo-hombre-rectangular-plata', slug: 'anillo-hombre-rectangular-plata', name: 'Anillo Hombre con Esmeralda Rectangular (provisional)', material: 'Plata', shots: ['portada', 'modelo'] }
+  { id: 'anillo-hombre-esmeralda-plata', slug: 'anillo-hombre-esmeralda-plata', name: 'Anillo Hombre con Esmeralda (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'anillo-hombre-zafiro-plata', slug: 'anillo-hombre-zafiro-plata', name: 'Anillo Hombre con Zafiro Azul (provisional)', material: 'Plata', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-hombre-rectangular-plata', slug: 'anillo-hombre-rectangular-plata', name: 'Anillo Hombre con Esmeralda Rectangular (provisional)', material: 'Plata', shots: ['portada', 'modelo'] },
+  { id: 'anillo-hombre-ovalo-plata', slug: 'anillo-hombre-ovalo-plata', name: 'Anillo Hombre con Esmeralda Ovalada (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'anillo-hombre-baguette-plata', slug: 'anillo-hombre-baguette-plata', name: 'Anillo Hombre con Esmeralda Baguette (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3'] }
 ].forEach(function (d) {
   PRODUCTS.push({
     id: d.id, name: d.name, category: 'Joyería en Plata', price: 'Consultar precio',
@@ -1025,7 +1027,7 @@ tagProducts(['anillo-esmeralda-rectangular-pave-plata'], 'anillos-de-mujer', 'pl
 tagProducts(['elara-plata', 'dafne-plata', 'siena-plata', 'aurel-plata', 'fiorella-plata', 'nacar-plata', 'azahara-plata', 'liora-plata', 'calista-plata', 'serena-plata', 'nerea-plata', 'kiara-plata'], 'anillos-de-mujer', 'plata');
 tagProducts(['victoria', 'magnifique', 'signature', 'queen'], 'anillos-de-mujer', 'oro');
 tagProducts(['pulsera-halos-esmeraldas', 'pulsera-flor-esmeralda', 'pulsera-gota-esmeralda', 'pulsera-ovalo-halo-esmeralda', 'pulsera-estrella-esmeralda', 'pulsera-pera-halo-esmeralda', 'pulsera-flor-verde-esmeralda'], 'pulseras', 'plata');
-tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata', 'anillo-hombre-rectangular-plata'], 'anillos-de-hombre', 'plata');
+tagProducts(['anillo-hombre-esmeralda-plata', 'anillo-hombre-zafiro-plata', 'anillo-hombre-rectangular-plata', 'anillo-hombre-ovalo-plata', 'anillo-hombre-baguette-plata'], 'anillos-de-hombre', 'plata');
 tagProducts(['anillo-oro-05', 'anillo-oro-07', 'anillo-oro-08', 'anillo-oro-09', 'anillo-oro-10', 'anillo-oro-11', 'anillo-oro-12', 'anillo-oro-13', 'anillo-oro-14', 'anillo-oro-15', 'anillo-oro-16', 'anillo-oro-18', 'anillo-oro-19'], 'anillos-de-mujer', 'oro');
 tagProducts(['eternidad-plata'], 'argollas', ['oro', 'plata']);
 tagProducts(['evora-dije'], 'dijes-y-cadenas', 'platino');
@@ -1638,6 +1640,7 @@ PRODUCTS.forEach(function (p) {
     'promesa/promesa-frontal.png',
     'anillo-hombre-zafiro-plata/anillo-hombre-zafiro-plata-angulo-1.png',
     'anillo-hombre-rectangular-plata/anillo-hombre-rectangular-plata-portada.png',
+    'anillo-hombre-ovalo-plata/anillo-hombre-ovalo-plata-angulo-1.png',
     'elara-plata/elara-plata-portada.png',
     'fiorella-plata/fiorella-plata-portada.png',
     'nacar-plata/nacar-plata-portada.png',
