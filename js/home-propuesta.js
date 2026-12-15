@@ -1532,6 +1532,52 @@ PRODUCTS.forEach(function (p) {
   p.img = src;
 });
 
+/* Marca 18K / S925 (pedido del cliente): en un solo foto por anillo se usa la copia "-marca".
+   Las fotos originales y app.js (compartido con index) no se tocan. Para quitar una marca, borrar su línea. */
+(function () {
+  var base = 'assets/images/products/';
+  var marcadas = [
+    'victoria-gallery/victoria-principal.png',
+    'signature/signature-angulo-1.png',
+    'majestic/majestic-portada.png',
+    'isabella/isabella-angulo-2.png',
+    'destello/destello-portada.png',
+    'silueta/silueta-portada.png',
+    'esencia/esencia-portada.png',
+    'armonia/armonia-portada.png',
+    'ondina/ondina-portada.png',
+    'solenne/solenne-portada.png',
+    'amoria/amoria-portada.png',
+    'promesa/promesa-angulo-1.png',
+    'anillo-hombre-zafiro-plata/anillo-hombre-zafiro-plata-angulo-1.png',
+    'anillo-hombre-rectangular-plata/anillo-hombre-rectangular-plata-portada.png',
+    'elara-plata/elara-plata-portada.png',
+    'fiorella-plata/fiorella-plata-portada.png',
+    'nacar-plata/nacar-plata-portada.png',
+    'anillo-solitario-esmeralda-oval-plata/anillo-solitario-esmeralda-oval-plata-portada.png',
+    'anillo-solitario-esmeralda-gota-plata/anillo-solitario-esmeralda-gota-plata-portada.png',
+    'anillo-esmeralda-rectangular-pave-plata/anillo-esmeralda-rectangular-pave-plata-portada.png',
+    'anillo-oro-07/anillo-oro-07-angulo-2.png',
+    'anillo-oro-09/anillo-oro-09-angulo-2.png',
+    'anillo-oro-10/anillo-oro-10-angulo-1.png',
+    'anillo-oro-12/anillo-oro-12-portada.png',
+    'anillo-oro-13/anillo-oro-13-portada.png',
+    'anillo-oro-14/anillo-oro-14-portada.png',
+    'anillo-oro-15/anillo-oro-15-portada.png',
+    'anillo-oro-16/anillo-oro-16-angulo-2.png',
+    'anillo-oro-18/anillo-oro-18-angulo-2.png',
+    'anillo-oro-19/anillo-oro-19-portada.png'
+  ];
+  var mapa = {};
+  marcadas.forEach(function (f) { mapa[base + f] = base + f.replace(/\.png$/, '-marca.png'); });
+  PRODUCTS.forEach(function (p) {
+    if (mapa[p.img]) p.img = mapa[p.img];
+    if (p.gallery) p.gallery = p.gallery.map(function (g) {
+      return mapa[g.src] ? Object.assign({}, g, { src: mapa[g.src] }) : g;
+    });
+  });
+})();
+
 /* Cabecera de categoría (banner + texto de entrada). 'banner' vacío = solo el texto, sin imagen.
    Banner recomendado: 2072 × 759 px, igual que el del Home y el de plata.
    El banner de dijes dice "Plata 925", por eso solo se usa en la página de Plata. */
