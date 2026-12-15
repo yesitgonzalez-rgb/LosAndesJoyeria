@@ -517,7 +517,7 @@ function dijeGallery(slug, label, shots, kind) {
   { id: 'anillo-hombre-zafiro-plata', slug: 'anillo-hombre-zafiro-plata', name: 'Anillo Hombre con Zafiro Azul (provisional)', material: 'Plata', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
   { id: 'anillo-hombre-rectangular-plata', slug: 'anillo-hombre-rectangular-plata', name: 'Anillo Hombre con Esmeralda Rectangular (provisional)', material: 'Plata', shots: ['portada', 'modelo'] },
   { id: 'anillo-hombre-ovalo-plata', slug: 'anillo-hombre-ovalo-plata', name: 'Anillo Hombre con Esmeralda Ovalada (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'anillo-hombre-baguette-plata', slug: 'anillo-hombre-baguette-plata', name: 'Anillo Hombre con Esmeralda Baguette (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3'] },
+  { id: 'anillo-hombre-baguette-plata', slug: 'anillo-hombre-baguette-plata', name: 'Anillo Hombre con Esmeralda Baguette (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-2', 'angulo-3'] },
   { id: 'anillo-hombre-diamante-plata', slug: 'anillo-hombre-diamante-plata', name: 'Anillo Hombre con Diamante (provisional)', material: 'Plata 925', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
