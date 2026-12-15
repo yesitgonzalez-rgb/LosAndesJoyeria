@@ -624,8 +624,12 @@ PRODUCTS.push({
 PRODUCTS.push({
   id: 'siena-plata', name: 'Siena', category: 'Anillos de Mujer en Plata', price: '$250.000',
   desc: 'Un diseño que combina el encanto de las piedras preciosas con el brillo delicado de los detalles. Este anillo presenta una esmeralda natural de 2.0 mm, acompañada de circonitas que aportan destellos de luz y realzan la belleza de su composición. Su diseño armonioso transmite elegancia y feminidad, convirtiéndolo en una joya especial para quienes disfrutan de los detalles que hacen la diferencia.',
-  img: 'assets/images/products/siena-plata/siena-plata-modelo.png',
-  gallery: dijeGallery('siena-plata', 'Siena', ['modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  img: 'assets/images/products/siena-plata/siena-plata-portada.png',
+  gallery: [
+    { src: 'assets/images/products/siena-plata/siena-plata-portada.png', alt: 'Anillo Siena, vista frontal' },
+    { src: 'assets/images/products/siena-plata/siena-plata-angulo.png', alt: 'Anillo Siena, vista superior' },
+    { src: 'assets/images/products/siena-plata/siena-plata-modelo-v2.png', alt: 'Anillo Siena lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra central', 'Esmeralda natural'], ['Tamaño de la esmeralda', '2,0 mm'], ['Acompañamiento', 'Circonitas'], ['Material', 'Plata ley 925']]
 });
 PRODUCTS.push({
@@ -720,7 +724,11 @@ PRODUCTS.push({
   id: 'kiara-plata', name: 'Kiara', category: 'Anillos de Mujer en Plata', price: '$250.000',
   desc: 'La delicadeza de una flor y el brillo de las piedras se unen en este encantador diseño de cuatro pétalos. Su composición está adornada con circonitas que aportan luminosidad, mientras que una esmeralda central de 1.5 mm añade un delicado toque de color y distinción. Elaborado en plata ley 925, es una joya de inspiración floral que transmite feminidad, frescura y elegancia. Un pequeño detalle capaz de hacer especial cualquier ocasión.',
   img: 'assets/images/products/kiara-plata/kiara-plata-portada.png',
-  gallery: dijeGallery('kiara-plata', 'Kiara', ['portada', 'modelo'], 'Anillo'), availability: 'Disponible en inventario',
+  gallery: [
+    { src: 'assets/images/products/kiara-plata/kiara-plata-portada.png', alt: 'Anillo Kiara, vista frontal' },
+    { src: 'assets/images/products/kiara-plata/kiara-plata-angulo.png', alt: 'Anillo Kiara, vista en ángulo' },
+    { src: 'assets/images/products/kiara-plata/kiara-plata-modelo.png', alt: 'Anillo Kiara lucido por la modelo' }
+  ], availability: 'Disponible en inventario',
   specs: [['Piedra central', 'Esmeralda'], ['Dimensiones de la esmeralda', '1,5 mm'], ['Adornos', 'Circonitas'], ['Diseño', 'Flor de cuatro pétalos'], ['Material', 'Plata ley 925']]
 });
 
@@ -1590,6 +1598,17 @@ PRODUCTS.forEach(function (p) {
   MAJESTIC_GALLERY.splice(i, 1);
   MAJESTIC_GALLERY.unshift({ src: base + 'majestic-1-marca.png', alt: 'Anillo Majestic, vista lateral con marca 18K' });
   p.img = base + 'majestic-1-marca.png';
+})();
+
+/* ARMONÍA: toma frontal nueva del cliente como primera foto (archivo nuevo; index conserva la suya). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'armonia-plata'; });
+  if (!p || !p.gallery) return;
+  var src = 'assets/images/products/armonia/armonia-frontal.png';
+  p.gallery = [{ src: src, alt: 'Anillo ARMONÍA, vista frontal' }].concat(p.gallery.map(function (g, i) {
+    return i ? g : { src: g.src, alt: 'Anillo ARMONÍA, vista en ángulo' };
+  }));
+  p.img = src;
 })();
 
 /* Marca 18K / S925 (pedido del cliente): en un solo foto por anillo se usa la copia "-marca".
