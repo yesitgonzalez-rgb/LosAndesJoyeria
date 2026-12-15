@@ -1611,6 +1611,14 @@ PRODUCTS.forEach(function (p) {
   p.img = src;
 })();
 
+/* Frase de firma del cliente en todos los anillos de plata: cierra la descripción, justo antes de "Disponible en inventario". */
+PRODUCTS.forEach(function (p) {
+  var m = CATALOG_META[p.id];
+  if (!m || m.material !== 'plata' || !/^anillos-de-/.test(m.tipo)) return;
+  var firma = 'LOS ANDES JOYERÍA | Elegancia auténtica en cada detalle.';
+  p.desc = p.desc ? p.desc + '\n\n' + firma : firma;
+});
+
 /* Marca 18K / S925 (pedido del cliente): en un solo foto por anillo se usa la copia "-marca".
    Las fotos originales y app.js (compartido con index) no se tocan. Para quitar una marca, borrar su línea. */
 (function () {
