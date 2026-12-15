@@ -1,0 +1,74 @@
+/* Popup navideño (js/popup-navidad.js). Todo va bajo .la-promo para no afectar el resto del sitio. */
+.la-promo {
+  position: fixed; inset: 0; z-index: 500; display: flex; padding: 16px; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(6, 26, 19, .72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  animation: la-promo-entra .35s ease both;
+}
+.la-promo-caja {
+  position: relative; margin: auto; flex: none;
+  width: min(940px, 100%, calc((100vh - 84px) * 1.5));
+  background: #0c3527; border: 2px solid #c9a24f; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 0 34px rgba(255, 206, 110, .28), 0 26px 70px rgba(0, 0, 0, .5);
+}
+.la-promo-banner { position: relative; }
+.la-promo-banner img { display: block; width: 100%; height: auto; }
+.la-promo-movil { display: none; }
+.la-promo-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.la-promo button { font: inherit; cursor: pointer; border: 0; padding: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
+.la-promo button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Escritorio y tableta: zonas clicables sobre los botones dibujados en el banner (medidas de 1536x1024).
+   La franja legal va debajo de la imagen, así que las posiciones se calculan respecto al ancho (cqw). */
+.la-promo-caja { container-type: inline-size; }
+.la-promo-x, .la-promo-ver, .la-promo-no { position: absolute; }
+.la-promo-x span, .la-promo-ver span, .la-promo-no span { opacity: 0; }
+.la-promo-x { left: 93.3cqw; top: .8cqw; width: 5.7cqw; height: 5.7cqw; min-width: 32px; min-height: 32px; border-radius: 50% !important; }
+.la-promo-ver { left: 54.2cqw; top: 47.5cqw; width: 40.1cqw; height: 8.1cqw; border-radius: 999px !important; }
+.la-promo-no { left: 63cqw; top: 57.1cqw; width: 22cqw; height: 4.2cqw; border-radius: 8px !important; }
+.la-promo-x:hover, .la-promo-ver:hover { background: rgba(255, 255, 255, .16) !important; }
+.la-promo-no:hover { background: rgba(255, 255, 255, .08) !important; }
+.la-promo-legal { margin: 0; padding: 7px 12px 8px; text-align: center; color: #e9dcba; font: 400 12px/1.3 'Poppins', sans-serif; border-top: 1px solid rgba(201, 162, 79, .45); }
+
+/* Destellos navideños muy sutiles */
+.la-promo-destello {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff3cf; pointer-events: none;
+  box-shadow: 0 0 10px 4px rgba(255, 214, 120, .55); animation: la-promo-brilla 3.2s ease-in-out infinite;
+}
+.la-promo-destello:nth-of-type(1) { left: 2.5%; top: 6%; }
+.la-promo-destello:nth-of-type(2) { left: 46%; top: 4%; animation-delay: .8s; }
+.la-promo-destello:nth-of-type(3) { right: 2.5%; top: 52%; animation-delay: 1.6s; }
+.la-promo-destello:nth-of-type(4) { left: 3.5%; bottom: 3%; animation-delay: 2.4s; }
+
+/* Móvil: la modelo arriba (recorte del mismo banner) y el mensaje en texto legible debajo */
+@media (max-width: 640px) {
+  .la-promo { padding: 12px; }
+  .la-promo-caja { width: min(380px, 100%); text-align: center; padding-bottom: 12px; }
+  .la-promo-banner { height: max(170px, min(97cqw, calc(100vh - 405px))); overflow: hidden; border-bottom: 2px solid #c9a24f; }
+  .la-promo-banner img { width: 272%; max-width: none; margin: -16cqw 0 0 -6.4cqw; }
+  .la-promo-movil { display: block; padding: 10px 18px 0; color: #fff; }
+  .la-promo-movil p { margin: 0; }
+  .la-promo-marca { font: 600 19px/1.1 'Playfair Display', serif; }
+  .la-promo-marca span { display: block; margin-top: 2px; font: 500 9px/1.2 'Poppins', sans-serif; letter-spacing: .38em; text-transform: uppercase; color: #dcbd72; }
+  .la-promo-titulo { margin-top: 6px !important; font: 600 19px/1.25 'Playfair Display', serif; text-transform: uppercase; }
+  .la-promo-titulo strong { display: block; font-size: 62px; line-height: 1; color: #f0cd79; text-shadow: 0 0 18px rgba(255, 206, 110, .4); }
+  .la-promo-titulo em { display: block; margin: 0 auto 4px; width: fit-content; padding: 1px 14px; font-style: normal; font-size: 15px; color: #0c3527; background: linear-gradient(90deg, #e2bd63, #f7e2a3, #e2bd63); }
+  .la-promo-texto { margin-top: 6px !important; font: 400 13px/1.4 'Poppins', sans-serif; color: #eef3ef; }
+  .la-promo-x, .la-promo-ver, .la-promo-no { position: static; }
+  .la-promo-x span, .la-promo-ver span, .la-promo-no span { opacity: 1; }
+  .la-promo-x {
+    position: absolute; left: auto; right: 10px; top: 10px; width: 40px; height: 40px; color: #f7e2a3; font-size: 17px !important;
+    background: rgba(12, 53, 39, .9) !important; border: 2px solid #c9a24f !important;
+  }
+  .la-promo-ver {
+    display: block; width: calc(100% - 36px); height: auto; min-height: 48px; margin: 12px 18px 0; padding: 8px 12px !important;
+    color: #0c3527; font: 600 13px/1.3 'Poppins', sans-serif !important; text-transform: uppercase;
+    background: linear-gradient(180deg, #f8e5a8, #d9ae52) !important;
+  }
+  .la-promo-ver:hover { filter: brightness(1.05); }
+  .la-promo-no { display: block; width: auto; height: auto; min-height: 40px; margin: 2px auto 0; color: #fff; font: 400 13px/1.3 'Poppins', sans-serif !important; text-decoration: underline; }
+  .la-promo-legal { padding: 4px 12px 0; border: 0; font-size: 11px; }
+}
+
+@keyframes la-promo-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes la-promo-brilla { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .la-promo, .la-promo-destello { animation: none; } }
