@@ -2278,7 +2278,15 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
   var grid = document.getElementById('home-cat-grid');
+  /* Solo en el Home: Aretes y Candongas se muestra en dos tarjetas (8 en total, 4 + 4).
+     Ambas llevan a la misma colección; HOME_CATEGORIES no cambia (menús y filtros). */
+  var tiles = [];
   HOME_CATEGORIES.forEach(function (c) {
+    if (c.slug !== 'aretes-y-aros') { tiles.push(c); return; }
+    tiles.push({ name: 'Aretes', slug: c.slug, img: 'assets/images/home-propuesta/categorias/aretes-candongas.webp' });
+    tiles.push({ name: 'Candongas', slug: c.slug, img: c.img });
+  });
+  tiles.forEach(function (c) {
     var a = document.createElement('a');
     a.className = 'home-cat';
     a.href = '#/coleccion/' + c.slug;
