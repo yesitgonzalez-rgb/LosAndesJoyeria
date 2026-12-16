@@ -1635,21 +1635,11 @@ PRODUCTS.forEach(function (p) {
     'anillo-oro-08/anillo-oro-08-portada.png',
     'victoria-gallery/victoria-principal.png',
     'signature/signature-angulo-2.png',
-    'isabella/isabella-angulo-2.png',
-    'destello/destello-portada.png',
-    'silueta/silueta-portada.png',
-    'esencia/esencia-portada.png',
     'armonia/armonia-portada.png',
-    'ondina/ondina-portada.png',
-    'solenne/solenne-portada.png',
-    'amoria/amoria-portada.png',
-    'promesa/promesa-frontal.png',
     'anillo-hombre-zafiro-plata/anillo-hombre-zafiro-plata-angulo-1.png',
-    'anillo-hombre-rectangular-plata/anillo-hombre-rectangular-plata-portada.png',
     'anillo-hombre-ovalo-plata/anillo-hombre-ovalo-plata-angulo-1.png',
     'elara-plata/elara-plata-portada.png',
     'fiorella-plata/fiorella-plata-portada.png',
-    'nacar-plata/nacar-plata-portada.png',
     'anillo-solitario-esmeralda-oval-plata/anillo-solitario-esmeralda-oval-plata-portada.png',
     'anillo-solitario-esmeralda-gota-plata/anillo-solitario-esmeralda-gota-plata-portada.png',
     'anillo-esmeralda-rectangular-pave-plata/anillo-esmeralda-rectangular-pave-plata-portada.png',
@@ -1666,6 +1656,27 @@ PRODUCTS.forEach(function (p) {
   ];
   var mapa = {};
   marcadas.forEach(function (f) { mapa[base + f] = base + f.replace(/\.png$/, '-marca.png'); });
+  /* Plata: S925 grabado al interior, abajo y centrado, en la portada (copias "-s925"). */
+  [
+    'isabella/isabella-principal.png',
+    'destello/destello-angulo-1.png',
+    'silueta/silueta-angulo-1.png',
+    'esencia/esencia-portada.png',
+    'ondina/ondina-portada.png',
+    'velisse/velisse-portada.png',
+    'solenne/solenne-portada.png',
+    'amoria/amoria-portada.png',
+    'promesa/promesa-frontal.png',
+    'anillo-hombre-rectangular-plata/anillo-hombre-rectangular-plata-portada.png',
+    'anillo-hombre-baguette-plata/anillo-hombre-baguette-plata-portada.png',
+    'dafne-plata/dafne-plata-portada.png',
+    'siena-plata/siena-plata-portada.png',
+    'nacar-plata/nacar-plata-portada.png',
+    'liora-plata/liora-plata-portada.png',
+    'calista-plata/calista-plata-portada.png',
+    'serena-plata/serena-plata-portada.png',
+    'nerea-plata/nerea-plata-portada.png'
+  ].forEach(function (f) { mapa[base + f] = base + f.replace(/\.png$/, '-s925.png'); });
   PRODUCTS.forEach(function (p) {
     if (mapa[p.img]) p.img = mapa[p.img];
     if (p.gallery) p.gallery = p.gallery.map(function (g) {
