@@ -1987,7 +1987,7 @@ var GOLD_TRUST = [
   { label: 'Oro de 18k', svg: '<circle cx="12" cy="15" r="6"/><path d="M9 6.5 12 3l3 3.5"/><path d="M9.5 15.5l1.7 1.7 3.3-3.6"/>' },
   { label: 'Esmeraldas naturales colombianas', svg: '<path d="M7 3h10l4 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/>' },
   { label: 'Diseño a la medida', svg: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/>' },
-  { label: 'Envíos a todo Colombia', svg: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>' }
+  { label: 'Envíos a nivel nacional e internacional', svg: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>' }
 ];
 
 var goldSliderTimer = null;
