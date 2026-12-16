@@ -1655,6 +1655,8 @@ PRODUCTS.forEach(function (p) {
     'anillo-oro-19/anillo-oro-19-portada.png'
   ];
   var mapa = {};
+  /* Foto de modelo nueva de SILUETA (copia -v2: la original la usa también index.html). */
+  mapa[base + 'silueta/silueta-modelo.png'] = base + 'silueta/silueta-modelo-v2.png';
   marcadas.forEach(function (f) { mapa[base + f] = base + f.replace(/\.png$/, '-marca.png'); });
   /* Plata: S925 grabado al interior, abajo y centrado, en la portada (copias "-s925"). */
   [
