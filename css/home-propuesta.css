@@ -10,48 +10,48 @@
 }
 @media (min-width: 768px) { .propuesta-tag { bottom: 14px; } }
 
-/* ---------- Explora por categoría ---------- */
-.home-categories { padding: 56px 0 8px; }
-.home-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 32px; }
+/* ---------- Explora por categoría: escaparate editorial (tarjetas 4:5) ---------- */
+/* Banda marfil de lado a lado sin provocar desplazamiento horizontal. */
+.home-categories { padding: 72px 0 24px; background: var(--ivory); box-shadow: 0 0 0 100vmax var(--ivory); clip-path: inset(0 -100vmax); }
+.home-categories .featured-title { max-width: 18ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.home-cat-lead { max-width: 46ch; margin: 10px auto 14px; font-size: 14.5px; line-height: 1.65; color: #4d5c55; }
+.home-cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: 40px; }
 .home-cat {
-  position: relative; display: block; overflow: hidden; border-radius: var(--radius);
-  aspect-ratio: 1 / 1; background: var(--ivory); text-decoration: none;
-  box-shadow: var(--shadow-soft); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  position: relative; display: block; overflow: hidden; border-radius: 14px;
+  aspect-ratio: 4 / 5; background: #0c3527; text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
 .home-cat img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transition: transform .8s var(--ease);
+  transition: transform .9s var(--ease);
 }
 .home-cat::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(6, 40, 29, 0.78) 0%, rgba(6, 40, 29, 0.0) 55%);
+  background: linear-gradient(to top, rgba(3, 22, 16, .94) 0%, rgba(3, 22, 16, .66) 18%, rgba(3, 22, 16, 0) 44%);
 }
-.home-cat-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 16px 14px 18px; text-align: center; }
-.home-cat-name { display: block; font-family: var(--font-display); font-size: 17px; color: #fff; line-height: 1.25; }
+.home-cat-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 8px 6px 12px; text-align: center; }
+.home-cat-name { display: block; font-family: var(--font-display); font-size: 15px; color: #fff; line-height: 1.2; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .home-cat-cta {
   display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light);
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light);
 }
-.home-cat:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-.home-cat:hover img { transform: scale(1.05); }
-.home-cat:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.home-cat-cta span { display: inline-block; transition: transform .35s var(--ease); }
+.home-cat:hover img { transform: scale(1.04); }
+.home-cat:hover .home-cat-cta span { transform: translateX(4px); }
+.home-cat:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-@media (min-width: 768px) {
-  .home-cat-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .home-cat-name { font-size: 20px; }
-}
-
-/* ---------- Categorías del Home: 7 tarjetas, última fila centrada ---------- */
 @media (max-width: 767px) {
-  .home-cat-grid .home-cat:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
+  .home-cat-grid .home-cat:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
 }
 @media (min-width: 768px) {
   .home-cat-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
   .home-cat { flex: 0 0 calc((100% - 40px) / 3); }
+  .home-cat-copy { padding: 18px 14px 22px; }
+  .home-cat-name { font-size: 22px; }
 }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .home-cat { flex: 0 0 calc((100% - 60px) / 4); }
 }
+@media (prefers-reduced-motion: reduce) { .home-cat img, .home-cat-cta span { transition: none; } .home-cat:hover img { transform: none; } }
 
 /* ---------- Página Colección: filtros y resultados ---------- */
 .catalog-filters { display: grid; gap: 14px; margin: 4px 0 18px; }

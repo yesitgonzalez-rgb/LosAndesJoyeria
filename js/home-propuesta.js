@@ -7,13 +7,13 @@
 
 /* ---------- Categorías (tipo de joya). Cada una: slug de URL, nombre y foto del Home. ---------- */
 var HOME_CATEGORIES = [
-  { name: 'Anillos de mujer', slug: 'anillos-de-mujer', img: 'assets/images/home-propuesta/anillos-mujer.png' },
-  { name: 'Anillos de hombre', slug: 'anillos-de-hombre', img: 'assets/images/home-propuesta/anillos-hombre.png' },
-  { name: 'Argollas', slug: 'argollas', img: 'assets/images/home-propuesta/argollas.png' },
-  { name: 'Topos', slug: 'topos', img: 'assets/images/home-propuesta/aretes-topos.png' },
-  { name: 'Aretes y Candongas', slug: 'aretes-y-aros', img: 'assets/images/home-propuesta/aretes-aros.png' },
-  { name: 'Dijes y cadenas', slug: 'dijes-y-cadenas', img: 'assets/images/home-propuesta/cadenas-dijes.png' },
-  { name: 'Pulseras', slug: 'pulseras', img: 'assets/images/home-propuesta/pulseras.png' }
+  { name: 'Anillos de mujer', slug: 'anillos-de-mujer', img: 'assets/images/home-propuesta/categorias/anillos-mujer.webp' },
+  { name: 'Anillos de hombre', slug: 'anillos-de-hombre', img: 'assets/images/home-propuesta/categorias/anillos-hombre.webp' },
+  { name: 'Argollas', slug: 'argollas', img: 'assets/images/home-propuesta/categorias/argollas.webp' },
+  { name: 'Topos', slug: 'topos', img: 'assets/images/home-propuesta/categorias/topos.webp' },
+  { name: 'Aretes y Candongas', slug: 'aretes-y-aros', img: 'assets/images/home-propuesta/categorias/aretes-candongas.webp' },
+  { name: 'Dijes y cadenas', slug: 'dijes-y-cadenas', img: 'assets/images/home-propuesta/categorias/dijes-cadenas.webp' },
+  { name: 'Pulseras', slug: 'pulseras', img: 'assets/images/home-propuesta/categorias/pulseras.webp' }
 ];
 
 /* Vitrina de plata (ids de PRODUCTS), paralela a GOLD_IDS. */
@@ -2284,9 +2284,9 @@ document.addEventListener('DOMContentLoaded', function () {
     a.href = '#/coleccion/' + c.slug;
     a.setAttribute('aria-label', 'Explorar ' + c.name);
     a.innerHTML =
-      '<img src="' + c.img + '" alt="" loading="lazy">' +
+      '<img src="' + c.img + '" alt="" width="900" height="1125" loading="lazy" decoding="async">' +
       '<span class="home-cat-copy"><span class="home-cat-name">' + c.name + '</span>' +
-      '<span class="home-cat-cta">Explorar</span></span>';
+      '<span class="home-cat-cta">Explorar <span aria-hidden="true">→</span></span></span>';
     grid.appendChild(a);
   });
 
