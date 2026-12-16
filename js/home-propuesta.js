@@ -416,7 +416,7 @@ function dijeGallery(slug, label, shots, kind) {
 
 /* ---------- Topos en oro (30 piezas). Nombres del cliente (asignados al azar); precio y textos por confirmar con el cliente. ---------- */
 [
-  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Valentina', material: 'Oro amarillo de 18k', shots: ['portada', 'modelo'],
+  { id: 'topos-oro-01', slug: 'topos-oro-01', name: 'Valentina', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-2', 'modelo'],
     price: '$540.000', availability: 'Disponible en inventario',
     desc: 'Un clásico minimalista que nunca falla. Descubre nuestros delicados topos en forma de trébol elaborados en oro de 18k. Su diseño de tres esferas con volumen y superficie lisa, pulida y ultrabrillante aporta un toque de luz sutil y sofisticado para usar todos los días.',
     specs: [['Material', 'Oro amarillo de 18k'], ['Medidas', '5 x 5 mm (el tamaño perfecto para el lóbulo o segundo hueco)'], ['Seguridad', 'Cierre con sistema de rosca, cómodo incluso para dormir con ellos']] },
@@ -931,7 +931,7 @@ PRODUCTS.push({
   id: 'topos-corona-esmeralda-oro', name: 'Topos Esmeralda en Engaste Corona (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-corona-esmeralda-oro/topos-corona-esmeralda-oro-portada.png',
-  gallery: dijeGallery('topos-corona-esmeralda-oro', 'Engaste Corona', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-corona-esmeralda-oro', 'Engaste Corona', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Oro amarillo']]
 });
 tagProducts(['topos-corona-esmeralda-oro'], 'topos', 'oro');
@@ -939,7 +939,7 @@ PRODUCTS.push({
   id: 'topos-trio-diamantes-oro', name: 'Topos Esmeralda con Trío de Brillantes (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-trio-diamantes-oro/topos-trio-diamantes-oro-portada.png',
-  gallery: dijeGallery('topos-trio-diamantes-oro', 'Esmeralda con Trío', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-trio-diamantes-oro', 'Esmeralda con Trío', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Oro amarillo']]
 });
 tagProducts(['topos-trio-diamantes-oro'], 'topos', 'oro');
@@ -947,7 +947,7 @@ PRODUCTS.push({
   id: 'topos-brillante-bisel', name: 'Topos Brillante en Bisel (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-brillante-bisel/topos-brillante-bisel-portada.png',
-  gallery: dijeGallery('topos-brillante-bisel', 'Brillante en Bisel', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-brillante-bisel', 'Brillante en Bisel', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Por confirmar']]
 });
 tagProducts(['topos-brillante-bisel'], 'topos', 'oro');
@@ -955,7 +955,7 @@ PRODUCTS.push({
   id: 'topos-esmeralda-cuadrada-mini-oro', name: 'Topos Esmeralda Cuadrada Mini (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-esmeralda-cuadrada-mini-oro/topos-esmeralda-cuadrada-mini-oro-portada.png',
-  gallery: dijeGallery('topos-esmeralda-cuadrada-mini-oro', 'Esmeralda Cuadrada Mini', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-esmeralda-cuadrada-mini-oro', 'Esmeralda Cuadrada Mini', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Oro amarillo']]
 });
 tagProducts(['topos-esmeralda-cuadrada-mini-oro'], 'topos', 'oro');
@@ -963,7 +963,7 @@ PRODUCTS.push({
   id: 'topos-esmeralda-oval-bisel-oro', name: 'Topos Esmeralda Ovalada en Bisel (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-esmeralda-oval-bisel-oro/topos-esmeralda-oval-bisel-oro-portada.png',
-  gallery: dijeGallery('topos-esmeralda-oval-bisel-oro', 'Esmeralda Ovalada', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-esmeralda-oval-bisel-oro', 'Esmeralda Ovalada', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Oro amarillo']]
 });
 tagProducts(['topos-esmeralda-oval-bisel-oro'], 'topos', 'oro');
@@ -979,7 +979,7 @@ PRODUCTS.push({
   id: 'topos-disco-tallado-oro', name: 'Topos Disco Tallado (provisional)', category: 'Joyería en Oro', price: 'Consultar precio',
   desc: 'Ficha en preparación: descripción comercial, medidas y disponibilidad por confirmar.',
   img: 'assets/images/products/topos-disco-tallado-oro/topos-disco-tallado-oro-portada.png',
-  gallery: dijeGallery('topos-disco-tallado-oro', 'Disco Tallado', ['portada'], 'Topos'),
+  gallery: dijeGallery('topos-disco-tallado-oro', 'Disco Tallado', ['portada', 'modelo'], 'Topos'),
   specs: [['Material', 'Oro amarillo']]
 });
 tagProducts(['topos-disco-tallado-oro'], 'topos', 'oro');
