@@ -424,16 +424,19 @@ function dijeGallery(slug, label, shots, kind) {
     price: '$1.600.000', availability: 'Disponible en inventario',
     desc: 'Descubre nuestros nuevos topos de rubí natural, seleccionados por su color rojo intenso y brillo incomparable. Una pieza clásica y atemporal diseñada para iluminar tu rostro todos los días. El detalle perfecto para regalar o darte un gusto que durará para toda la vida.',
     specs: [['Piedra', 'Rubí natural (3 mm) de tonalidad vibrante'], ['Material', 'Oro amarillo de 18k'], ['Diseño', 'Montura minimalista de 4 garras que deja entrar la luz por completo'], ['Comodidad', 'Sistema de seguridad para llevarlos con total confianza']] },
-  { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Amatista', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
+  { id: 'topos-oro-03', slug: 'topos-oro-03', name: 'Mini Gatos', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'modelo'],
     price: '$540.000', availability: 'Disponible en inventario',
     desc: 'Topos de gato minimalistas en oro amarillo de 18k. Lleva un detalle tierno y sofisticado a tu día a día con estos delicados topos en forma de silueta de gatito. Su diseño calado y minimalista captura la esencia felina con líneas limpias y un acabado pulido brillante que resalta en cualquier ocasión. Una joya versátil, ligera y llena de encanto, perfecta para regalar a los amantes de los gatos o para sumar un toque sutil a tu colección personal.',
     specs: [['Material', 'Oro amarillo macizo de 18 quilates, hipoalergénico y resistente al uso diario'], ['Diseño', 'Silueta minimalista de gato sentado, bordes suaves y tamaño discreto; ideal para adultos, niñas o segundos agujeros'], ['Cierre', 'De rosca (tuerca trasera enroscable), para evitar que se enganchen, lastimen al dormir o se pierdan'], ['Dimensiones', '5,0 x 3,5 mm']] },
-  { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-04', slug: 'topos-oro-04', name: 'Estrella Real', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-2', 'modelo'] },
   { id: 'topos-oro-06', slug: 'topos-oro-06', name: 'Doralia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
     price: '$630.000', availability: 'Disponible en inventario',
     desc: 'Un detalle sutil que guarda un gran significado. Estos delicados topos en forma de trébol están elaborados en oro amarillo de 18k y cuentan con una hermosa ágata natural verde en el centro. Con su tamaño compacto de 5x5 mm, son la pieza perfecta para darle un toque de color, elegancia y buena suerte a tu día a día sin perder la discreción. Ideales para usar solos, combinar con otros aretes o regalar a alguien especial.',
     specs: [['Medida', '5 x 5 mm'], ['Material', 'Oro amarillo de 18k y ágata natural'], ['Estilo', 'Discreto, ligero y súper versátil']] },
-  { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
+  { id: 'topos-oro-07', slug: 'topos-oro-07', name: 'Brillo Eterno', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
+    price: '$550.000', availability: 'Disponible en inventario',
+    desc: 'Un clásico que nunca pierde su encanto. ✨\n\nEstos delicados topos tipo balín, elaborados en Oro Amarillo de 18K, destacan por su superficie lisa, pulida y de brillo radiante, que aporta un toque de elegancia y distinción a cualquier ocasión.\n\nSu diseño atemporal de 3.5 mm ofrece una belleza sutil y versátil, mientras que su práctico sistema de cierre tipo rosca brinda mayor seguridad y comodidad al llevarlos.\n\nLos pequeños detalles hacen la diferencia. Una joya esencial para lucir todos los días o regalar con un significado especial. 💛\n\nLos Andes Joyería | Elegancia que perdura.',
+    specs: [['Material', 'Oro amarillo de 18K'], ['Diseño', 'Balín clásico'], ['Acabado', 'Liso, pulido y brillante'], ['Diámetro', '3.5 mm'], ['Cierre', 'Sistema de seguridad tipo rosca']] },
   { id: 'topos-oro-08', slug: 'topos-oro-08', name: 'Celeste', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'],
     price: '$570.000', availability: 'Disponible en inventario',
     desc: 'Descubre la elegancia atemporal de nuestros topos en forma de lágrima. Elaborados en oro de 18k mediante técnica de electroformado, combinan un diseño voluminoso con una ligereza increíble que los hace súper cómodos para llevar todo el día. Su acabado pulido y minimalista los convierte en ese básico imprescindible: lo suficientemente delicados para tu rutina diaria y con el brillo perfecto para destacar en una ocasión especial.',
@@ -472,7 +475,7 @@ function dijeGallery(slug, label, shots, kind) {
     desc: 'Estos elegantes aretes de amatista natural cautivan con su intenso tono violeta y su belleza llena de personalidad. Su tamaño de 14 x 12 mm realza la presencia de la piedra, mientras que el delicado montaje en oro amarillo de 18k aporta un toque de distinción y sofisticación. Una joya que refleja elegancia, carácter y encanto atemporal, ideal para quienes desean destacar con un estilo único.',
     specs: [['Piedra', 'Amatista natural'], ['Material', 'Oro amarillo de 18k'], ['Dimensiones', '14 x 12 mm'], ['Incluye', 'Certificado de autenticidad']] },
   { id: 'topos-oro-28', slug: 'topos-oro-28', name: 'Destello Imperial', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'modelo'] },
-  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2'],
+  { id: 'topos-oro-30', slug: 'topos-oro-30', name: 'Alessia', material: 'Oro amarillo de 18k', shots: ['portada', 'angulo-1', 'angulo-2', 'angulo-3', 'modelo'],
     price: '$560.000', availability: 'Disponible en inventario',
     desc: 'La elegancia también se encuentra en la sencillez. Estos delicados topos tipo botón, elaborados en oro amarillo de 18k, destacan por su diseño clásico y atemporal, que aporta un brillo cálido y discreto. Su estilo versátil los convierte en el complemento perfecto para cualquier ocasión, desde los momentos cotidianos hasta los más especiales. Una joya esencial que refleja buen gusto y sofisticación sin esfuerzo.',
     specs: [['Diseño', 'Topos tipo botón'], ['Material', 'Oro amarillo de 18k']] }
@@ -1619,6 +1622,7 @@ PRODUCTS.forEach(function (p) {
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
   if (!m || !/oro|plata/.test(String(m.material))) return;
+  if (p.id === 'topos-oro-07') return;  /* su texto trae la firma propia del cliente */
   var firma = 'LOS ANDES JOYERÍA | Elegancia auténtica en cada detalle.';
   if (String(p.desc || '').indexOf(firma) < 0) p.desc = p.desc ? p.desc + '\n\n' + firma : firma;
 });
