@@ -400,9 +400,9 @@ function dijeGallery(slug, label, shots, kind) {
 
 /* ---------- Oro Blanco 18k, segunda tanda (5 piezas; Huggie de Diamantes se quitó por repetida, 2026-12-03). Fichas provisionales: nombre, precio y textos por confirmar. ---------- */
 [
-  { id: 'topos-lagrima-oro-blanco', slug: 'topos-lagrima-oro-blanco', name: 'Topos Lágrima con Esmeralda y Halo (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1'] },
-  { id: 'aros-esmeralda-central-aretes', slug: 'aros-esmeralda-central-aretes', name: 'Aros con Esmeralda Central (provisional)', kind: 'Aretes', shots: ['portada'] },
-  { id: 'aros-zafiros-corazon-aretes', slug: 'aros-zafiros-corazon-aretes', name: 'Aros con Zafiros en Corazón (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1'] },
+  { id: 'topos-lagrima-oro-blanco', slug: 'topos-lagrima-oro-blanco', name: 'Topos Lágrima con Esmeralda y Halo (provisional)', kind: 'Topos', shots: ['portada', 'angulo-1', 'modelo'] },
+  { id: 'aros-esmeralda-central-aretes', slug: 'aros-esmeralda-central-aretes', name: 'Aros con Esmeralda Central (provisional)', kind: 'Aretes', shots: ['portada', 'modelo'] },
+  { id: 'aros-zafiros-corazon-aretes', slug: 'aros-zafiros-corazon-aretes', name: 'Aros con Zafiros en Corazón (provisional)', kind: 'Aretes', shots: ['portada', 'angulo-1', 'modelo'] },
   { id: 'dije-halo-esmeralda-oro-blanco', slug: 'dije-halo-esmeralda-oro-blanco', name: 'Dije Halo con Esmeralda Ovalada (provisional)', kind: 'Dije', shots: ['portada', 'modelo'] }
 ].forEach(function (d) {
   PRODUCTS.push({
