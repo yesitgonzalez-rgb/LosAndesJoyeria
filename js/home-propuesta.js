@@ -2357,7 +2357,7 @@ openCollection = function (name) {
   toggleGiftShowcase(name === 'Regalos Especiales');
 };
 /* Regalos Especiales (2026-12-21): escaparate de 12 colecciones con rutas ya existentes.
-   Los productos propios de la colección se conservan debajo ("Ideas para regalar"). */
+   En esta vista no se listan productos sueltos (pedido del cliente); siguen en el catálogo. */
 var GIFT_DIR = 'assets/images/home-propuesta/';
 var GIFT_TILES = [
   ['Anillos de mujer', 'anillos-de-mujer', 'categorias/anillos-mujer'],
@@ -2390,8 +2390,7 @@ function toggleGiftShowcase(on) {
           '<img src="' + GIFT_DIR + g[2] + '.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">' +
           '<span class="gift-copy"><span class="gift-name">' + g[0] + '</span>' +
           '<span class="gift-cta">Explorar <span aria-hidden="true">→</span></span></span></a>';
-      }).join('') + '</div>' +
-      '<h3 class="gift-more">Ideas para regalar</h3>';
+      }).join('') + '</div>';
     detail.insertBefore(box, document.getElementById('collection-products'));
   }
   box.hidden = false;
