@@ -2303,6 +2303,26 @@ document.addEventListener('DOMContentLoaded', function () {
   initGoldSlider(root, true);
 });
 
+/* Banner de Esmeraldas Colombianas, sobre su encabezado. Mismo comportamiento que el de Regalos:
+   escritorio con la imagen completa (botón pulsable); por debajo de 900px, las gemas y los textos en HTML. */
+function emeraldBannerHTML() {
+  var dir = 'assets/images/home-propuesta/regalos/';
+  return '<div class="gift-banner gem-banner">' +
+    '<picture><source media="(max-width: 899px)" srcset="' + dir + 'banner-esmeraldas-movil.webp" width="1205" height="778">' +
+    '<img src="' + dir + 'banner-esmeraldas.webp" width="1920" height="739" decoding="async" ' +
+      'alt="Joyería Los Andes · Colecciones. Esmeraldas Colombianas: la riqueza de nuestra tierra en una gema única."></picture>' +
+    '<button type="button" class="gift-banner-hit" data-gem-scroll aria-label="Descubre nuestras colecciones"></button>' +
+    '<div class="gift-banner-copy"><p class="gift-banner-eyebrow">Joyería Los Andes · Colecciones</p>' +
+      '<p class="gift-banner-text">La riqueza de nuestra tierra en una gema única.</p>' +
+      '<button type="button" class="gift-banner-btn" data-gem-scroll>Descubre nuestras colecciones <span aria-hidden="true">→</span></button></div>' +
+  '</div>';
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('[data-gem-scroll]')) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('.catalog-filters').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+});
+
 /* Cabecera, chips de categoría, subfiltro y pie de la selección actual. */
 function renderCatalogExtras() {
   var h = currentHero();
@@ -2328,6 +2348,7 @@ function renderCatalogExtras() {
     hero.dataset.kind = '';
     var cfg = h.cfg;
     hero.innerHTML =
+      (catalogState.gem ? emeraldBannerHTML() : '') +
       (h.banner ? '<img class="catalog-hero-banner" src="' + h.banner + '" alt="' + cfg.alt + '" decoding="async">' : '') +
       '<div class="catalog-hero-copy' + (h.banner ? ' has-banner' : '') + '">' +
       (h.banner
@@ -2441,6 +2462,48 @@ window.addEventListener('hashchange', function () { syncCatalogFromHash(); apply
 /* "Esmeraldas Colombianas" (EVA, Home, #/coleccion/esmeraldas-colombianas) ya no abre la colección antigua de
    app.js (3 piezas): muestra el catálogo con todo lo que lleva esmeralda. El resto de colecciones no cambia. */
 var baseOpenCollection = openCollection;
+/* Banners de Compromiso y Argollas, sobre el encabezado de su colección (mismo formato que Regalos y Esmeraldas). */
+var RING_BANNERS = {
+  'Anillos de Compromiso': { key: 'compromiso', mw: 840, mh: 779, h: 740, button: 'Descubre nuestras colecciones',
+    text: 'El inicio de una historia para toda la vida.' },
+  'Argollas de Matrimonio': { key: 'argollas', mw: 900, mh: 778, h: 739, button: 'Descubre la colección',
+    text: 'El símbolo eterno de su unión.' }
+};
+function toggleRingBanner(name) {
+  Object.keys(RING_BANNERS).forEach(function (n) {
+    var c = RING_BANNERS[n], on = n === name, box = document.getElementById(c.key + '-banner');
+    if (!box) {
+      if (!on) return;
+      var src = 'assets/images/home-propuesta/regalos/banner-' + c.key;
+      box = document.createElement('div');
+      box.id = c.key + '-banner';
+      box.className = 'gift-banner ring-banner ' + c.key + '-banner';
+      box.innerHTML = '<picture><source media="(max-width: 899px)" srcset="' + src + '-movil.webp" width="' + c.mw + '" height="' + c.mh + '">' +
+        '<img src="' + src + '.webp" width="1920" height="' + c.h + '" decoding="async" alt="Joyería Los Andes · Colecciones. ' + n + ': ' + c.text + '"></picture>' +
+        '<button type="button" class="gift-banner-hit" data-ring-scroll aria-label="' + c.button + '"></button>' +
+        '<div class="gift-banner-copy"><p class="gift-banner-eyebrow">Joyería Los Andes · Colecciones</p>' +
+          '<p class="gift-banner-text">' + c.text + '</p>' +
+          '<button type="button" class="gift-banner-btn" data-ring-scroll>' + c.button + ' <span aria-hidden="true">→</span></button></div>';
+      var intro = document.querySelector('#collection-detail > .collection-intro');
+      intro.parentNode.insertBefore(box, intro);
+    }
+    box.hidden = !on;
+  });
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('[data-ring-scroll]')) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('collection-products').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+});
+
+var GRADO_IDS = ['anillo-hombre-rectangular-plata', 'anillo-oro-16', 'anillo-hombre-ovalo-plata'];
+/* Única argolla matrimonial con fotos propias (las carpetas "ARGOLLAS" del cliente son candongas). */
+var ARGOLLAS_IDS = ['eternidad-plata'];
+/* Muestras genéricas de grado y de argollas: fuera de la propuesta. */
+['excellence', 'prestige', 'victory', 'armony', 'eternal', 'infinity'].forEach(function (id) {
+  var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
+  if (i > -1) PRODUCTS.splice(i, 1);
+});
 openCollection = function (name) {
   if (name === 'Esmeraldas Colombianas') {
     showCollectionsIndex();
@@ -2449,6 +2512,14 @@ openCollection = function (name) {
   }
   baseOpenCollection(name);
   toggleGiftShowcase(name === 'Regalos Especiales');
+  toggleRingBanner(name);
+  /* Grado y Argollas: piezas propias de la joyería en lugar de las muestras genéricas. */
+  var propias = name === 'Anillos de Grado' ? GRADO_IDS : name === 'Argollas de Matrimonio' ? ARGOLLAS_IDS : null;
+  if (propias) {
+    renderProductCards(document.getElementById('collection-products'), propias.map(function (id) {
+      return PRODUCTS.find(function (p) { return p.id === id; });
+    }).filter(Boolean));
+  }
 };
 /* Regalos Especiales (2026-12-21): escaparate de 12 colecciones con rutas ya existentes.
    En esta vista no se listan productos sueltos (pedido del cliente); siguen en el catálogo. */

@@ -432,3 +432,15 @@ body.cart-open { overflow: hidden; }
   .gift-banner-hit { display: block; position: absolute; left: 5.9%; top: 68.9%; width: 34.9%; height: 11.8%; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; transition: box-shadow .25s ease; }
   .gift-banner-hit:hover { box-shadow: 0 0 22px rgba(240, 216, 153, .65); }
 }
+
+/* Banner de Esmeraldas Colombianas (reutiliza .gift-banner) */
+.gem-banner { margin-top: 14px; }
+.catalog-filters { scroll-margin-top: 92px; }
+@media (min-width: 900px) { .gem-banner .gift-banner-hit { left: 6.2%; top: 68.5%; width: 31.6%; height: 9.6%; } }
+
+/* Banner de Anillos de Compromiso (reutiliza .gift-banner) */
+.ring-banner[hidden] { display: none; }
+.ring-banner { margin-top: 10px; }
+#collection-products { scroll-margin-top: 92px; }
+@media (min-width: 900px) { .compromiso-banner .gift-banner-hit { left: 38.2%; top: 77.4%; width: 28.8%; height: 8.6%; } }
+@media (min-width: 900px) { .argollas-banner .gift-banner-hit { left: 43.2%; top: 75.4%; width: 23.6%; height: 8.4%; } }
