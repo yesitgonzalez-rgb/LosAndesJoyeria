@@ -2382,7 +2382,19 @@ function toggleGiftShowcase(on) {
     box = document.createElement('div');
     box.id = 'gift-showcase';
     box.innerHTML =
-      '<div class="gift-head"><p class="gift-eyebrow">Colecciones</p>' +
+      /* Banner: en escritorio la imagen trae sus textos y el botón (zona pulsable encima);
+         en tablet y móvil se muestra el recorte de las joyas y los mismos textos en HTML. */
+      '<div class="gift-banner">' +
+        '<picture><source media="(max-width: 899px)" srcset="' + GIFT_DIR + 'regalos/banner-regalos-movil.webp" width="1200" height="724">' +
+        '<img src="' + GIFT_DIR + 'regalos/banner-regalos.webp" width="1920" height="640" decoding="async" ' +
+          'alt="Joyería Los Andes · Colecciones. Regalos que cuentan historias. Encuentra esa joya especial que convierte cada momento en un recuerdo inolvidable."></picture>' +
+        '<button type="button" class="gift-banner-hit" data-gift-scroll aria-label="Descubre nuestras colecciones"></button>' +
+        '<div class="gift-banner-copy"><p class="gift-banner-eyebrow">Joyería Los Andes · Colecciones</p>' +
+          '<p class="gift-banner-title">Regalos que cuentan historias.</p>' +
+          '<p class="gift-banner-text">Encuentra esa joya especial que convierte cada momento en un recuerdo inolvidable.</p>' +
+          '<button type="button" class="gift-banner-btn" data-gift-scroll>Descubre nuestras colecciones <span aria-hidden="true">→</span></button></div>' +
+      '</div>' +
+      '<div class="gift-head">' +
       '<h2 class="gift-title">Regalos especiales</h2><span class="gold-rule" aria-hidden="true"></span>' +
       '<p class="gift-text">Hay detalles que se convierten en recuerdos para toda la vida.</p></div>' +
       '<div class="gift-grid">' + GIFT_TILES.map(function (g) {
@@ -2392,6 +2404,11 @@ function toggleGiftShowcase(on) {
           '<span class="gift-cta">Explorar <span aria-hidden="true">→</span></span></span></a>';
       }).join('') + '</div>';
     detail.insertBefore(box, document.getElementById('collection-products'));
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-gift-scroll]')) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.querySelector('.gift-grid').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    });
   }
   box.hidden = false;
 }
