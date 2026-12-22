@@ -2498,7 +2498,17 @@ document.addEventListener('click', function (e) {
 
 var GRADO_IDS = ['anillo-hombre-rectangular-plata', 'anillo-oro-16', 'anillo-hombre-ovalo-plata'];
 /* Única argolla matrimonial con fotos propias (las carpetas "ARGOLLAS" del cliente son candongas). */
-var ARGOLLAS_IDS = ['eternidad-plata'];
+var ARGOLLAS_IDS = ['eternidad-plata', 'argollas-matrimonio-plata', 'argollas-matrimonio-oro'];
+var ARGOLLAS_DIR = 'assets/images/home-propuesta/argollas-matrimonio/';
+/* Tarjetas enviadas por el cliente (plata 925 y oro amarillo). Sin precio todavía. */
+PRODUCTS.push(
+  { id: 'argollas-matrimonio-plata', name: 'Argollas en Plata 925', category: 'Argollas de Matrimonio', price: 'Consultar precio',
+    desc: 'Dos aros que dicen lo mismo sin palabras. Argollas de matrimonio en plata 925, de perfil suave y superficie satinada, para una unión sobria y elegante.',
+    img: ARGOLLAS_DIR + 'plata-925.webp', specs: [['Material', 'Plata 925'], ['Diseño', 'Argollas lisas con acabado satinado']] },
+  { id: 'argollas-matrimonio-oro', name: 'Argollas en Oro Amarillo', category: 'Argollas de Matrimonio', price: 'Consultar precio',
+    desc: 'El clásico que nunca pasa. Argollas de matrimonio en oro amarillo, lisas y de brillo espejo, para acompañar toda una vida.',
+    img: ARGOLLAS_DIR + 'oro-amarillo.webp', specs: [['Material', 'Oro amarillo'], ['Diseño', 'Argollas lisas de alto brillo']] }
+);
 /* Muestras genéricas de grado y de argollas: fuera de la propuesta. */
 ['excellence', 'prestige', 'victory', 'armony', 'eternal', 'infinity'].forEach(function (id) {
   var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
@@ -2519,6 +2529,11 @@ openCollection = function (name) {
     renderProductCards(document.getElementById('collection-products'), propias.map(function (id) {
       return PRODUCTS.find(function (p) { return p.id === id; });
     }).filter(Boolean));
+  }
+  /* En esta vista, ETERNIDAD usa la tarjeta de la serie de argollas (la ficha conserva sus fotos). */
+  if (name === 'Argollas de Matrimonio') {
+    var img = document.querySelector('#collection-products img[alt="ETERNIDAD"]');
+    if (img) img.src = ARGOLLAS_DIR + 'oro-y-plata.webp';
   }
 };
 /* Regalos Especiales (2026-12-21): escaparate de 12 colecciones con rutas ya existentes.
