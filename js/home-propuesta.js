@@ -1693,6 +1693,100 @@ PRODUCTS.forEach(function (p) {
   });
 })();
 
+/* Precios y medidas enviados por el cliente sobre las fotos (2026-12-21). Solo lo que se leía con claridad;
+   pendientes: medidas de Mariposa/Cruzados/Ángel, precio de Aros con Esmeraldas y material "915" de las barras. */
+(function () {
+  /* id: [precio en miles ('' = sin precio), [[etiqueta, valor], ...]] */
+  var DATOS = {
+    'topos-oro-04': [540, [['Medidas', '3,5 mm']]],
+    'topos-esmeralda-oval-bisel-oro': [4900, [['Esmeralda', '1,38 ct']]],
+    'topos-esmeralda-cuadrada-mini-oro': [2450, [['Medidas', '5,5 × 4,5 mm']]],
+    'topos-oro-26': [1230, []],
+    'topos-trio-diamantes-oro': [4400, [['Medidas', '4 mm'], ['Esmeralda', '0,70 ct'], ['Diamantes', '0,04 ct']]],
+    'topos-oro-25': [2820, []],
+    'topos-oro-16': [1820, [['Medidas', '3 mm']]],
+    'topos-oro-13': [3400, [['Medidas', '3,8 mm']]],
+    'topos-cruzados-esmeralda-oro': [980, []],
+    'topos-oro-20': [4050, [['Medidas', '6 mm'], ['Esmeralda', '0,80 ct']]],
+    'topos-oro-28': [800, [['Medidas', '3 mm']]],
+    'topos-oro-21': [1800, [['Medidas', '9 mm']]],
+    'topos-oro-22': [780, [['Medidas', '2 mm']]],
+    'topos-corona-esmeralda-oro': [1740, [['Medidas', '2,5 mm']]],
+    'topos-oro-17': [990, [['Medidas', '8 × 5 mm'], ['Piedra', 'Circones verdes']]],
+    'topos-oro-18': [2990, [['Medidas', '4 × 3 mm'], ['Piedra', 'Rubí natural']]],
+    'topos-brillante-bisel': ['', [['Medidas', '4 mm'], ['Diamantes', '0,36 ct']]],
+    'aretes-cuatro-aros-oro': [2820, [['Medidas', '10 × 12 mm']]],
+    'huggies-pave-aretes': [1500, [['Piedra', 'Circones']]],
+    'aros-esmeraldas-aretes': ['', [['Piedra', 'Esmeralda y circón']]],
+    'huggie-ancho-aretes': [9200, [['Medidas', '2,0 cm × 15 mm'], ['Piedra', '120 diamantes']]],
+    'aros-zafiros-corazon-aretes': [170, [['Piedra', 'Circones']]],
+    'aros-esmeralda-central-aretes': ['', [['Medidas', '14 mm'], ['Esmeralda', '2 mm']]],
+    'aretes-barras-esmeraldas-plata': [350, [['Medidas', '2,5 mm'], ['Piedra', 'Canutillos de esmeralda']]],
+    'dije-barra-curva-plata': [280, [['Esmeralda', '4,5 mm']]],
+    'dije-angel-esmeralda-plata': [180, []],
+    'cadena-oro-flores': [4750, [['Largo', '45 a 50 cm']]],
+    'cadena-oro-rombos-borla': [2800, [['Largo', '45 cm']]],
+    'pulsera-flor-esmeralda': [560, [['Esmeralda', '3,5 mm']]],
+    'pulsera-gota-esmeralda': [480, [['Medidas', '6 × 4 mm']]],
+    'pulsera-estrella-esmeralda': [1280, [['Medidas', '5 mm']]],
+    'pulsera-ovalo-halo-esmeralda': [650, [['Medidas', '6 × 4 mm']]],
+    'pulsera-flor-verde-esmeralda': [250, [['Medidas', '2,8 mm']]],
+    'pulsera-halos-esmeraldas': [2880, []],
+    'anillo-solitario-esmeralda-gota-plata': [650, [['Medidas', '10 × 8 mm']]],
+    'anillo-esmeralda-rectangular-pave-plata': [590, [['Medidas', '9 × 5 mm']]],
+    'anillo-hombre-esmeralda-plata': [450, [['Esmeralda', '4 mm']]],
+    'anillo-hombre-zafiro-plata': [270, [['Piedra', 'Circón azul']]],
+    'anillo-hombre-rectangular-plata': [2200, [['Medidas', '10 × 5 mm']]],
+    'anillo-hombre-ovalo-plata': [2000, [['Medidas', '12 mm']]],
+    'anillo-hombre-baguette-plata': [650, [['Medidas', '6 × 4 mm']]],
+    'anillo-hombre-diamante-plata': [270, [['Piedra', 'Circón']]]
+  };
+  /* La piedra es circón (no zafiro ni diamante): nombre y texto corregidos. */
+  var CORRIGE = {
+    'aros-zafiros-corazon-aretes': ['Aros con Circones Azules en Corazón', 'Aros con corazones azules y circones', 'Un corazón azul que late en tu oreja. Dos circones con forma de corazón, en un azul profundo, se enlazan con la fina línea de circones de cada aro y crean un detalle tierno y elegante. Para regalar a alguien especial o para regalarte a ti.'],
+    'anillo-hombre-zafiro-plata': ['Anillo Hombre con Circón Azul', 'Circón azul redondo en marco cuadrado con ranuras laterales', 'Un azul profundo, con aire de autoridad. El circón azul redondo se asienta en un marco geométrico, y a cada lado unas ranuras horizontales le dan un carácter masculino y arquitectónico. Un anillo que impone respeto y combina con todo.'],
+    'anillo-hombre-diamante-plata': ['Anillo Hombre con Circón', 'Circón en marco cuadrado con banda ancha', 'Un brillo limpio, con carácter decidido. El circón se asienta en un marco cuadrado con ángulos marcados, y la banda se ensancha hacia sus hombros para darle fuerza a toda la pieza. Un anillo de gala o de uso diario para quien busca distinción.']
+  };
+  /* Marcadas con X por el cliente, y el topo cuadrado repetido: fuera del catálogo de la propuesta (las fotos se conservan). */
+  var FUERA = ['topos-oro-15', 'topos-disco-tallado-oro', 'amatista-lavanda-dije-oro', 'dije-halo-esmeralda-oro-blanco',
+    'dije-gota-flor-plata', 'aretes-argolla-esmeralda-central-plata', 'pulsera-pera-halo-esmeralda',
+    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro'];
+  FUERA.forEach(function (id) {
+    var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
+    if (i > -1) PRODUCTS.splice(i, 1);
+    delete CATALOG_META[id];
+  });
+  function setSpec(p, key, value) {
+    var i = (p.specs || []).findIndex(function (s) { return s[0] === key; });
+    p.specs = (p.specs || []).slice();
+    if (i > -1) p.specs[i] = [key, value]; else p.specs.push([key, value]);
+  }
+  PRODUCTS.forEach(function (p) {
+    var d = DATOS[p.id];
+    if (d) {
+      if (d[0] !== '') p.price = '$' + String(d[0] * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      d[1].forEach(function (s) { setSpec(p, s[0], s[1]); });
+    }
+    var c = CORRIGE[p.id];
+    if (c) {
+      (p.gallery || []).forEach(function (g) { if (g.alt) g.alt = g.alt.split(p.name).join(c[0]); });
+      p.name = c[0];
+      p.desc = c[2];
+      setSpec(p, 'Diseño', c[1]);
+    }
+  });
+  /* El cliente anota 925 en los Aros con Esmeraldas (antes figuraban como oro blanco). */
+  var aros = PRODUCTS.find(function (x) { return x.id === 'aros-esmeraldas-aretes'; });
+  if (aros) {
+    CATALOG_META[aros.id] = { tipo: 'aretes-y-aros', material: 'plata' };
+    aros.material = 'plata';
+    delete aros.coleccion;
+    setSpec(aros, 'Material', 'Plata 925');
+  }
+  var brillante = PRODUCTS.find(function (x) { return x.id === 'topos-brillante-bisel'; });
+  if (brillante) setSpec(brillante, 'Material', 'Oro de 18k');
+})();
+
 /* Frase de firma del cliente en todas las piezas de oro y plata: cierra la descripción, justo antes de "Disponible en inventario". */
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
