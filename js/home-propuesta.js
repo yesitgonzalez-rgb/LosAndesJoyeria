@@ -1750,7 +1750,7 @@ PRODUCTS.forEach(function (p) {
   /* Marcadas con X por el cliente, y el topo cuadrado repetido: fuera del catálogo de la propuesta (las fotos se conservan). */
   var FUERA = ['topos-oro-15', 'topos-disco-tallado-oro', 'amatista-lavanda-dije-oro', 'dije-halo-esmeralda-oro-blanco',
     'dije-gota-flor-plata', 'aretes-argolla-esmeralda-central-plata', 'pulsera-pera-halo-esmeralda',
-    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro'];
+    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23'];
   FUERA.forEach(function (id) {
     var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
     if (i > -1) PRODUCTS.splice(i, 1);
