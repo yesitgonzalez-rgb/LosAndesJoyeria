@@ -2354,7 +2354,49 @@ openCollection = function (name) {
     return;
   }
   baseOpenCollection(name);
+  toggleGiftShowcase(name === 'Regalos Especiales');
 };
+/* Regalos Especiales (2026-12-21): escaparate de 12 colecciones con rutas ya existentes.
+   Los productos propios de la colección se conservan debajo ("Ideas para regalar"). */
+var GIFT_DIR = 'assets/images/home-propuesta/';
+var GIFT_TILES = [
+  ['Anillos de mujer', 'anillos-de-mujer', 'categorias/anillos-mujer'],
+  ['Anillos de hombre', 'anillos-de-hombre', 'categorias/anillos-hombre'],
+  ['Argollas', 'argollas', 'categorias/argollas'],
+  ['Topos', 'topos', 'categorias/topos'],
+  ['Aretes y Candongas', 'aretes-y-aros', 'categorias/aretes-candongas-v2'],
+  ['Dijes y cadenas', 'dijes-y-cadenas', 'categorias/dijes-cadenas'],
+  ['Pulseras', 'pulseras', 'categorias/pulseras'],
+  ['Colecciones en Oro', 'oro', 'regalos/oro'],
+  ['Colecciones en Plata', 'plata', 'regalos/plata'],
+  ['Anillos de Compromiso', 'anillos-de-compromiso', 'ocasion-compromiso'],
+  ['Anillos de Grado', 'anillos-de-grado', 'ocasion-grado'],
+  ['Esmeraldas Colombianas', 'esmeraldas-colombianas', 'ocasion-esmeralda']
+];
+function toggleGiftShowcase(on) {
+  var detail = document.getElementById('collection-detail');
+  detail.classList.toggle('is-gifts', on);
+  var box = document.getElementById('gift-showcase');
+  if (!on) { if (box) box.hidden = true; return; }
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'gift-showcase';
+    box.innerHTML =
+      '<div class="gift-head"><p class="gift-eyebrow">Colecciones</p>' +
+      '<h2 class="gift-title">Regalos especiales</h2><span class="gold-rule" aria-hidden="true"></span>' +
+      '<p class="gift-text">Hay detalles que se convierten en recuerdos para toda la vida.</p></div>' +
+      '<div class="gift-grid">' + GIFT_TILES.map(function (g) {
+        return '<a class="gift-card" href="#/coleccion/' + g[1] + '">' +
+          '<img src="' + GIFT_DIR + g[2] + '.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">' +
+          '<span class="gift-copy"><span class="gift-name">' + g[0] + '</span>' +
+          '<span class="gift-cta">Explorar <span aria-hidden="true">→</span></span></span></a>';
+      }).join('') + '</div>' +
+      '<h3 class="gift-more">Ideas para regalar</h3>';
+    detail.insertBefore(box, document.getElementById('collection-products'));
+  }
+  box.hidden = false;
+}
+
 document.addEventListener('DOMContentLoaded', updateMaterialNav);
 
 /* "Volver" en la ficha: regresa a la página de Plata/Oro (o categoría) de donde se vino. */
