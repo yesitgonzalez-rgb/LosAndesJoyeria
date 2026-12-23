@@ -1972,7 +1972,7 @@ PRODUCTS.forEach(function (p) {
 /* Cruz de Luz: foto con modelo hombre, de último (Colección Hombre). */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'dije-cruz'; });
-  if (p && p.gallery) p.gallery = p.gallery.concat({ src: 'assets/images/products/dije-cruz/dije-cruz-modelo-hombre.png', alt: 'Cruz de Luz en un modelo' });
+  if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return !/dije-cruz-modelo\.png$/.test(g.src); }).concat({ src: 'assets/images/products/dije-cruz/dije-cruz-modelo-hombre.png', alt: 'Cruz de Luz en un modelo' });
 })();
 
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
