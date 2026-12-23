@@ -2168,12 +2168,14 @@ function renderCatalogGroups(container, items) {
     /* Pulseras: hoy solo existe su banner "en Plata"; aparece en la página de Plata y en "Todas", no en Oro ni con filtro de esmeralda. */
     var keep = c.slug === 'pulseras' && cfgC && cfgC.bannerAny && catalogState.material !== 'oro' && !catalogState.gem;
     addSection(c.slug, c.name, cfgC, list, keep);
+    /* Colección Hombre va justo después de Anillos de hombre. */
+    if (c.slug === 'anillos-de-hombre' && catalogState.material === 'plata') addSection('hombre', COLLECTION_HERO.hombre.title, COLLECTION_HERO.hombre, items.filter(function (p) { return p.coleccion === 'hombre'; }));
     if (chains.length) addSection('cadenas', 'Cadenas', CHAINS_HERO, chains);
   });
   /* Colecciones propias del material (p. ej. Oro Blanco en la página de Oro), al final. */
   Object.keys(COLLECTION_HERO).forEach(function (k) {
     var cfg = COLLECTION_HERO[k];
-    if (cfg.material !== catalogState.material) return;
+    if (cfg.material !== catalogState.material || k === 'hombre') return;
     addSection(k, cfg.title, cfg, items.filter(function (p) { return p.coleccion === k; }));
   });
 }
