@@ -799,7 +799,7 @@ tagProducts(['isabella-plata', 'destello-plata', 'silueta-plata', 'esencia-plata
   var p = PRODUCTS.find(function (x) { return x.id === 'isabella-plata'; });
   if (!p) return;
   p.desc = 'La elegancia del azul se transforma en una joya llena de encanto y distinción. Este delicado diseño presenta un zafiro natural azul en forma de lágrima, cuya tonalidad profunda y cautivadora aporta un toque de sofisticación y personalidad. Su acabado brillante realza la belleza de la piedra y crea una pieza armoniosa, ideal para quienes aprecian las gemas naturales y los diseños de elegancia atemporal.';
-  p.availability = 'Disponible en inventario';
+  p.availability = 'Elaboración sobre pedido';  /* vendido del inventario */
   p.specs = [['Piedra', 'Zafiro natural azul'], ['Forma', 'Lágrima'], ['Dimensiones', '5,1 × 5,2 mm'], ['Material', 'Plata ley 925'], ['Acabado', 'Brillante']];
 })();
 /* Texto ampliado de SILUETA. */
@@ -1791,6 +1791,8 @@ PRODUCTS.forEach(function (p) {
   var nudo = PRODUCTS.find(function (x) { return x.id === 'topos-oro-26'; });
   if (nudo) nudo.gallery.forEach(function (g) { g.src = g.src.replace('topos-oro-26-modelo.png', 'topos-oro-26-modelo-v3.png'); });
   PRODUCTS.forEach(function (x) { if (x.gallery) x.gallery.forEach(function (g) { g.src = g.src.replace('angel-candongas-modelo.png', 'angel-candongas-modelo-v2.png'); }); });
+  var elara = PRODUCTS.find(function (x) { return x.id === 'elara-plata'; });
+  if (elara) elara.gallery.forEach(function (g) { g.src = g.src.replace('elara-plata-modelo.png', 'elara-plata-modelo-v2.png'); });
   var cruzados = PRODUCTS.find(function (x) { return x.id === 'topos-cruzados-esmeralda-oro'; });
   if (cruzados) cruzados.gallery = dijeGallery('topos-cruzados-esmeralda-oro', 'Cruzados con Esmeralda', ['portada', 'angulo-1', 'modelo'], 'Topos');
   var florImperial = PRODUCTS.find(function (x) { return x.id === 'topos-oro-27'; });
