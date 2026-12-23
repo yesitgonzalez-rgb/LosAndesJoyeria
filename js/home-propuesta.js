@@ -1112,6 +1112,7 @@ var EMERALD_HERO = {
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
   if (m) { p.tipo = m.tipo; p.material = m.material; }
+  if (p.id === 'eternidad-plata') p.tambien = 'anillos-de-mujer';  /* argolla que el cliente también muestra en Anillos de mujer */
   Object.keys(COLLECTION_IDS).forEach(function (k) { if (COLLECTION_IDS[k].indexOf(p.id) > -1) p.coleccion = k; });
   if (m && m.tipo === 'dijes-y-cadenas') p.subtipo = 'dije'; /* subtipo: 'dije' o 'cadena' */
   if (p.id.indexOf('cadena-oro-') === 0) p.subtipo = 'cadena';
@@ -1799,6 +1800,8 @@ PRODUCTS.forEach(function (p) {
   if (triple) triple.gallery.forEach(function (g) { g.src = g.src.replace('topos-triple-esmeralda-plata-modelo.png', 'topos-triple-esmeralda-plata-modelo-v2.png'); });
   var firmaOro = PRODUCTS.find(function (x) { return x.id === 'signature'; });
   if (firmaOro) firmaOro.gallery = firmaOro.gallery.map(function (g) { return { src: g.src.replace('signature-modelo.png', 'signature-modelo-v2.png'), alt: g.alt }; });
+  var gabrielle = PRODUCTS.find(function (x) { return x.id === 'anillo-oro-07'; });
+  if (gabrielle) gabrielle.gallery.forEach(function (g) { g.src = g.src.replace('anillo-oro-07-modelo.png', 'anillo-oro-07-modelo-v2.png'); });
   var cruzados = PRODUCTS.find(function (x) { return x.id === 'topos-cruzados-esmeralda-oro'; });
   if (cruzados) cruzados.gallery = dijeGallery('topos-cruzados-esmeralda-oro', 'Cruzados con Esmeralda', ['portada', 'angulo-1', 'modelo'], 'Topos');
   var florImperial = PRODUCTS.find(function (x) { return x.id === 'topos-oro-27'; });
@@ -2073,7 +2076,7 @@ function renderCatalogGroups(container, items) {
   }
   HOME_CATEGORIES.forEach(function (c) {
     var cfgC = CATEGORY_HERO[c.slug];
-    var list = items.filter(function (p) { return p.tipo === c.slug && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); });
+    var list = items.filter(function (p) { return (p.tipo === c.slug || p.tambien === c.slug) && !(p.coleccion && COLLECTION_HERO[p.coleccion].material === catalogState.material); });
     var chains = [];
     if (c.slug === 'dijes-y-cadenas') {
       /* Las cadenas van en su propia sección (con su banner) justo después de los dijes. */
@@ -2131,7 +2134,7 @@ function applyCatalog() {
   if (!results) return;
   rememberCatalogHash();
   var items = PRODUCTS.filter(function (p) {
-    return p.tipo && (!catalogState.tipo || p.tipo === catalogState.tipo) &&
+    return p.tipo && (!catalogState.tipo || p.tipo === catalogState.tipo || p.tambien === catalogState.tipo) &&
       productHasMaterial(p, catalogState.material) &&
       (!catalogState.gem || p.esmeralda) &&
       (!catalogState.sub || p.subtipo === catalogState.sub);
