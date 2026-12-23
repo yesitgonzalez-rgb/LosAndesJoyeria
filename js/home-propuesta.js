@@ -1915,7 +1915,7 @@ PRODUCTS.forEach(function (p) {
 /* ISABELLA: foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'isabella-plata'; });
-  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('isabella-modelo.png', 'isabella-modelo-v2.png'), alt: g.alt }; }).concat({ src: 'assets/images/products/isabella/isabella-perfil.png', alt: 'Anillo ISABELLA, vista de perfil' });
+  if (p) p.gallery = p.gallery.filter(function (g) { return !/isabella-angulo-2/.test(g.src); }).map(function (g) { return { src: g.src.replace('isabella-modelo.png', 'isabella-modelo-v2.png'), alt: g.alt }; }).concat({ src: 'assets/images/products/isabella/isabella-perfil.png', alt: 'Anillo ISABELLA, vista de perfil' });
 })();
 
 /* SILUETA: foto de modelo nueva. */
@@ -1933,7 +1933,7 @@ PRODUCTS.forEach(function (p) {
 /* Sueño Esmeralda (antes VELISSE): tercera foto corregida (la anterior no tenía las piedras negras del aro). */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'velisse-plata'; });
-  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('velisse-angulo-2.png', 'velisse-angulo-2-v2.png'), alt: g.alt }; });
+  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('velisse-angulo-2.png', 'velisse-angulo-2-v2.png').replace('velisse-modelo.png', 'velisse-modelo-v2.png'), alt: g.alt }; });
 })();
 
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
