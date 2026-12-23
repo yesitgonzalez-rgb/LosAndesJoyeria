@@ -1912,6 +1912,37 @@ PRODUCTS.forEach(function (p) {
   });
 })();
 
+/* ISABELLA: foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'isabella-plata'; });
+  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('isabella-modelo.png', 'isabella-modelo-v2.png'), alt: g.alt }; }).concat({ src: 'assets/images/products/isabella/isabella-perfil.png', alt: 'Anillo ISABELLA, vista de perfil' });
+})();
+
+/* SILUETA: foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'silueta-plata'; });
+  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace(/silueta-modelo(-v2)?\.png/, 'silueta-modelo-v3.png'), alt: g.alt }; });
+})();
+
+/* Elegancia Real (antes ESENCIA): precio nuevo indicado por el cliente (antes $1.000.000). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'esencia-plata'; });
+  if (p) p.price = '$550.000';
+})();
+
+/* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
+  if (!p) return;
+  var base = 'assets/images/products/solenne/';
+  p.img = base + 'solenne-angulo-1.png';
+  p.gallery = [
+    { src: p.img, alt: 'Anillo Armonía Natural, vista frontal' },
+    { src: base + 'solenne-angulo-2.png', alt: 'Anillo Armonía Natural, otro ángulo' },
+    { src: base + 'solenne-modelo-v2.png', alt: 'Anillo Armonía Natural en la mano de una modelo' }
+  ];
+})();
+
 /* Cabecera de categoría (banner + texto de entrada). 'banner' vacío = solo el texto, sin imagen.
    Banner recomendado: 2072 × 759 px, igual que el del Home y el de plata.
    El banner de dijes dice "Plata 925", por eso solo se usa en la página de Plata. */
