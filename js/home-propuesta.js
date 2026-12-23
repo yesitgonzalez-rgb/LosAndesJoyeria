@@ -1987,6 +1987,12 @@ PRODUCTS.forEach(function (p) {
   if (p) p.tipo = 'anillos-de-hombre';
 })();
 
+/* Aretes Silver Glow: foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'silver-glow-aretes'; });
+  if (p && p.gallery) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('silver-glow-aretes-modelo.png', 'silver-glow-aretes-modelo-v2.png'), alt: g.alt }; });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
