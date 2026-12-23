@@ -1805,6 +1805,41 @@ PRODUCTS.forEach(function (p) {
   if (florImperial) florImperial.gallery.forEach(function (g) { g.src = g.src.replace('topos-oro-27-modelo.png', 'topos-oro-27-modelo-v2.png'); });
 })();
 
+/* Nombres nuevos de los anillos de mujer en plata (lista del cliente, repartida al azar).
+   ISABELLA y SILUETA no llevan esmeralda y conservan su nombre. */
+(function () {
+  var nuevos = {
+    'dafne-plata': 'Esencia Andina',
+    'liora-plata': 'Brillo Esmeralda',
+    'azahara-plata': 'Alma Verde',
+    'ondina-plata': 'Tesoro de los Andes',
+    'anillo-esmeralda-rectangular-pave-plata': 'Luz de Montaña',
+    'nerea-plata': 'Encanto Imperial',
+    'armonia-plata': 'Destello Andino',
+    'elara-plata': 'Verde Celestial',
+    'solenne-plata': 'Armonía Natural',
+    'serena-plata': 'Aura Esmeralda',
+    'siena-plata': 'Aurora Verde',
+    'calista-plata': 'Dulce Esmeralda',
+    'prestige-plata': 'Belleza Eterna',
+    'esencia-plata': 'Elegancia Real',
+    'destello-plata': 'Encanto de Luna',
+    'velisse-plata': 'Sueño Esmeralda',
+    'kiara-plata': 'Brisa de Primavera',
+    'anillo-solitario-esmeralda-gota-plata': 'Nobleza Verde',
+    'nacar-plata': 'Luz de Aurora',
+    'amoria-plata': 'Delicadeza Andina'
+  };
+  PRODUCTS.forEach(function (p) {
+    var n = nuevos[p.id];
+    if (!n) return;
+    var antes = p.name.replace(' (provisional)', '');
+    p.name = n;
+    if (p.desc) p.desc = p.desc.split(antes.toUpperCase()).join(n.toUpperCase());
+    if (p.gallery) p.gallery = p.gallery.map(function (g) { return { src: g.src, alt: String(g.alt || '').split(antes).join(n) }; });
+  });
+})();
+
 /* Frase de firma del cliente en todas las piezas de oro y plata: cierra la descripción, justo antes de "Disponible en inventario". */
 PRODUCTS.forEach(function (p) {
   var m = CATALOG_META[p.id];
