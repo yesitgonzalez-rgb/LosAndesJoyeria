@@ -1981,6 +1981,12 @@ PRODUCTS.forEach(function (p) {
   if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return !/eternidad-modelo\.png$/.test(g.src); }).concat({ src: 'assets/images/products/eternidad/eternidad-modelo-hombre.png', alt: 'Anillo ETERNIDAD en la mano de un modelo' });
 })();
 
+/* ETERNIDAD pasa de Argollas a Anillos de hombre (sigue también en Anillos de mujer). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'eternidad-plata'; });
+  if (p) p.tipo = 'anillos-de-hombre';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
@@ -2167,6 +2173,8 @@ function renderCatalogGroups(container, items) {
     }
     /* Pulseras: hoy solo existe su banner "en Plata"; aparece en la página de Plata y en "Todas", no en Oro ni con filtro de esmeralda. */
     var keep = c.slug === 'pulseras' && cfgC && cfgC.bannerAny && catalogState.material !== 'oro' && !catalogState.gem;
+    /* La argolla ETERNIDAD va de última, junto a los anillos de hombre. */
+    if (c.slug === 'anillos-de-hombre') list = list.slice().sort(function (a, b) { return (a.id === 'eternidad-plata') - (b.id === 'eternidad-plata'); });
     addSection(c.slug, c.name, cfgC, list, keep);
     /* Colección Hombre va justo después de Anillos de hombre. */
     if (c.slug === 'anillos-de-hombre' && catalogState.material === 'plata') addSection('hombre', COLLECTION_HERO.hombre.title, COLLECTION_HERO.hombre, items.filter(function (p) { return p.coleccion === 'hombre'; }));
