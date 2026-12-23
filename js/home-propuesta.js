@@ -1975,6 +1975,12 @@ PRODUCTS.forEach(function (p) {
   if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return !/dije-cruz-modelo\.png$/.test(g.src); }).concat({ src: 'assets/images/products/dije-cruz/dije-cruz-modelo-hombre.png', alt: 'Cruz de Luz en un modelo' });
 })();
 
+/* ETERNIDAD: foto en la mano de un modelo hombre, de último. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'eternidad-plata'; });
+  if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return !/eternidad-modelo\.png$/.test(g.src); }).concat({ src: 'assets/images/products/eternidad/eternidad-modelo-hombre.png', alt: 'Anillo ETERNIDAD en la mano de un modelo' });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
