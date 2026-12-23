@@ -444,3 +444,90 @@ body.cart-open { overflow: hidden; }
 #collection-products { scroll-margin-top: 92px; }
 @media (min-width: 900px) { .compromiso-banner .gift-banner-hit { left: 38.2%; top: 77.4%; width: 28.8%; height: 8.6%; } }
 @media (min-width: 900px) { .argollas-banner .gift-banner-hit { left: 43.2%; top: 75.4%; width: 23.6%; height: 8.4%; } }
+
+/* Tarjetas de categoría (Colecciones en Oro del Home) */
+.category-card { display: block; color: inherit; text-decoration: none; overflow: hidden; }
+.category-card-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---------- Botón EVA dorado (esmeralda recortada de la imagen de referencia) ---------- */
+.eva-trigger#eva-trigger {
+  position: relative; flex: none; gap: 7px; height: 46px; padding: 0 14px 0 10px; border-radius: 100px;
+  color: #0b0b0b; letter-spacing: 0; white-space: nowrap; border: 1px solid #b8860b;
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgba(255, 252, 214, .95), rgba(255, 252, 214, 0) 55%),
+    linear-gradient(180deg, #ffe680 0%, #f8cf3e 45%, #e9b41c 72%, #f7d04a 100%);
+  box-shadow: inset 0 0 0 1.5px #fff1a8, inset 0 0 0 3px rgba(176, 124, 8, .55), inset 0 -3px 5px rgba(150, 100, 0, .35),
+    0 2px 0 #a97c0c, 0 8px 16px -8px rgba(160, 112, 10, .7);
+}
+.eva-trigger#eva-trigger::after {
+  content: ""; position: absolute; right: 8px; top: -3px; width: 12px; height: 12px; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 14%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(#fff, #fff) center / 100% 1px no-repeat, linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
+}
+.eva-gem { display: block; width: 32px; height: 26px; flex: none; filter: drop-shadow(0 0 3px rgba(255, 250, 190, .95)); }
+.eva-sep { width: 2px; height: 26px; flex: none; border-radius: 2px; background: linear-gradient(180deg, #fff3b0, #a97c0c 50%, #fff3b0); }
+.eva-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.eva-word { font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+.eva-sub { margin-top: 3px; font-size: 10px; font-weight: 600; }
+/* Celular: mismo contenido, proporciones compactas. */
+@media (max-width: 599px) {
+  .eva-trigger#eva-trigger { height: 44px; gap: 5px; padding: 0 9px 0 7px; }
+  .eva-gem { width: 24px; height: 20px; }
+  .eva-sep { height: 24px; }
+  .eva-word { font-size: 16px; }
+  .eva-sub { font-size: 9px; }
+}
+@media (max-width: 359px) {
+  .header-inner { padding: 0 8px; }
+  .header-right { gap: 5px; }
+  .eva-trigger#eva-trigger { gap: 3px; padding: 0 6px 0 5px; }
+  .eva-gem { width: 18px; height: 15px; }
+  .eva-sep { width: 1px; }
+  .eva-sub { font-size: 8.5px; }
+}
+
+/* Ondas luminosas detrás del botón EVA: dos anillos desfasados; el botón no se mueve. */
+.eva-wave {
+  position: absolute; inset: 0; border-radius: 100px; border: 2px solid #e9b41c; z-index: -1; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 8px 1px rgba(248, 207, 62, .75); animation: evaWave 2.8s ease-out infinite;
+}
+.eva-wave + .eva-wave { animation-delay: 1.4s; }
+@keyframes evaWave { 0% { inset: 0; opacity: .9; } 70% { opacity: .35; } 100% { inset: -9px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .eva-wave { display: none; } }
+
+/* Menú en pantallas intermedias: cada enlace en una sola línea junto al botón EVA. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .header-inner { padding: 0 14px; }
+  .header-right { gap: 8px; }
+  .top-nav { gap: 2px; }
+  .top-nav-link { padding: 9px 7px; font-size: 12.5px; letter-spacing: 0; white-space: nowrap; }
+}
+
+/* Tableta (768–899 px): no caben el menú superior y el botón EVA; se usa el menú inferior, como en celular. */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  body { padding-bottom: calc(var(--nav-h) + 12px); }
+  .top-nav { display: none; }
+  .bottom-nav { display: flex; }
+  .wa-float { bottom: calc(var(--nav-h) + 16px); }
+  .propuesta-tag { bottom: calc(var(--nav-h) + 10px); }
+  .la-xmas-music { bottom: calc(var(--nav-h) + 82px); }
+}
+
+/* Botón "Hablar con EVA" del Home: la misma identidad del botón superior, con un reflejo suave en vez de ondas. */
+.eva-invite-btn#eva-invite-btn {
+  position: relative; overflow: hidden; gap: 10px; min-height: 52px; padding: 10px 24px 10px 18px; white-space: nowrap;
+  color: #0b0b0b; font-size: 13px; font-weight: 800; border: 1px solid #b8860b;
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgba(255, 252, 214, .95), rgba(255, 252, 214, 0) 55%),
+    linear-gradient(180deg, #ffe680 0%, #f8cf3e 45%, #e9b41c 72%, #f7d04a 100%);
+  box-shadow: inset 0 0 0 1.5px #fff1a8, inset 0 0 0 3px rgba(176, 124, 8, .55), inset 0 -3px 5px rgba(150, 100, 0, .35),
+    0 2px 0 #a97c0c, 0 8px 18px -8px rgba(248, 207, 62, .8);
+}
+.eva-invite-btn .eva-gem { width: 34px; height: 28px; }
+.eva-invite-btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7), rgba(255, 255, 255, 0));
+  transform: skewX(-18deg); animation: evaShine 4.2s ease-in-out infinite;
+}
+@keyframes evaShine { 0%, 55% { left: -40%; } 90%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .eva-invite-btn::after { display: none; } }

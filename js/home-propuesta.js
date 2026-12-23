@@ -1750,7 +1750,7 @@ PRODUCTS.forEach(function (p) {
   /* Marcadas con X por el cliente, y el topo cuadrado repetido: fuera del catálogo de la propuesta (las fotos se conservan). */
   var FUERA = ['topos-oro-15', 'topos-disco-tallado-oro', 'amatista-lavanda-dije-oro', 'dije-halo-esmeralda-oro-blanco',
     'dije-gota-flor-plata', 'aretes-argolla-esmeralda-central-plata', 'pulsera-pera-halo-esmeralda',
-    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23'];
+    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23', 'topos-oro-10', 'topos-oro-19'];
   FUERA.forEach(function (id) {
     var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
     if (i > -1) PRODUCTS.splice(i, 1);
@@ -1785,6 +1785,16 @@ PRODUCTS.forEach(function (p) {
   }
   var brillante = PRODUCTS.find(function (x) { return x.id === 'topos-brillante-bisel'; });
   if (brillante) setSpec(brillante, 'Material', 'Oro de 18k');
+  if (brillante) brillante.gallery[1].src = 'assets/images/products/topos-brillante-bisel/topos-brillante-bisel-modelo-v2.png';
+  var trio = PRODUCTS.find(function (x) { return x.id === 'topos-trio-diamantes-oro'; });
+  if (trio) trio.gallery.forEach(function (g) { g.src = g.src.replace('topos-trio-diamantes-oro-modelo.png', 'topos-trio-diamantes-oro-modelo-v2.png'); });
+  var nudo = PRODUCTS.find(function (x) { return x.id === 'topos-oro-26'; });
+  if (nudo) nudo.gallery.forEach(function (g) { g.src = g.src.replace('topos-oro-26-modelo.png', 'topos-oro-26-modelo-v3.png'); });
+  PRODUCTS.forEach(function (x) { if (x.gallery) x.gallery.forEach(function (g) { g.src = g.src.replace('angel-candongas-modelo.png', 'angel-candongas-modelo-v2.png'); }); });
+  var cruzados = PRODUCTS.find(function (x) { return x.id === 'topos-cruzados-esmeralda-oro'; });
+  if (cruzados) cruzados.gallery = dijeGallery('topos-cruzados-esmeralda-oro', 'Cruzados con Esmeralda', ['portada', 'angulo-1', 'modelo'], 'Topos');
+  var florImperial = PRODUCTS.find(function (x) { return x.id === 'topos-oro-27'; });
+  if (florImperial) florImperial.gallery.forEach(function (g) { g.src = g.src.replace('topos-oro-27-modelo.png', 'topos-oro-27-modelo-v2.png'); });
 })();
 
 /* Frase de firma del cliente en todas las piezas de oro y plata: cierra la descripción, justo antes de "Disponible en inventario". */
@@ -2645,10 +2655,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }).filter(Boolean);
   renderProductCards(document.getElementById('silver-grid'), items);
 
-  var goldItems = GOLD_SHOWCASE_IDS.map(function (id) {
-    return PRODUCTS.find(function (p) { return p.id === id; });
-  }).filter(Boolean);
-  renderProductCards(document.getElementById('gold-grid'), goldItems);
+  renderGoldCategoryCards(document.getElementById('gold-grid'));
 
   /* Paso 2: WhatsApp del bloque de diseño a la medida. */
   var customText = encodeURIComponent('Hola, me gustaría crear una joya a medida. ¿Me pueden asesorar?');
@@ -2818,7 +2825,7 @@ var LA_CART = (function () {
         '<img src="' + esc(p.img) + '" alt="" width="72" height="72" loading="lazy">' +
         '<div class="cart-item-info"><p class="cart-item-name">' + esc(p.name) + '</p>' +
           '<p class="cart-item-desc">' + esc(summary(p)) + '</p>' +
-          '<p class="cart-item-price">' + (a ? money(a) : 'Precio por confirmar') + '</p>' +
+          '<p class="cart-item-price">' + (a ? money(a) : 'Pendiente de cotización') + '</p>' +
           '<div class="cart-qty"><button type="button" data-cart="dec" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
             '<span aria-live="polite">' + i.qty + '</span>' +
             '<button type="button" data-cart="inc" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div></div>' +
@@ -2827,8 +2834,8 @@ var LA_CART = (function () {
     }).join('');
     var t = totals();
     foot.innerHTML =
-      '<div class="cart-total"><span>Total</span><strong>' + money(t.sum) + '</strong></div>' +
-      (t.pending ? '<p class="cart-note">' + t.pending + (t.pending === 1 ? ' pieza' : ' piezas') + ' sin precio publicado: el valor se confirma por WhatsApp y no está incluido en el total.</p>' : '') +
+      (!t.pending || t.sum ? '<div class="cart-total"><span>' + (t.pending ? 'Subtotal' : 'Total') + '</span><strong>' + money(t.sum) + '</strong></div>' : '') +
+      (t.pending ? '<p class="cart-note">' + t.pending + (t.pending === 1 ? ' pieza pendiente' : ' piezas pendientes') + ' de cotización' + (t.sum ? ', no incluida' + (t.pending === 1 ? '' : 's') + ' en el subtotal' : '') + '. El valor se confirma por WhatsApp.</p>' : '') +
       '<p class="cart-note">Sujeto a disponibilidad en inventario. Te confirmamos el pedido y el envío por WhatsApp.</p>' +
       '<button class="btn btn-primary cart-checkout" type="button" data-cart="checkout">Enviar pedido por WhatsApp</button>' +
       '<button class="cart-clear" type="button" data-cart="clear">Vaciar carrito</button>';
@@ -2876,14 +2883,20 @@ var LA_CART = (function () {
   /* Cierre del pedido. Punto de conexión de la pasarela de pago: reemplazar este método. */
   function checkoutWhatsApp() {
     var v = valid(); if (!v.length) return;
-    var t = totals();
-    var lines = ['Hola, quisiera hacer este pedido en Joyería Los Andes:', ''];
+    var t = totals(), priced = [], pending = [];
     v.forEach(function (i) {
       var p = product(i.id), a = amount(p);
-      lines.push('• ' + p.name + ' x' + i.qty + ' — ' + (a ? money(a * i.qty) : 'precio por confirmar'));
-      lines.push('   ' + summary(p));
+      var line = ['• ' + p.name, '   Cantidad: ' + i.qty];
+      if (a) line.push('   Precio unitario: ' + money(a), '   Valor: ' + money(a * i.qty));
+      line.push('   ' + summary(p));
+      (a ? priced : pending).push(line.join('\n'));
     });
-    lines.push('', 'Total: ' + money(t.sum) + (t.pending ? ' (más ' + t.pending + (t.pending === 1 ? ' pieza' : ' piezas') + ' con precio por confirmar)' : ''), '', '¿Me confirman disponibilidad y forma de pago y envío?');
+    var lines = ['Hola, quisiera enviar esta solicitud de compra a Joyería Los Andes:'];
+    if (priced.length) lines.push('', priced.join('\n'));
+    if (pending.length) lines.push('', 'PENDIENTES DE COTIZACIÓN:', pending.join('\n'));
+    if (!t.pending) lines.push('', 'Total: ' + money(t.sum));
+    else if (t.sum) lines.push('', 'Subtotal (solo piezas con precio): ' + money(t.sum), 'El total se confirma al cotizar las piezas pendientes.');
+    lines.push('', 'Entiendo que esta solicitud está sujeta a confirmación de disponibilidad y condiciones comerciales. ¿Me ayudan a confirmarla?');
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   }
 
@@ -2945,3 +2958,93 @@ document.addEventListener('click', function (e) {
   v.play().catch(function () { /* si el navegador lo bloquea, la persona usa los controles */ });
   v.addEventListener('ended', function () { frame.classList.remove('is-playing'); v.remove(); });
 });
+
+
+/* ---------- WhatsApp según el lugar de la tienda ----------
+   Un solo mensaje según la ruta (inicio, colección o ficha) para el botón flotante y la opción de EVA. */
+(function () {
+  var BASE = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=';
+
+  function currentProduct() {
+    var r = parseRoute();
+    return r.view === 'producto' ? PRODUCTS.find(function (p) { return p.id === r.arg; }) : null;
+  }
+  function productMessage(p) {
+    var lines = ['Hola, estoy interesado en esta joya de Joyería Los Andes:', 'Producto: ' + p.name.replace(/\s*\(provisional\)/i, '')];
+    if (/^\s*\$/.test(p.price)) lines.push('Precio publicado: ' + p.price.replace(/\s*PCO\s*$/, ''));
+    lines.push('¿Podrían brindarme más información?');
+    return lines.join('\n');
+  }
+  function collectionName(arg) {
+    if (arg === 'oro' || arg === 'plata') return 'joyas en ' + (arg === 'oro' ? 'Oro' : 'Plata');
+    if (arg === 'esmeraldas-colombianas') return 'Esmeraldas Colombianas';
+    var known = HOME_CATEGORIES.concat(COLLECTIONS).find(function (c) { return c.slug === arg || (c.name && slugify(c.name) === arg); });
+    if (known) return known.label || known.name || known.title;
+    if (arg) return arg.replace(/-/g, ' ');
+    var type = HOME_CATEGORIES.find(function (c) { return c.slug === catalogState.tipo; });
+    if (type) return type.label || type.name || type.title;
+    return catalogState.material ? collectionName(catalogState.material) : '';
+  }
+  function contextMessage() {
+    var r = parseRoute(), p = currentProduct();
+    if (p) return productMessage(p);
+    if (r.view === 'coleccion') {
+      var n = collectionName(r.arg);
+      return 'Hola, estoy interesado en conocer más sobre ' + (n ? 'la colección de ' + n : 'las colecciones') + ' de Joyería Los Andes.';
+    }
+    if (r.view === 'home') return 'Hola, vengo de la página de inicio de Joyería Los Andes y quisiera más información.';
+    return 'Hola, quisiera más información sobre las joyas de Joyería Los Andes.';
+  }
+  function url() { return BASE + encodeURIComponent(contextMessage()); }
+
+  /* Ficha: mismo formato, con o sin precio publicado. */
+  var basePopulate = populateProduct;
+  populateProduct = function (id) {
+    basePopulate(id);
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (p) document.getElementById('pd-whatsapp').href = BASE + encodeURIComponent(productMessage(p));
+  };
+
+  function start() {
+    var float = document.querySelector('.wa-float');
+    function sync() { if (float) float.href = url(); }
+    if (float) {
+      ['pointerdown', 'focus', 'click'].forEach(function (ev) { float.addEventListener(ev, sync); });
+      window.addEventListener('hashchange', sync);
+      sync();
+    }
+    var wrap = document.getElementById('eva-options');
+    if (wrap && !document.getElementById('eva-advisor')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'eva-advisor'; b.className = 'eva-option';
+      b.innerHTML = '<span class="eva-option-icon" aria-hidden="true">💬</span>' +
+        '<span class="eva-option-label">Hablar con un asesor</span>' +
+        '<span class="eva-option-arrow" aria-hidden="true">→</span>';
+      b.addEventListener('click', function () {
+        window.open(url(), '_blank', 'noopener');
+        closeEva();
+      });
+      wrap.appendChild(b);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+
+/* ---------- Home: "Colecciones en Oro" como accesos por categoría ----------
+   Cada tarjeta abre la página de Oro y baja hasta esa categoría (mismo salto que el menú del encabezado). */
+function renderGoldCategoryCards(grid) {
+  var dir = 'assets/images/home-propuesta/oro-categorias/';
+  var cards = [
+    { name: 'Anillos', group: 'anillos-de-mujer', img: 'anillos' },
+    { name: 'Dijes y cadenas', group: 'dijes-y-cadenas', img: 'dijes-cadenas' },
+    { name: 'Topos', group: 'topos', img: 'topos' },
+    { name: 'Aretes y candongas', group: 'aretes-y-aros', img: 'candongas' }
+  ];
+  grid.innerHTML = cards.map(function (c) {
+    return '<a class="product-card category-card" href="#/coleccion/oro" data-jump-group="' + c.group + '" aria-label="Ver ' + c.name + ' en oro">' +
+      '<img class="category-card-img" src="' + dir + c.img + '.webp" alt="' + c.name + ' en oro de 18K" width="720" height="900" loading="lazy" decoding="async">' +
+      '<div class="product-copy"><p class="p-name">' + c.name + '</p>' +
+        '<span class="p-btn">Ver colección <span class="p-btn-arrow">&#8594;</span></span></div></a>';
+  }).join('');
+}
