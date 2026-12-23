@@ -1057,7 +1057,7 @@ tagProducts(['cadena-oro-rombos-borla', 'cadena-oro-flores'], 'dijes-y-cadenas',
 tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
-var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'dije-halo-esmeralda-oro-blanco'] };
+var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'dije-halo-esmeralda-oro-blanco'], 'hombre': ['dije-cruz'] };
 
 /* Material unificado: toda pieza de plata muestra "Plata 925". Lo que acompañaba al material
    (baño de rodio, acabado, técnica) pasa a su propia línea. Excepción: Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
@@ -1082,6 +1082,7 @@ var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'hug
   });
 })();
 var COLLECTION_HERO = {
+  'hombre': { material: 'plata', title: 'Colección Hombre' },
   'oro-blanco': {
     material: 'oro',
     banner: 'assets/images/home-propuesta/banner-oro-blanco.jpg',
@@ -1960,6 +1961,18 @@ PRODUCTS.forEach(function (p) {
     { src: base + 'angulo-v2.png', alt: 'Anillo Aurel, otro ángulo' },
     { src: base + 'modelo.png', alt: 'Anillo Aurel en la mano de una modelo' }
   ];
+})();
+
+/* Precios de los dos aros en plata, indicados por el cliente. */
+(function () {
+  var precios = { 'aros-esmeraldas-aretes': '$1.300.000', 'aros-esmeralda-central-aretes': '$250.000' };
+  PRODUCTS.forEach(function (p) { if (precios[p.id]) p.price = precios[p.id]; });
+})();
+
+/* Cruz de Luz: foto con modelo hombre, de último (Colección Hombre). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dije-cruz'; });
+  if (p && p.gallery) p.gallery = p.gallery.concat({ src: 'assets/images/products/dije-cruz/dije-cruz-modelo-hombre.png', alt: 'Cruz de Luz en un modelo' });
 })();
 
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
