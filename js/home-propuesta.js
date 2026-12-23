@@ -1930,6 +1930,12 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$550.000';
 })();
 
+/* Sueño Esmeralda (antes VELISSE): tercera foto corregida (la anterior no tenía las piedras negras del aro). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'velisse-plata'; });
+  if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('velisse-angulo-2.png', 'velisse-angulo-2-v2.png'), alt: g.alt }; });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
