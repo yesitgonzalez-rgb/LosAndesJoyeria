@@ -2650,10 +2650,7 @@ document.addEventListener('DOMContentLoaded', function () {
     essenceGrid.appendChild(card);
   });
 
-  var items = SILVER_SHOWCASE_IDS.map(function (id) {
-    return PRODUCTS.find(function (p) { return p.id === id; });
-  }).filter(Boolean);
-  renderProductCards(document.getElementById('silver-grid'), items);
+  renderSilverCategoryCards(document.getElementById('silver-grid'));
 
   renderGoldCategoryCards(document.getElementById('gold-grid'));
 
@@ -3033,6 +3030,22 @@ document.addEventListener('click', function (e) {
 
 /* ---------- Home: "Colecciones en Oro" como accesos por categoría ----------
    Cada tarjeta abre la página de Oro y baja hasta esa categoría (mismo salto que el menú del encabezado). */
+function renderSilverCategoryCards(grid) {
+  var dir = 'assets/images/home-propuesta/plata-categorias/';
+  var cards = [
+    { name: 'Anillos', group: 'anillos-de-mujer', img: 'anillos' },
+    { name: 'Dijes y cadenas', group: 'dijes-y-cadenas', img: 'dijes-cadenas' },
+    { name: 'Aretes y topos', group: 'aretes-y-aros', img: 'aretes' },
+    { name: 'Pulseras', group: 'pulseras', img: 'pulseras' }
+  ];
+  grid.innerHTML = cards.map(function (c) {
+    return '<a class="product-card category-card" href="#/coleccion/plata" data-jump-group="' + c.group + '" aria-label="Ver ' + c.name + ' en plata">' +
+      '<img class="category-card-img" src="' + dir + c.img + '.webp" alt="' + c.name + ' en plata 925" width="720" height="900" loading="lazy" decoding="async">' +
+      '<div class="product-copy"><p class="p-name">' + c.name + '</p>' +
+        '<span class="p-btn">Ver colección <span class="p-btn-arrow">&#8594;</span></span></div></a>';
+  }).join('');
+}
+
 function renderGoldCategoryCards(grid) {
   var dir = 'assets/images/home-propuesta/oro-categorias/';
   var cards = [
