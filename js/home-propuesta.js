@@ -1949,6 +1949,19 @@ PRODUCTS.forEach(function (p) {
   ];
 })();
 
+/* Aurel: portada y ángulo nuevos del cliente (la modelo se conserva, de último). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'aurel-plata'; });
+  if (!p) return;
+  var base = 'assets/images/products/aurel-plata/aurel-plata-';
+  p.img = base + 'portada-v2.png';
+  p.gallery = [
+    { src: p.img, alt: 'Anillo Aurel, vista frontal' },
+    { src: base + 'angulo-v2.png', alt: 'Anillo Aurel, otro ángulo' },
+    { src: base + 'modelo.png', alt: 'Anillo Aurel en la mano de una modelo' }
+  ];
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
