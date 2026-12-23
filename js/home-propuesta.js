@@ -1793,6 +1793,12 @@ PRODUCTS.forEach(function (p) {
   PRODUCTS.forEach(function (x) { if (x.gallery) x.gallery.forEach(function (g) { g.src = g.src.replace('angel-candongas-modelo.png', 'angel-candongas-modelo-v2.png'); }); });
   var elara = PRODUCTS.find(function (x) { return x.id === 'elara-plata'; });
   if (elara) elara.gallery.forEach(function (g) { g.src = g.src.replace('elara-plata-modelo.png', 'elara-plata-modelo-v2.png'); });
+  var halo = PRODUCTS.find(function (x) { return x.id === 'oval-halo-topos'; });
+  if (halo) halo.gallery.forEach(function (g) { g.src = g.src.replace('oval-halo-topos-modelo.png', 'oval-halo-topos-modelo-v2.png'); });
+  var triple = PRODUCTS.find(function (x) { return x.id === 'topos-triple-esmeralda-plata'; });
+  if (triple) triple.gallery.forEach(function (g) { g.src = g.src.replace('topos-triple-esmeralda-plata-modelo.png', 'topos-triple-esmeralda-plata-modelo-v2.png'); });
+  var firmaOro = PRODUCTS.find(function (x) { return x.id === 'signature'; });
+  if (firmaOro) firmaOro.gallery = firmaOro.gallery.map(function (g) { return { src: g.src.replace('signature-modelo.png', 'signature-modelo-v2.png'), alt: g.alt }; });
   var cruzados = PRODUCTS.find(function (x) { return x.id === 'topos-cruzados-esmeralda-oro'; });
   if (cruzados) cruzados.gallery = dijeGallery('topos-cruzados-esmeralda-oro', 'Cruzados con Esmeralda', ['portada', 'angulo-1', 'modelo'], 'Topos');
   var florImperial = PRODUCTS.find(function (x) { return x.id === 'topos-oro-27'; });
