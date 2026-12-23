@@ -1915,7 +1915,7 @@ PRODUCTS.forEach(function (p) {
 /* ISABELLA: foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'isabella-plata'; });
-  if (p) p.gallery = p.gallery.filter(function (g) { return !/isabella-angulo-2/.test(g.src); }).map(function (g) { return { src: g.src.replace('isabella-modelo.png', 'isabella-modelo-v2.png'), alt: g.alt }; }).concat({ src: 'assets/images/products/isabella/isabella-perfil.png', alt: 'Anillo ISABELLA, vista de perfil' });
+  if (p) p.gallery = p.gallery.filter(function (g) { return !/isabella-angulo-2/.test(g.src); }).map(function (g) { return { src: g.src.replace('isabella-modelo.png', 'isabella-modelo-v2.png'), alt: g.alt }; }).concat({ src: 'assets/images/products/isabella/isabella-perfil.png', alt: 'Anillo ISABELLA, vista de perfil' }).sort(function (a, b) { return /modelo/.test(a.src) - /modelo/.test(b.src); });
 })();
 
 /* SILUETA: foto de modelo nueva. */
@@ -1934,6 +1934,19 @@ PRODUCTS.forEach(function (p) {
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'velisse-plata'; });
   if (p) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('velisse-angulo-2.png', 'velisse-angulo-2-v2.png').replace('velisse-modelo.png', 'velisse-modelo-v3.png'), alt: g.alt }; });
+})();
+
+/* Esencia Andina (antes Dafne): las tres fotos nuevas del cliente. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dafne-plata'; });
+  if (!p) return;
+  var base = 'assets/images/products/dafne-plata/dafne-plata-';
+  p.img = base + 'portada-v2.png';
+  p.gallery = [
+    { src: p.img, alt: 'Anillo Esencia Andina, vista frontal' },
+    { src: base + 'angulo-v2.png', alt: 'Anillo Esencia Andina, otro ángulo' },
+    { src: base + 'modelo-v2.png', alt: 'Anillo Esencia Andina en la mano de una modelo' }
+  ];
 })();
 
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
