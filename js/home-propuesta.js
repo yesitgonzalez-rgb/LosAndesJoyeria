@@ -2035,6 +2035,14 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$150.000';
 })();
 
+/* Lluvia de Estrellas: precio nuevo y bajo pedido. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'lluvia-de-estrellas-aretes'; });
+  if (!p) return;
+  p.price = '$350.000';
+  p.availability = 'Disponibilidad bajo pedido';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
