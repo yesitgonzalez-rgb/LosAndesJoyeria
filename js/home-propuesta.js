@@ -2109,6 +2109,12 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$350.000';
 })();
 
+/* Dije Árbol de la Vida: precio confirmado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'arbol-de-la-vida-dije'; });
+  if (p) p.price = '$1.700.000';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
