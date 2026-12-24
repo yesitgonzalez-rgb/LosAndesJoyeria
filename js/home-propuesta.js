@@ -2021,6 +2021,20 @@ PRODUCTS.forEach(function (p) {
   if ((p.tipo === 'aretes-y-aros' || p.tipo === 'topos') && !p.availability) p.availability = 'Disponible en inventario';
 });
 
+/* Aretes Belleza Eterna: precio nuevo y bajo pedido. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'perla-de-luz-aretes'; });
+  if (!p) return;
+  p.price = '$600.000';
+  p.availability = 'Disponibilidad bajo pedido';
+})();
+
+/* Brillo de Luna: precio nuevo. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'primavera-aretes'; });
+  if (p) p.price = '$150.000';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
