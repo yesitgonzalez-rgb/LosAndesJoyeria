@@ -2067,6 +2067,31 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$170.000';
 })();
 
+/* Dije Infinito: precio confirmado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'infinito-dije'; });
+  if (!p) return;
+  p.price = '$370.000';
+  p.availability = 'Disponible en inventario';
+})();
+
+/* Mariposa Encanto: precio y sin la foto del juego. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'mariposa-encanto-dije'; });
+  if (!p) return;
+  p.price = '$270.000';
+  p.gallery = p.gallery.filter(function (g) { return g.src.indexOf('-set.png') < 0; });
+})();
+
+/* Dije Luna: precio y medidas corregidas. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dije-esmeralda-rectangular'; });
+  if (!p) return;
+  p.price = '$590.000';
+  p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('dije-esmeralda-rectangular-modelo.png', 'dije-esmeralda-rectangular-modelo-v2.png'), alt: g.alt }; });
+  p.specs = p.specs.filter(function (x) { return x[0] !== 'Ancho'; }).map(function (x) { return x[0] === 'Longitud' ? ['Longitud', '6 x 4 mm'] : x; });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
