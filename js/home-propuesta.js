@@ -2092,6 +2092,23 @@ PRODUCTS.forEach(function (p) {
   p.specs = p.specs.filter(function (x) { return x[0] !== 'Ancho'; }).map(function (x) { return x[0] === 'Longitud' ? ['Longitud', '6 x 4 mm'] : x; });
 })();
 
+/* Aretes Étoile (antes Mariposa Real): nombre y fotos nuevas. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'topos-oro-25'; });
+  if (!p) return;
+  p.desc = (p.desc || '').split(p.name).join('Étoile');
+  p.name = 'Étoile';
+  var d = 'assets/images/products/topos-oro-25/topos-oro-25-';
+  p.img = d + 'portada-v2.png';
+  p.gallery = ['portada-v2', 'angulo-1-v2', 'angulo-2-v2', 'modelo-v2'].map(function (n) { return { src: d + n + '.png', alt: 'Aretes Étoile' }; });
+})();
+
+/* Dije Destello de Amor: precio confirmado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'destello-de-amor-dije'; });
+  if (p) p.price = '$350.000';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
