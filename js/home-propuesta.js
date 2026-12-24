@@ -2129,6 +2129,20 @@ PRODUCTS.forEach(function (p) {
   p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('dije-geometrico-modelo.png', 'dije-geometrico-modelo-v2.png'), alt: g.alt }; });
 })();
 
+/* Dije triángulo: precio y foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dije-triangulo'; });
+  if (!p) return;
+  p.price = '$299.000';
+  p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('dije-triangulo-modelo.png', 'dije-triangulo-modelo-v2.png'), alt: g.alt }; });
+})();
+
+/* Dije Elegancia: precio actualizado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'elegancia-dije'; });
+  if (p) p.price = '$390.000';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
