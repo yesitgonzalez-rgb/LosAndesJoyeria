@@ -2061,6 +2061,12 @@ PRODUCTS.forEach(function (p) {
   if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return g.src.indexOf('-angulo-2.png') < 0; });
 })();
 
+/* Encanto Lunar: precio nuevo. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'luz-de-luna-aretes'; });
+  if (p) p.price = '$170.000';
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
