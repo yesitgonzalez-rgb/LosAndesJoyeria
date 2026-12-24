@@ -1999,6 +1999,23 @@ PRODUCTS.forEach(function (p) {
   if (p && p.gallery) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('dulce-encanto-aretes-modelo.png', 'dulce-encanto-aretes-modelo-v2.png'), alt: g.alt }; });
 })();
 
+/* Aretes Perla Celestial: foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'angel-aretes'; });
+  if (p && p.gallery) p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('angel-aretes-modelo.png', 'angel-aretes-modelo-v2.png'), alt: g.alt }; });
+})();
+
+/* Aretes Estrella de Cristal: portada nueva y foto de modelo. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'victoria-aretes'; });
+  if (!p || !p.gallery) return;
+  var d = 'assets/images/products/victoria-aretes/victoria-aretes-';
+  p.img = d + 'portada-v2.png';
+  p.price = '$280.000';
+  p.gallery = p.gallery.filter(function (g) { return g.src.indexOf('-modelo') < 0; }).map(function (g) { return { src: g.src.replace('victoria-aretes-portada.png', 'victoria-aretes-portada-v2.png'), alt: g.alt }; });
+  p.gallery.push({ src: d + 'modelo.png', alt: p.name + ' en modelo' });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
