@@ -2115,6 +2115,20 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$1.700.000';
 })();
 
+/* Brilla: precio confirmado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dije-filigrana'; });
+  if (p) p.price = '$350.000';
+})();
+
+/* Dije geométrico: precio y foto de modelo nueva. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'dije-geometrico'; });
+  if (!p) return;
+  p.price = '$299.000';
+  p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('dije-geometrico-modelo.png', 'dije-geometrico-modelo-v2.png'), alt: g.alt }; });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
