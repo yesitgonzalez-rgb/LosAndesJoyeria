@@ -1054,10 +1054,10 @@ tagProducts(['topos-lagrima-oro-blanco'], 'topos', 'plata');  /* antes en Oro Bl
 tagProducts(['dije-halo-esmeralda-oro-blanco'], 'dijes-y-cadenas', 'oro');
 tagProducts(['primavera-candongas', 'glamour-candongas', 'angel-candongas', 'brisa-candongas', 'delicadeza-candongas', 'brillo-eterno-candongas', 'estrella-polar-candongas', 'ilusion-candongas'], 'aretes-y-aros', 'oro');
 tagProducts(['cadena-oro-rombos-borla', 'cadena-oro-flores'], 'dijes-y-cadenas', 'oro');
-tagProducts(['cristal-aretes'], 'aretes-y-aros', 'plata');
+tagProducts(['cristal-aretes'], 'aretes-y-aros', 'oro');  /* oro blanco 18k (antes estaba en Plata) */
 tagProducts(['primavera-topos', 'glamour-topos', 'corona-esmeralda-topos', 'oval-halo-topos', 'medallon-esmeralda-topos'], 'topos', 'plata');
 /* Colecciones dentro de un material: se muestran como sección propia (con su banner) en la página de ese material. */
-var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'aros-esmeraldas-aretes', 'huggie-ancho-aretes', 'dije-halo-esmeralda-oro-blanco'], 'hombre': ['dije-cruz'] };
+var COLLECTION_IDS = { 'oro-blanco': ['trebol-de-amor-dije', 'alma-aretes', 'huggies-pave-aretes', 'huggie-ancho-aretes', 'dije-halo-esmeralda-oro-blanco', 'cristal-aretes'], 'hombre': ['dije-cruz'] };
 
 /* Material unificado: toda pieza de plata muestra "Plata 925". Lo que acompañaba al material
    (baño de rodio, acabado, técnica) pasa a su propia línea. Excepción: Amoria (plata-paladio). Eternidad no usa la línea "Material" (oro y plata). */
@@ -1752,7 +1752,8 @@ PRODUCTS.forEach(function (p) {
   /* Marcadas con X por el cliente, y el topo cuadrado repetido: fuera del catálogo de la propuesta (las fotos se conservan). */
   var FUERA = ['topos-oro-15', 'topos-disco-tallado-oro', 'amatista-lavanda-dije-oro', 'dije-halo-esmeralda-oro-blanco',
     'dije-gota-flor-plata', 'aretes-argolla-esmeralda-central-plata', 'pulsera-pera-halo-esmeralda',
-    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23', 'topos-oro-10', 'topos-oro-19'];
+    'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23', 'topos-oro-10', 'topos-oro-19',
+    'aros-esmeraldas-aretes', 'aros-zafiros-corazon-aretes'];  /* repetidas (2026-12-24) */
   FUERA.forEach(function (id) {
     var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
     if (i > -1) PRODUCTS.splice(i, 1);
@@ -2041,6 +2042,23 @@ PRODUCTS.forEach(function (p) {
   if (!p) return;
   p.price = '$350.000';
   p.availability = 'Disponibilidad bajo pedido';
+})();
+
+/* Cristal de Luna es de oro blanco 18k, no de plata. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'cristal-aretes'; });
+  if (!p) return;
+  p.category = 'Joyería en Oro';
+  p.material = 'oro';
+  p.desc = p.desc.replace('en plata 925', 'en oro blanco de 18 quilates');
+  p.specs = p.specs.map(function (x) { return x[0] === 'Material' ? ['Material', 'Oro blanco de 18k'] : x; });
+  p.gallery = p.gallery.map(function (g) { return { src: g.src.replace('cristal-aretes-modelo.png', 'cristal-aretes-modelo-v2.png'), alt: g.alt }; });
+})();
+
+/* Aretes de barras: se quita la tercera foto (pieza incompleta). */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'aretes-barras-esmeraldas-plata'; });
+  if (p && p.gallery) p.gallery = p.gallery.filter(function (g) { return g.src.indexOf('-angulo-2.png') < 0; });
 })();
 
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
