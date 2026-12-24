@@ -2143,6 +2143,20 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = '$390.000';
 })();
 
+/* Cruz de Amor: precio actualizado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'cruz-de-amor-dije'; });
+  if (p) p.price = '$560.000';
+})();
+
+/* Dalia: precio actualizado. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'serena-dije'; });
+  if (!p) return;
+  p.price = '$750.000';
+  p.specs = p.specs.map(function (x) { return x[0] === 'Dimensiones' ? ['Dimensiones', '15 mm x 6,0 mm'] : x; });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
