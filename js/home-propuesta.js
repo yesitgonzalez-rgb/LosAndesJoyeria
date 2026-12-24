@@ -2016,6 +2016,11 @@ PRODUCTS.forEach(function (p) {
   p.gallery.push({ src: d + 'modelo.png', alt: p.name + ' en modelo' });
 })();
 
+/* Aretes, candongas y topos (oro y plata): disponibles en inventario. */
+PRODUCTS.forEach(function (p) {
+  if ((p.tipo === 'aretes-y-aros' || p.tipo === 'topos') && !p.availability) p.availability = 'Disponible en inventario';
+});
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
