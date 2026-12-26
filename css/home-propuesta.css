@@ -531,3 +531,7 @@ body.cart-open { overflow: hidden; }
 }
 @keyframes evaShine { 0%, 55% { left: -40%; } 90%, 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .eva-invite-btn::after { display: none; } }
+
+/* Banner superior de Contacto, encima de la franja verde. */
+.contact-banner { width: 100vw; margin-left: calc(50% - 50vw); line-height: 0; }
+.contact-banner img { display: block; width: 100%; height: auto; }
