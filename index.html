@@ -10,7 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261215b">
+<link rel="stylesheet" href="css/home-propuesta.css?v=20261225a">
+<link rel="stylesheet" href="css/navidad-trineo.css?v=20261215c">
+<link rel="stylesheet" href="css/buscador.css?v=20261211g">
+<link rel="stylesheet" href="css/popup-navidad.css?v=2">
 </head>
 <body>
 
@@ -25,12 +29,20 @@
     <div class="header-right">
       <nav class="top-nav" aria-label="Navegación principal">
         <button class="top-nav-link active" data-nav="home">Inicio</button>
-        <button class="top-nav-link" data-nav="coleccion">Colección</button>
+        <div class="nav-dropdown" id="nav-oro-dropdown">
+          <a class="top-nav-link" href="#/coleccion/oro" data-material-nav="oro">Colecciones en Oro</a>
+        </div>
+        <div class="nav-dropdown" id="nav-plata-dropdown">
+          <a class="top-nav-link" href="#/coleccion/plata" data-material-nav="plata">Colecciones en Plata</a>
+        </div>
         <button class="top-nav-link" data-nav="servicios">Servicios</button>
         <button class="top-nav-link" data-nav="contacto">Contacto</button>
       </nav>
-      <button class="eva-trigger" id="eva-trigger" aria-haspopup="dialog" aria-label="Abrir EVA, asesora virtual">
-        <span class="eva-trigger-icon" aria-hidden="true">💎</span> EVA
+      <button class="eva-trigger" id="eva-trigger" aria-haspopup="dialog" aria-label="EVA, Tu Asesora Virtual: abrir">
+        <span class="eva-wave" aria-hidden="true"></span><span class="eva-wave" aria-hidden="true"></span>
+        <img class="eva-gem" src="assets/images/home-propuesta/eva/esmeralda.webp" alt="" width="192" height="156" aria-hidden="true">
+        <span class="eva-sep" aria-hidden="true"></span>
+        <span class="eva-text"><span class="eva-word">EVA</span> <span class="eva-sub">Tu Asesora Virtual</span></span>
       </button>
     </div>
   </div>
@@ -59,13 +71,8 @@
   <section class="view active-view" id="view-home" data-view="home">
 <aside class="la-message-strip" aria-label="Información de Joyería Los Andes"><div class="la-message-strip-inner"><div class="la-message-copy"><span class="la-message-spark">✦</span><p class="la-message-text" aria-live="polite">Bienvenidos a Joyería Los Andes. Gracias por visitarnos.</p></div><a class="la-message-whatsapp" href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></div></aside>
     <div class="hero">
-      <a class="hero-banner-link" href="#/coleccion" data-nav="coleccion"
-         aria-label="Explorar las colecciones de Los Andes Joyería">
-        <img class="hero-banner-image"
-             src="assets/images/hero-lujo-esmeralda.png"
-             alt="Los Andes Joyería. Descubre colecciones únicas hechas a mano. Cada joya, una historia que contar. Joyas de lujo hechas a mano."
-             width="2048" height="750" fetchpriority="high" decoding="async">
-      </a>
+      <!-- Carrusel de banners (js/home-propuesta.js · HOME_BANNERS). Sin JavaScript queda el banner principal. -->
+      <div id="home-slider"><noscript><a class="hero-banner-link" href="#/coleccion"><img class="hero-banner-image" src="assets/images/hero-lujo-esmeralda.png" alt="Los Andes Joyería. Descubre colecciones únicas hechas a mano." width="2048" height="750"></a></noscript></div>
       <h1 class="hero-title visually-hidden">Los Andes Joyería: descubre nuestras colecciones</h1>
     </div>
 
@@ -76,6 +83,49 @@
       <span>Diseño a la Medida</span>
     </div>
 
+    <!-- PROPUESTA: Explora por categoría (js/home-propuesta.js) -->
+    <section class="home-categories" aria-labelledby="home-cat-title">
+      <div class="featured-intro">
+        <p class="eyebrow">Descubre tu estilo</p>
+        <h2 class="featured-title" id="home-cat-title">Encuentra la joya que habla de ti.</h2>
+        <p class="home-cat-lead">Piezas que celebran tu esencia, acompañan tus momentos y reflejan tu personalidad.</p>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="home-cat-grid" id="home-cat-grid"></div>
+    </section>
+
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="topos"><img src="assets/images/home-propuesta/banner-topos-oro.jpg" alt="Topos exclusivos en oro de Joyería Los Andes: distinción y brillo en cada detalle. Ver topos en oro" width="2172" height="724" loading="lazy" decoding="async"></a>
+
+    <!-- PROPUESTA: video de marca (se carga solo al pulsar el botón; js/home-propuesta.js · home-video) -->
+    <section class="home-video" aria-labelledby="home-video-title">
+      <div class="featured-intro">
+        <p class="eyebrow">Conoce Los Andes</p>
+        <h2 class="featured-title" id="home-video-title">Joyas que cuentan una historia</h2>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="home-video-frame" id="home-video-frame">
+        <img class="home-video-poster" src="assets/images/home-propuesta/home-video-poster.jpg" alt="Joyería Los Andes, esmeraldas colombianas. Creamos tu joya." width="1280" height="720" loading="lazy" decoding="async">
+        <button class="home-video-play" id="home-video-play" type="button" aria-label="Reproducir el video de Joyería Los Andes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span>Ver video</span>
+        </button>
+      </div>
+      <div class="featured-more">
+        <a class="btn btn-outline" href="#/coleccion">Explorar las colecciones</a>
+        <p class="home-video-channel"><a href="https://www.youtube.com/@losandesjoyeria3377" target="_blank" rel="noopener">Ver más videos en nuestro canal de YouTube <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- PROPUESTA paso 1: confianza (textos del cliente, desde ESSENCE en js/app.js) -->
+    <section class="home-essence" aria-labelledby="home-essence-title">
+      <div class="featured-intro">
+        <p class="eyebrow">Piedras naturales · Hecho a mano</p>
+        <h2 class="featured-title" id="home-essence-title">Cada joya, una pieza única</h2>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="essence-grid" id="home-essence-grid"></div>
+    </section>
+
     <!-- Colecciones en Oro: se rellena desde PRODUCTS (js/app.js · GOLD_IDS) -->
     <section class="featured gold-collections" aria-labelledby="gold-title">
       <div class="featured-intro">
@@ -85,9 +135,51 @@
       </div>
       <div class="product-grid featured-grid" id="gold-grid"></div>
       <div class="featured-more">
-        <button class="btn btn-outline" data-nav="coleccion">Ver toda la colección</button>
+        <a class="btn btn-outline" href="#/coleccion/oro">Ver colecciones en oro</a>
       </div>
     </section>
+
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="cadenas"><img src="assets/images/home-propuesta/banner-cadenas-oro.jpg" alt="Cadenas de oro 18k de Joyería Los Andes: elegancia que te acompaña siempre. Ver cadenas" width="2172" height="724" loading="lazy" decoding="async"></a>
+
+    <!-- PROPUESTA: vitrina de Colecciones en Plata (paralela a Oro) -->
+    <section class="featured silver-collections" aria-labelledby="silver-title">
+      <div class="featured-intro">
+        <p class="eyebrow">Elegancia contemporánea</p>
+        <h2 class="featured-title" id="silver-title">Colecciones en Plata</h2>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="product-grid featured-grid" id="silver-grid"></div>
+      <div class="featured-more">
+        <a class="btn btn-outline" href="#/coleccion/plata">Ver colecciones en plata</a>
+      </div>
+    </section>
+
+
+    <!-- PROPUESTA paso 2: diseño a la medida -->
+    <section class="custom-design" aria-labelledby="custom-title">
+      <div class="custom-design-photo">
+        <img src="assets/images/home-propuesta/diseno-a-medida.png" alt="Anillo de oro con esmeralda lucido por una modelo" loading="lazy">
+      </div>
+      <div class="custom-design-copy">
+        <p class="eyebrow">Diseño a la medida</p>
+        <h2 class="custom-design-title" id="custom-title">Creamos tu joya</h2>
+        <span class="gold-rule" aria-hidden="true"></span>
+        <p class="custom-design-text">Creamos joyas únicas diseñadas exclusivamente para cada cliente.</p>
+        <div class="custom-design-actions">
+          <a class="btn btn-primary" id="custom-whatsapp" href="#" target="_blank" rel="noopener">Cuéntanos tu idea</a>
+          <a class="secondary-link" href="#/servicios">Ver nuestros servicios <span class="secondary-link-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <a class="home-strip" href="#/coleccion/oro" data-jump-group="dijes-y-cadenas"><img src="assets/images/home-propuesta/banner-dijes-oro.jpg" alt="Dijes exclusivos en oro de Joyería Los Andes: símbolos de estilo, fe y elegancia. Ver dijes" width="2172" height="724" loading="lazy" decoding="async"></a>
+
+    <!-- PROPUESTA: invitación a EVA para quien llega por primera vez -->
+    <aside class="eva-invite" aria-label="Asesoría de EVA">
+      <p class="eva-invite-title">¿No sabes por dónde empezar?</p>
+      <p class="eva-invite-text">EVA, nuestra asesora virtual, te ayuda a encontrar la joya ideal en pocos pasos.</p>
+      <button class="eva-invite-btn" id="eva-invite-btn" type="button"><img class="eva-gem" src="assets/images/home-propuesta/eva/esmeralda.webp" alt="" width="192" height="156" loading="lazy" aria-hidden="true"><span class="eva-sep" aria-hidden="true"></span><span>Hablar con EVA</span></button>
+    </aside>
 
     <div class="moments">
       <p class="eyebrow moments-eyebrow">Para cada ocasión</p>
@@ -95,35 +187,35 @@
 
       <div class="moments-row">
         <article class="moment-card" data-nav="coleccion" data-collection="Anillos de Compromiso">
-          <div class="moment-photo"><img src="assets/images/products/ring-amore.webp" alt="Anillos de compromiso" loading="lazy"></div>
+          <div class="moment-photo"><img src="assets/images/home-propuesta/ocasion-compromiso.webp" alt="Anillos de compromiso" loading="lazy"></div>
           <p class="moment-name">💍 Me voy a comprometer</p>
           <p class="moment-desc">Anillos diseñados para el sí más importante.</p>
           <span class="moment-cta">Explorar <span class="moment-arrow">→</span></span>
         </article>
 
         <article class="moment-card" data-nav="coleccion" data-collection="Argollas de Matrimonio">
-          <div class="moment-photo"><img src="assets/images/products/wedding-band-armony.webp" alt="Argollas de matrimonio" loading="lazy"></div>
+          <div class="moment-photo"><img src="assets/images/home-propuesta/ocasion-matrimonio.webp" alt="Argollas de matrimonio" loading="lazy"></div>
           <p class="moment-name">💒 Voy a casarme</p>
           <p class="moment-desc">Argollas que sellan una promesa para siempre.</p>
           <span class="moment-cta">Explorar <span class="moment-arrow">→</span></span>
         </article>
 
         <article class="moment-card" data-nav="coleccion" data-collection="Anillos de Grado">
-          <div class="moment-photo"><img src="assets/images/products/class-ring-victory.webp" alt="Anillos de grado" loading="lazy"></div>
+          <div class="moment-photo"><img src="assets/images/home-propuesta/ocasion-grado.webp" alt="Anillos de grado" loading="lazy"></div>
           <p class="moment-name">🎓 Celebro mi grado</p>
           <p class="moment-desc">Un regalo que marca el inicio de un nuevo capítulo.</p>
           <span class="moment-cta">Explorar <span class="moment-arrow">→</span></span>
         </article>
 
         <article class="moment-card" data-nav="coleccion" data-collection="Regalos Especiales">
-          <div class="moment-photo"><img src="assets/images/products/necklace-forever.webp" alt="Regalos especiales" loading="lazy"></div>
+          <div class="moment-photo"><img src="assets/images/home-propuesta/ocasion-regalo.webp" alt="Regalos especiales" loading="lazy"></div>
           <p class="moment-name">🎁 Busco un regalo</p>
           <p class="moment-desc">Piezas perfectas para sorprender a alguien especial.</p>
           <span class="moment-cta">Explorar <span class="moment-arrow">→</span></span>
         </article>
 
         <article class="moment-card" data-nav="coleccion" data-collection="Esmeraldas Colombianas">
-          <div class="moment-photo"><img src="assets/images/products/necklace-esmerald.webp" alt="Esmeraldas colombianas" loading="lazy"></div>
+          <div class="moment-photo"><img src="assets/images/home-propuesta/ocasion-esmeralda.webp" alt="Esmeraldas colombianas" loading="lazy"></div>
           <p class="moment-name">💚 Quiero una esmeralda</p>
           <p class="moment-desc">El verde más codiciado de Colombia, en su estado más puro.</p>
           <span class="moment-cta">Explorar <span class="moment-arrow">→</span></span>
@@ -162,9 +254,10 @@
 
   <!-- ============ PRODUCTO ============ -->
   <section class="view" id="view-producto" data-view="producto">
+<aside class="la-message-strip" aria-label="Información de Joyería Los Andes"><div class="la-message-strip-inner"><div class="la-message-copy"><span class="la-message-spark">✦</span><p class="la-message-text" aria-live="polite">Bienvenidos a Joyería Los Andes. Gracias por visitarnos.</p></div><a class="la-message-whatsapp" href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></div></aside>
     <button class="back-link" id="product-back">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-      Colección
+      Colecciones
     </button>
     <div class="product-detail" id="product-detail">
       <div class="product-photo" id="product-photo"></div>
@@ -192,7 +285,8 @@
 
   <!-- ============ SERVICIOS ============ -->
   <section class="view" id="view-servicios" data-view="servicios">
-    <!-- Espacio reservado: slider / banner superior (pendiente) -->
+<aside class="la-message-strip" aria-label="Información de Joyería Los Andes"><div class="la-message-strip-inner"><div class="la-message-copy"><span class="la-message-spark">✦</span><p class="la-message-text" aria-live="polite">Bienvenidos a Joyería Los Andes. Gracias por visitarnos.</p></div><a class="la-message-whatsapp" href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></div></aside>
+    <div id="services-slider"></div>
     <div class="services-section">
       <div class="section-intro">
         <p class="eyebrow">Servicios</p>
@@ -216,6 +310,8 @@
 
   <!-- ============ CONTACTO ============ -->
   <section class="view" id="view-contacto" data-view="contacto">
+    <div class="contact-banner"><img src="assets/images/home-propuesta/banner-materiales-que-brillan.jpg" alt="Materiales que brillan. Joyería Los Andes: materiales que se sienten y se notan, plata 925, oro y piedras naturales" width="2011" height="782" decoding="async"></div>
+<aside class="la-message-strip" aria-label="Información de Joyería Los Andes"><div class="la-message-strip-inner"><div class="la-message-copy"><span class="la-message-spark">✦</span><p class="la-message-text" aria-live="polite">Bienvenidos a Joyería Los Andes. Gracias por visitarnos.</p></div><a class="la-message-whatsapp" href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></div></aside>
     <div class="section-intro">
       <p class="eyebrow">Visítanos</p>
       <h2 class="section-title">Hablemos</h2>
@@ -233,7 +329,7 @@
         </div>
         <div class="contact-row">
           <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-          <span><strong>Horario</strong><small>Lun–Sáb 9:00am–7:00pm · Dom 10:00am–3:00pm</small></span>
+          <span><strong>Horario</strong><small>Lun–Vie 10:00 am–5:00 pm · Sáb 10:00 am–5:00 pm</small></span>
         </div>
 
         <div class="map-frame">
@@ -255,7 +351,86 @@
         <button class="btn btn-primary btn-block" type="submit">Enviar por WhatsApp</button>
       </form>
     </div>
+
+    <section class="contact-gallery" aria-labelledby="contact-gallery-title">
+      <p class="eyebrow">Nuestro almacén</p>
+      <h3 class="contact-gallery-title" id="contact-gallery-title">Te esperamos en el Centro Comercial La Esmeralda</h3>
+      <div class="contact-gallery-grid">
+        <figure><img src="assets/images/home-propuesta/almacen-fachada.jpg" alt="Fachada del local 110 de Joyería Los Andes, con vitrina de joyas exclusivas" width="1100" height="825" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/images/home-propuesta/almacen-atencion.jpg" alt="Atención al cliente en el mostrador de Joyería Los Andes" width="1100" height="825" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/images/home-propuesta/almacen-vitrina.jpg" alt="Vitrina de Joyas Exclusivas a la entrada del almacén de Los Andes" width="1100" height="825" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
   </section>
+
+  <!-- PROPUESTA paso 3: pie de página (datos de la tarjeta de presentación) -->
+  <footer class="site-footer" aria-label="Información de Los Andes Joyería">
+    <div class="site-footer-inner">
+      <div class="footer-col footer-brand">
+        <p class="footer-name">Los Andes <span>Joyería</span></p>
+        <p class="footer-tag">Esmeraldas colombianas · Creamos tu Joya</p>
+        <p class="footer-text">Calle 12 # 5-83 Local 110<br>Centro Comercial La Esmeralda<br>Bogotá, Colombia</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Horario</p>
+        <p class="footer-text">Lunes a viernes<br>10:00 am – 5:00 pm</p>
+        <p class="footer-text">Sábados<br>10:00 am – 5:00 pm</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Contáctanos</p>
+        <p class="footer-text"><a href="https://wa.me/573132091591" target="_blank" rel="noopener">WhatsApp · 313 209 1591</a></p>
+        <p class="footer-text"><a href="https://www.instagram.com/losandesjoyeria/" target="_blank" rel="noopener">Instagram · @losandesjoyeria</a></p>
+        <p class="footer-text"><a href="https://www.facebook.com/share/19rBATsbN6/" target="_blank" rel="noopener">Facebook · Los Andes Joyería</a></p>
+        <p class="footer-text"><a href="https://www.youtube.com/@losandesjoyeria3377" target="_blank" rel="noopener">YouTube · Joyería Los Andes</a></p>
+        <div class="footer-social" role="list" aria-label="Redes sociales">
+          <a class="social-btn" role="listitem" href="https://www.instagram.com/losandesjoyeria/" target="_blank" rel="noopener" aria-label="Instagram de Joyería Los Andes">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-btn" role="listitem" href="https://www.facebook.com/share/19rBATsbN6/" target="_blank" rel="noopener" aria-label="Facebook de Joyería Los Andes">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>
+          </a>
+          <a class="social-btn" role="listitem" href="https://www.youtube.com/@losandesjoyeria3377" target="_blank" rel="noopener" aria-label="Canal de YouTube de Joyería Los Andes">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Explora</p>
+        <p class="footer-text"><a href="#/" data-nav="home">Inicio</a></p>
+        <p class="footer-text"><a href="#/coleccion/oro">Colecciones en Oro</a></p>
+        <p class="footer-text"><a href="#/coleccion/plata">Colecciones en Plata</a></p>
+        <p class="footer-text"><a href="#/servicios" data-nav="servicios">Servicios</a></p>
+        <p class="footer-text"><a href="#/contacto" data-nav="contacto">Contacto</a></p>
+      </div>
+    </div>
+    <!-- PROPUESTA paso 5: envíos y medios de pago. Logos de marcas pendientes (ver footer-pay-note). -->
+    <div class="footer-services">
+      <div class="footer-service">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+        <div>
+          <p class="footer-service-title">Envíos a nivel nacional e internacional</p>
+          <p class="footer-service-text">Recibe tu joya donde estés.</p>
+        </div>
+      </div>
+      <div class="footer-service">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>
+        <div>
+          <p class="footer-service-title">Medios de pago</p>
+          <p class="footer-service-text">Paga con tarjeta de crédito o débito.</p>
+          <div class="footer-pay-logos" id="footer-pay-logos" role="list" aria-label="Tarjetas aceptadas">
+            <span class="pay-badge pay-badge-strip" role="listitem"><img src="assets/images/pagos/medios-de-pago-v2.png" alt="Visa, Mastercard, American Express, Diners Club, PSE, Nequi y Daviplata" width="266" height="30" loading="lazy"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">© 2026, Joyería Los Andes. Todos los derechos reservados</p>
+  </footer>
+
+  <!-- PROPUESTA paso 4: botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/573132091591?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20joyas." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
 
 </main>
 
@@ -264,10 +439,14 @@
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>
     Inicio
   </button>
-  <button class="bottom-nav-link" data-nav="coleccion">
+  <a class="bottom-nav-link" href="#/coleccion/oro" data-material-nav="oro" aria-label="Colecciones en Oro">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18"/></svg>
+    Oro
+  </a>
+  <a class="bottom-nav-link" href="#/coleccion/plata" data-material-nav="plata" aria-label="Colecciones en Plata">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg>
-    Colección
-  </button>
+    Plata
+  </a>
   <button class="bottom-nav-link" data-nav="servicios">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>
     Servicios
@@ -278,6 +457,10 @@
   </button>
 </nav>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=20261216k"></script>
+<script src="js/home-propuesta.js?v=20261228a"></script>
+<script src="js/navidad-trineo.js?v=20261215c"></script>
+<script src="js/buscador.js?v=20261216k"></script>
+<script src="js/popup-navidad.js?v=1" defer></script>
 </body>
 </html>

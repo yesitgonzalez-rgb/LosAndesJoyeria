@@ -2157,6 +2157,12 @@ PRODUCTS.forEach(function (p) {
   p.specs = p.specs.map(function (x) { return x[0] === 'Dimensiones' ? ['Dimensiones', '15 mm x 6,0 mm'] : x; });
 })();
 
+/* Victoria: el precio se muestra sin el sufijo PCO. */
+(function () {
+  var p = PRODUCTS.find(function (x) { return x.id === 'victoria'; });
+  if (p) p.price = p.price.replace(/\s*PCO\s*$/, '');
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
