@@ -1018,6 +1018,15 @@ PRODUCTS.push({
   specs: [['Material', 'Plata']]
 });
 tagProducts(['anillo-esmeralda-rectangular-pave-plata'], 'anillos-de-mujer', 'plata');
+/* Anillo solitario «Alborada» (carpeta COLECCIONES EN PLATA ANILLOS MUJER). Precio por confirmar. */
+PRODUCTS.push({
+  id: 'anillo-solitario-unica', name: 'Alborada', category: 'Joyería en Plata', price: 'Consultar precio',
+  desc: 'La luz de una esmeralda en su forma más pura. Este solitario en plata 925 realza una esmeralda de talla redonda, sostenida por garras dobles que la elevan sobre una banda lisa y pulida. Su diseño limpio y elegante lo hace ideal para un compromiso, una fecha especial o para llevar cada día.',
+  img: 'assets/images/products/anillo-solitario-unica/portada.png',
+  gallery: ['portada', 'angulo-1', 'modelo'].map(function (n) { return { src: 'assets/images/products/anillo-solitario-unica/' + n + '.png', alt: 'Anillo Alborada' }; }),
+  specs: [['Material', 'Plata 925'], ['Piedra', 'Esmeralda, talla redonda'], ['Diseño', 'Anillo solitario de garras']]
+});
+tagProducts(['anillo-solitario-unica'], 'anillos-de-mujer', 'plata');
 /* Majestic: la portada es la vista de frente (app.js no se toca, la comparte index.html). */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
@@ -2216,13 +2225,26 @@ PRODUCTS.forEach(function (p) {
   });
 })();
 
-/* Pulseras Guatavita, Margarita y Sirio: foto con modelo. */
+/* Guatavita, Margarita, Sirio y Ondas: foto con modelo. */
 (function () {
-  ['pulsera-ovalo-halo-esmeralda', 'pulsera-flor-verde-esmeralda', 'pulsera-estrella-esmeralda'].forEach(function (id) {
+  ['pulsera-ovalo-halo-esmeralda', 'pulsera-flor-verde-esmeralda', 'pulsera-estrella-esmeralda', 'aretes-cuatro-aros-oro'].forEach(function (id) {
     var p = PRODUCTS.find(function (x) { return x.id === id; });
     if (!p) return;
     var src = 'assets/images/products/' + id + '/' + id + '-modelo.png';
     p.gallery = (p.gallery || [{ src: p.img, alt: p.name }]).filter(function (g) { return g.src !== src; }).concat([{ src: src, alt: p.name }]);
+  });
+})();
+
+/* Cadenas Cascada Dorada y Jardín de Oro: foto con modelo y detalle. */
+(function () {
+  var NUEVAS = { 'cadena-oro-rombos-borla': ['angulo-2', 'modelo'], 'cadena-oro-flores': ['modelo'] };
+  Object.keys(NUEVAS).forEach(function (id) {
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (!p) return;
+    NUEVAS[id].forEach(function (n) {
+      var src = 'assets/images/products/' + id + '/' + id + '-' + n + '.png';
+      if (!p.gallery.some(function (g) { return g.src === src; })) p.gallery = p.gallery.concat([{ src: src, alt: p.name }]);
+    });
   });
 })();
 
