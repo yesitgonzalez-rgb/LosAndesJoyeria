@@ -2216,6 +2216,16 @@ PRODUCTS.forEach(function (p) {
   });
 })();
 
+/* Pulseras Guatavita, Margarita y Sirio: foto con modelo. */
+(function () {
+  ['pulsera-ovalo-halo-esmeralda', 'pulsera-flor-verde-esmeralda', 'pulsera-estrella-esmeralda'].forEach(function (id) {
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (!p) return;
+    var src = 'assets/images/products/' + id + '/' + id + '-modelo.png';
+    p.gallery = (p.gallery || [{ src: p.img, alt: p.name }]).filter(function (g) { return g.src !== src; }).concat([{ src: src, alt: p.name }]);
+  });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
