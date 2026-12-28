@@ -2163,6 +2163,59 @@ PRODUCTS.forEach(function (p) {
   if (p) p.price = p.price.replace(/\s*PCO\s*$/, '');
 })();
 
+/* Nombres definitivos: reemplazan los «(provisional)» y los repetidos entre dos joyas. */
+(function () {
+  var NOMBRES = {
+    'corazon-dije-oro': 'Corazón Andino',
+    'perla-de-luz-aretes': 'Perlas del Alba',
+    'topos-oro-14': 'Pasión Carmesí',
+    'nacar-plata': 'Lazo Esmeralda',
+    'nerea-plata': 'Halo Soberano',
+    'topos-oro-02': 'Fuego Rubí',
+    'brillo-eterno-candongas': 'Rivera Dorada',
+    'corona-esmeralda-topos': 'Corona Andina',
+    'oval-halo-topos': 'Majestad Verde',
+    'medallon-esmeralda-topos': 'Herencia Colonial',
+    'huggies-pave-aretes': 'Vía Láctea',
+    'huggie-ancho-aretes': 'Encaje de Luz',
+    'topos-lagrima-oro-blanco': 'Rocío',
+    'aros-esmeralda-central-aretes': 'Guardiana',
+    'anillo-hombre-esmeralda-plata': 'Cóndor',
+    'anillo-hombre-rectangular-plata': 'Nevado',
+    'anillo-hombre-ovalo-plata': 'Cronos',
+    'anillo-hombre-baguette-plata': 'Horizonte',
+    'pulsera-halos-esmeraldas': 'Constelación',
+    'pulsera-flor-esmeralda': 'Jazmín',
+    'pulsera-gota-esmeralda': 'Manantial',
+    'pulsera-ovalo-halo-esmeralda': 'Guatavita',
+    'pulsera-estrella-esmeralda': 'Sirio',
+    'pulsera-flor-verde-esmeralda': 'Margarita',
+    'cadena-oro-rombos-borla': 'Cascada Dorada',
+    'cadena-oro-flores': 'Jardín de Oro',
+    'dije-barra-curva-plata': 'Sendero',
+    'dije-angel-esmeralda-plata': 'Querubín',
+    'topos-delfin-plata': 'Marea',
+    'aretes-barras-esmeraldas-plata': 'Selva',
+    'topos-triple-esmeralda-plata': 'Trinidad',
+    'topos-cruzados-esmeralda-oro': 'Enlace',
+    'topos-corona-esmeralda-oro': 'Diadema',
+    'topos-trio-diamantes-oro': 'Tiara',
+    'topos-brillante-bisel': 'Nieve Andina',
+    'topos-esmeralda-cuadrada-mini-oro': 'Chivor',
+    'topos-esmeralda-oval-bisel-oro': 'Bosque',
+    'aretes-cuatro-aros-oro': 'Ondas',
+  };
+  PRODUCTS.forEach(function (p) {
+    var nuevo = NOMBRES[p.id];
+    if (!nuevo) return;
+    var viejo = p.name.replace(/\s*\(provisional\)/, '');
+    var cambiar = function (t) { return (t || '').split(p.name).join(nuevo).split(viejo).join(nuevo); };
+    p.desc = cambiar(p.desc);
+    if (p.gallery) p.gallery = p.gallery.map(function (g) { return { src: g.src, alt: cambiar(g.alt) }; });
+    p.name = nuevo;
+  });
+})();
+
 /* Armonía Natural (antes SOLENNE): portada pedida por el cliente y foto de modelo nueva. */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'solenne-plata'; });
