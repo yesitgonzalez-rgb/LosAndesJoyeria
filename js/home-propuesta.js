@@ -1027,6 +1027,26 @@ PRODUCTS.push({
   specs: [['Material', 'Plata 925'], ['Piedra', 'Esmeralda, talla redonda'], ['Diseño', 'Anillo solitario de garras']]
 });
 tagProducts(['anillo-solitario-unica'], 'anillos-de-mujer', 'plata');
+/* Topos y argollas en plata de la carpeta ARETES EN PLATA. Precios por confirmar. */
+[
+  ['topos-remolino-plata', 'Remolino', 'topos', ["portada", "angulo-1", "angulo-2", "angulo-3"], 'Plata 925 que gira sobre sí misma y abraza en el centro una esmeralda redonda. Un diseño con movimiento, elegante y fácil de llevar.', [["Material", "Plata 925"], ["Piedra", "Esmeralda, talla redonda"], ["Diseño", "Nudo"]]],
+  ['topos-orquidea-plata', 'Orquídea', 'topos', ["portada", "angulo-1"], 'Una flor de líneas caladas en plata 925, con una esmeralda en el corazón y una hoja iluminada con piedras blancas. Delicados y femeninos.', [["Material", "Plata 925"], ["Piedra", "Esmeralda redonda y piedras blancas"], ["Diseño", "Flor calada con hoja"]]],
+  ['topos-lucero-plata', 'Lucero', 'topos', ["portada", "angulo-1", "angulo-2"], 'Una estrella de ocho puntas en plata 925: piedras blancas que rodean una esmeralda redonda y la llenan de luz.', [["Material", "Plata 925"], ["Piedra", "Esmeralda redonda con halo de piedras blancas"], ["Diseño", "Estrella de ocho puntas"]]],
+  ['topos-camelia-plata', 'Camelia', 'topos', ["portada", "angulo-1"], 'Una esmeralda ovalada florece entre pétalos de piedras blancas, montada en plata 925. Para ocasiones que piden brillo.', [["Material", "Plata 925"], ["Piedra", "Esmeralda ovalada con halo de piedras blancas"], ["Diseño", "Flor"]]],
+  ['topos-estela-plata', 'Estela', 'topos', ["portada"], 'La forma alargada de la esmeralda talla marquesa, rodeada por una corona de piedras blancas en plata 925. Estilizan el rostro con distinción.', [["Material", "Plata 925"], ["Piedra", "Esmeralda talla marquesa con halo de piedras blancas"], ["Diseño", "Halo en punta"]]],
+  ['topos-dueto-plata', 'Dueto', 'topos', ["portada", "angulo-1"], 'Dos piedras, dos tonos de verde: una pequeña e intensa sobre otra más clara y luminosa, montadas en plata 925.', [["Material", "Plata 925"], ["Piedras", "Dos piedras verdes en dos tonos"], ["Diseño", "Dos piedras en línea vertical"]]],
+  ['topos-escarcha-plata', 'Escarcha', 'topos', ["portada"], 'Una esmeralda de talla rectangular enmarcada por pequeñas piedras blancas en plata 925. Geometría limpia con un brillo sutil.', [["Material", "Plata 925"], ["Piedra", "Esmeralda talla rectangular con piedras blancas"], ["Diseño", "Halo rectangular"]]],
+  ['topos-pureza-plata', 'Pureza', 'topos', ["portada", "angulo-1", "angulo-2"], 'El solitario en su forma más limpia: una esmeralda redonda elevada por seis garras en plata 925, para que la luz entre por todos lados.', [["Material", "Plata 925"], ["Piedra", "Esmeralda, talla redonda"], ["Diseño", "Solitario de seis garras"]]],
+  ['topos-primor-plata', 'Primor', 'topos', ["portada", "angulo-1"], 'Una flor de cinco pétalos en tono dorado, sobre plata 925, con una esmeralda al centro y un borde de piedras blancas.', [["Material", "Plata 925"], ["Acabado", "Dorado"], ["Piedra", "Esmeralda redonda con halo de piedras blancas"], ["Diseño", "Flor"]]],
+  ['topos-laguna-plata', 'Laguna', 'topos', ["portada", "angulo-1", "angulo-2"], 'Una piedra azul de talla ovalada y facetas vivas, envuelta en un marco liso de plata 925. Color con sencillez.', [["Material", "Plata 925"], ["Piedra", "Piedra azul, talla ovalada"], ["Diseño", "Óvalo con marco"]]],
+  ['aretes-vaiven-plata', 'Vaivén', 'aretes-y-aros', ["portada", "angulo-1", "angulo-2"], 'Media argolla en plata 925 donde se alternan esmeraldas y piedras blancas. Un brillo continuo que acompaña cada movimiento.', [["Material", "Plata 925"], ["Piedras", "Esmeraldas y piedras blancas"], ["Diseño", "Media argolla"]]],
+  ['aretes-abrazo-plata', 'Abrazo', 'aretes-y-aros', ["portada", "angulo-1"], 'Una argolla lisa en plata 925 que se ciñe al lóbulo, con una sola esmeralda como protagonista. Discreta y elegante para cada día.', [["Material", "Plata 925"], ["Piedra", "Esmeralda, talla redonda"], ["Diseño", "Argolla"]]],
+].forEach(function (d) {
+  PRODUCTS.push({ id: d[0], name: d[1], category: 'Joyería en Plata', price: 'Consultar precio', desc: d[4],
+    img: 'assets/images/products/' + d[0] + '/' + d[0] + '-portada.png',
+    gallery: dijeGallery(d[0], d[1], d[3], d[2] === 'topos' ? 'Topos' : 'Aretes'), specs: d[5] });
+  tagProducts([d[0]], d[2], 'plata');
+});
 /* Majestic: la portada es la vista de frente (app.js no se toca, la comparte index.html). */
 (function () {
   var p = PRODUCTS.find(function (x) { return x.id === 'queen'; });
