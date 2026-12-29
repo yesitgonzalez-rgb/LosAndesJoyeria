@@ -1782,7 +1782,8 @@ PRODUCTS.forEach(function (p) {
   var FUERA = ['topos-oro-15', 'topos-disco-tallado-oro', 'amatista-lavanda-dije-oro', 'dije-halo-esmeralda-oro-blanco',
     'dije-gota-flor-plata', 'aretes-argolla-esmeralda-central-plata', 'pulsera-pera-halo-esmeralda',
     'anillo-solitario-esmeralda-oval-plata', 'topos-esmeralda-cuadrada-oro', 'topos-oro-23', 'topos-oro-10', 'topos-oro-19',
-    'aros-esmeraldas-aretes', 'aros-zafiros-corazon-aretes'];  /* repetidas (2026-12-24) */
+    'aros-esmeraldas-aretes', 'aros-zafiros-corazon-aretes',  /* repetidas (2026-12-24) */
+    'topos-oro-24'];  /* Perla de Oro: el cliente la retira (2026-12-28) */
   FUERA.forEach(function (id) {
     var i = PRODUCTS.findIndex(function (x) { return x.id === id; });
     if (i > -1) PRODUCTS.splice(i, 1);
