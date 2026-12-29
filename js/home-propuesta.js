@@ -3480,3 +3480,47 @@ function renderGoldCategoryCards(grid) {
         '<span class="p-btn">Ver colección <span class="p-btn-arrow">&#8594;</span></span></div></a>';
   }).join('');
 }
+
+/* ---------- Precios y medidas enviados por el cliente (hoja del 2026-12-28). ---------- */
+(function () {
+  function ficha(id, price, extra) {
+    var p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (!p) return;
+    p.price = price;
+    extra = extra || {};
+    if (extra.availability) p.availability = extra.availability;
+    if (extra.specs) {
+      var keys = extra.specs.map(function (r) { return r[0]; }).concat(extra.quita || []);
+      p.specs = (p.specs || []).filter(function (r) { return keys.indexOf(r[0]) < 0; }).concat(extra.specs);
+    }
+    (extra.textos || []).forEach(function (t) { p.desc = String(p.desc || '').replace(t[0], t[1]); });
+  }
+  var encargo = 'Disponible por encargo';
+  ficha('latido-dije', '$2.400.000');
+  ficha('brillo-eterno-candongas', '$1.430.000', { availability: encargo });
+  ficha('topos-brillante-bisel', '$3.400.000', {
+    specs: [['Material', 'Oro de 18k'], ['Diamantes', 'Naturales, 0,38 ct'], ['Diseño', 'Diamante natural de talla brillante en engaste de bisel']],
+    textos: [['Una piedra clara de talle brillante, abrazada', 'Un diamante natural de talla brillante, abrazado']]
+  });
+  ficha('argollas-matrimonio-oro', '$5.900.000', { specs: [['Material', 'Oro amarillo de 18k'], ['Ancho', '3 mm']] });
+  ficha('dije-cruz', '$490.000', { availability: encargo });
+  ficha('serena-plata', '$300.000');
+  ficha('corona-esmeralda-topos', '$290.000');
+  ficha('oval-halo-topos', '$750.000', { availability: encargo });
+  ficha('medallon-esmeralda-topos', '$330.000');
+  ficha('topos-lagrima-oro-blanco', '$1.500.000', { specs: [['Esmeraldas', '7 × 5 mm']] });
+  ficha('topos-delfin-plata', '$290.000');
+  ficha('topos-triple-esmeralda-plata', '$750.000');
+  ficha('argollas-matrimonio-plata', '$700.000', { specs: [['Ancho', '6 mm']] });
+  ficha('evora-dije', '$3.600.000', {
+    specs: [['Material', 'Platino 950'], ['Piedra central', 'Zafiro azul natural, talla ovalada, 6 × 4 mm (0,45 ct)'], ['Diamantes', 'Naturales, 0,15 ct']],
+    textos: [['platino 900', 'platino 950'], ['diez piedras brillantes', 'diez diamantes naturales']]
+  });
+  ficha('topos-remolino-plata', '$340.000');
+  ficha('topos-orquidea-plata', '$280.000');
+  ficha('topos-lucero-plata', '$650.000');
+  ficha('topos-estela-plata', '$290.000', { availability: 'No disponible' });
+  ficha('topos-dueto-plata', '$330.000');
+  ficha('topos-escarcha-plata', '$1.200.000');
+  ficha('topos-pureza-plata', '$450.000', { specs: [['Medidas', '4 mm']] });
+})();
